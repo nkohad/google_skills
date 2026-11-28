@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offers | Google Skills (playground)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500&family=Google+Sans+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="shared/assets/fonts/google-symbols.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/shell.css">
+<link rel="stylesheet" href="organizations/styles.css">
+</head>
+<!-- The live page has no breadcrumbs or console banner -->
+<body data-nav="organizations" data-rail="compact" data-console="off">
+
+<a class="skip-link" href="#main">Jump to content</a>
+
+<!-- Top bar, side nav, page header and footer come from shared/shell.js -->
+<header id="topbar"></header>
+
+<div class="shell">
+  <nav id="rail"></nav>
+
+  <div class="page">
+    <main id="main" class="offers-main">
+      <!-- ============ EVENTS BANNER ============ -->
+      <aside class="offers-explore-banner" aria-label="View events">
+        <div class="banner-content">
+          <div class="banner-icon"><span class="ms">calendar_today</span></div>
+          <div class="banner-text body-medium">Explore expert-led sessions designed to accelerate your team’s certification journey</div>
+          <a class="btn btn-outlined-white" href="#">View events</a>
+        </div>
+        <button class="close-icon" aria-label="Close" type="button"><span class="ms">close</span></button>
+      </aside>
+
+      <div class="customer-offers-wrapper">
+        <!-- ============ HERO ============ -->
+        <div class="hero-cont">
+          <div class="hero-section">
+            <div class="hero-background"><img src="organizations/assets/rectangles-bg.svg" alt=""></div>
+            <div class="hero-graphics" aria-hidden="true">
+              <img class="hero-shape shape-clover float" src="organizations/assets/clover.svg" alt="">
+              <img class="hero-shape shape-plus float" src="organizations/assets/plus-sign.svg" alt="">
+              <img class="hero-shape shape-yellow rotate" src="organizations/assets/double-semi-circle.svg" alt="">
+              <img class="hero-shape shape-circle float" src="organizations/assets/circle.svg" alt="">
+            </div>
+            <div class="hero-body">
+              <h1 class="display-large">Future proof<br><span class="highlight-primary">your workforce</span></h1>
+              <p class="body-large">Google Cloud’s world-class training helps every organization<br>go from idea to impact, faster.</p>
+              <a class="btn btn-filled btn-medium" href="#">Get started</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ EMPOWER CARD ============ -->
+        <div class="empower-section">
+          <div class="empower-card">
+            <div class="empower-image"><div class="silhouetted-image"><img src="organizations/assets/empower-base.png" alt="Get started today on Google Skills for Organizations – your gateway to no-cost AI learning"></div></div>
+            <div class="empower-text">
+              <h2 class="headline-large emphasized">Get started today on Google Skills for Organizations – your gateway to no-cost AI learning</h2>
+              <p class="body-large">Go from prototype to production with our 3K AI courses and labs, from the experts in Google Cloud and DeepMind.</p>
+            </div>
+            <div class="empower-action-cont">
+              <a class="empower-action-button" href="#" aria-label="Get started"><span class="ms">arrow_forward</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ OFFERS (from data.js) ============ -->
+        <div class="search-solutions-header">
+          <h2 class="display-medium emphasized">Discover no-cost &amp; premium learning services</h2>
+          <p class="body-large">Bring industry-defining, expert-led AI trainings to every employee, for every workflow – to drive your business outcomes, faster.</p>
+        </div>
+        <div class="card-grid-section">
+          <div class="offers-list" id="offers"></div>
+        </div>
+
+        <!-- ============ BUSINESS IMPACT ============ -->
+        <div class="business-impact-section">
+          <h2 class="display-medium emphasized"><span>AI learning is better for</span> <span class="title-line2">business</span></h2>
+          <p class="body-large">According to a new study by Ipsos, Google Skills for Organizations offers remarkable benefits.</p>
+          <div class="data-points">
+            <dl class="data-point">
+              <dt class="percentage display-medium">79%</dt>
+              <dd class="description title-large">Organizations using the platform say that Google Skills helps them stay ahead in the face of AI</dd>
+            </dl>
+            <dl class="data-point">
+              <dt class="percentage display-medium">73%</dt>
+              <dd class="description title-large">Technical learners say Google Skills allows their org to achieve major business objectives more efficiently</dd>
+            </dl>
+          </div>
+        </div>
+
+        <!-- ============ GEAR BANNER ============ -->
+        <div class="gear-banner">
+          <div class="gear-banner-content">
+            <div class="gear-text-section">
+              <img class="gemini-logo" src="organizations/assets/gemini-logo.png" alt="Gemini Logo">
+              <h2 class="display-medium">Build the future of enterprise AI with GEAR</h2>
+              <p class="body-large">Through GEAR, customers looking to certify their AI skills can <a href="#">Get Certified</a> with no-cost, instructor-led preparation for certifications, alongside exclusive access to events, AI experts, and the latest documentation, tips, and product announcements.</p>
+              <a class="btn btn-filled" href="#">Join GEAR</a>
+            </div>
+            <div class="gear-image-section">
+              <img class="gear-enterprise-img" src="organizations/assets/gear-gemini-agent-ready.png" alt="GEAR Gemini Agent Ready">
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer"></footer>
+  </div>
+</div>
+
+<script src="shared/shell.js"></script>
+<script src="organizations/data.js"></script>
+<script src="organizations/app.js"></script>
+</body>
+</html>

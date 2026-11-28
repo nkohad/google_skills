@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog | Google Skills (playground)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500&family=Google+Sans+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="shared/assets/fonts/google-symbols.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/shell.css">
+<link rel="stylesheet" href="catalog/styles.css">
+</head>
+<body data-nav="catalog" data-rail="compact" data-crumb="Catalog">
+
+<a class="skip-link" href="#main">Jump to content</a>
+
+<!-- Top bar, side nav, page header and footer come from shared/shell.js -->
+<header id="topbar"></header>
+
+<div class="shell">
+  <nav id="rail"></nav>
+
+  <div class="page">
+    <div id="page-header"></div>
+
+    <main id="main" class="catalog-main">
+      <div class="catalog-wrapper">
+        <!-- ============ INTRO + SEARCH ============ -->
+        <div class="catalog-intro">
+          <h1 class="display-large">Explore training your way</h1>
+          <p class="body-large">Your home for building AI skills and more. Get hands on with Google Skills Labs, dive into in-depth courses, and learn directly from the experts. When ready, prove your new skills with career-boosting credentials.</p>
+        </div>
+
+        <form class="catalog-search" role="search" onsubmit="return false">
+          <input type="search" id="catalog-search-input" placeholder="Search catalog" aria-label="Search catalog">
+          <button class="icon-btn clear hidden" type="button" aria-label="Clear search"><span class="ms">close</span></button>
+          <button class="icon-btn search" aria-label="Search button"><span class="ms">search</span></button>
+        </form>
+
+        <!-- ============ FILTER CHIPS (options from data.js) ============ -->
+        <div class="catalog-filters" id="filters" aria-label="Filters"></div>
+
+        <!-- ============ RESULTS (from data.js) ============ -->
+        <div class="catalog-results">
+          <p class="results-count body-medium" id="results-count" aria-live="polite"></p>
+          <div class="results-grid" id="results"></div>
+          <div class="empty hidden" id="empty">
+            <span class="ms">search_off</span>
+            <p class="title-large">No results found</p>
+            <p class="body-medium">Try removing a filter or searching for something else.</p>
+          </div>
+          <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer"></footer>
+  </div>
+</div>
+
+<script src="shared/shell.js"></script>
+<script src="catalog/data.js"></script>
+<script src="catalog/app.js"></script>
+</body>
+</html>

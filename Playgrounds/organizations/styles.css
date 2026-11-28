@@ -1,0 +1,137 @@
+/* =========================================================
+   Google Skills — Organizations (Offers) playground
+   Page-specific styles. Shared pieces are in shared/shell.css
+   ========================================================= */
+
+/* Events banner */
+.offers-explore-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 60px; padding: 6px 49px; background: var(--surface-container);
+}
+.offers-explore-banner .banner-content { flex: 1; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.banner-icon { width: 40px; height: 40px; border-radius: 50%; background: #006788; display: grid; place-items: center; }
+.banner-icon .ms { color: #bde9ff; font-size: 24px; }
+.close-icon { width: 32px; height: 32px; border-radius: 100px; border: 1px solid var(--outline-variant); display: grid; place-items: center; flex-shrink: 0; }
+.close-icon .ms { font-size: 20px; color: var(--on-surface-variant); }
+.close-icon:hover { background: rgba(68,71,70,.08); }
+
+.customer-offers-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+/* Hero */
+.hero-cont { width: 100%; display: flex; justify-content: center; background: #f9f9fb; margin-bottom: 40px; }
+.hero-section { position: relative; overflow: hidden; width: 100%; max-width: 1440px; padding: 83px 20px 30px; display: flex; align-items: center; justify-content: center; }
+.hero-background { position: absolute; inset: 0; display: flex; justify-content: center; z-index: 0; }
+.hero-graphics { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero-shape { position: absolute; }
+.hero-shape.float { --delay: 0s; animation: float-anim 10s infinite linear var(--delay); }
+.hero-shape.rotate { animation: rotate-anim 300s infinite linear; }
+.shape-clover { --delay: -3s !important; left: 0; top: 65px; width: 192px; }
+.shape-plus { --delay: -7s !important; left: 153px; top: 211px; width: 138px; }
+.shape-yellow { bottom: 207px; right: 39px; width: 189px; }
+.shape-circle { bottom: 14px; right: 195px; width: 149px; }
+@keyframes float-anim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+@keyframes rotate-anim { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-shape { animation: none !important; } }
+
+.hero-body { position: relative; z-index: 2; max-width: 800px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.hero-body h1 { font: 500 72px/72px var(--font-display); letter-spacing: .1px; }
+.highlight-primary { color: var(--primary); }
+.hero-body p { max-width: 580px; }
+
+/* Empower card */
+.empower-section { width: 100%; max-width: 1440px; padding: 0 72px; margin-bottom: 93px; display: flex; justify-content: center; }
+.empower-card { width: 100%; display: flex; column-gap: 24px; background: var(--surface-container-low); border-radius: 32px; overflow: hidden; }
+.empower-image { flex: 0 0 auto; display: flex; align-items: center; overflow: hidden; border-radius: inherit; }
+.silhouetted-image {
+  height: 262px; aspect-ratio: 492 / 262;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 492 262'><path fill='black' d='M483.176 143.338C510.539 221.82 469.099 307.624 390.617 334.987C332.646 355.198 270.682 337.869 231.225 295.802C226.471 353.277 188.715 405.37 130.748 425.58C52.2663 452.943 -33.5376 411.502 -60.9002 333.02C-81.1069 275.063 -63.7904 213.115 -21.7447 173.656C-79.2016 168.886 -131.271 131.135 -151.475 73.1836C-178.838 -5.2981 -137.398 -91.1017 -58.9166 -118.464C-0.954427 -138.673 60.9995 -121.351 100.457 -79.298C105.215 -136.769 142.971 -188.856 200.934 -209.065C279.416 -236.428 365.22 -194.987 392.582 -116.505C412.79 -58.5461 395.471 3.40414 353.422 42.8624C410.888 47.6248 462.969 85.3791 483.176 143.338Z'/></svg>") 0 center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 492 262'><path fill='black' d='M483.176 143.338C510.539 221.82 469.099 307.624 390.617 334.987C332.646 355.198 270.682 337.869 231.225 295.802C226.471 353.277 188.715 405.37 130.748 425.58C52.2663 452.943 -33.5376 411.502 -60.9002 333.02C-81.1069 275.063 -63.7904 213.115 -21.7447 173.656C-79.2016 168.886 -131.271 131.135 -151.475 73.1836C-178.838 -5.2981 -137.398 -91.1017 -58.9166 -118.464C-0.954427 -138.673 60.9995 -121.351 100.457 -79.298C105.215 -136.769 142.971 -188.856 200.934 -209.065C279.416 -236.428 365.22 -194.987 392.582 -116.505C412.79 -58.5461 395.471 3.40414 353.422 42.8624C410.888 47.6248 462.969 85.3791 483.176 143.338Z'/></svg>") 0 center / 100% 100% no-repeat;
+}
+.silhouetted-image img { width: 100%; height: 100%; object-fit: cover; object-position: -20px; }
+.empower-text { flex: 1; min-width: 0; padding: 39px 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.empower-text h2 { color: var(--on-surface); }
+.empower-text p { color: var(--on-surface-variant); max-width: 475px; }
+.empower-action-cont { display: flex; align-items: flex-end; padding: 0 27px 28px 0; }
+.empower-action-button {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--primary); color: var(--on-primary); transition: opacity .2s;
+}
+.empower-action-button:hover { opacity: .9; }
+
+/* Offers */
+.search-solutions-header { padding: 24px; text-align: center; }
+.search-solutions-header h2 { font-weight: 400; margin-bottom: 24px; }
+.search-solutions-header p { margin-bottom: 24px; }
+.card-grid-section { width: 100%; background: var(--surface-container); padding: 24px 24px 78px; margin-bottom: 24px; }
+.offers-list { display: grid; grid-template-columns: repeat(auto-fit, 312px); gap: 16px; justify-content: center; max-width: 968px; margin: 0 auto 32px; }
+/* Offer cards: the shared .activity-card (shell.css) plus the offer details */
+.offer-card { width: 312px; height: 384px; }
+.offer-labels { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 32px; } /* 8px + the 24px under the card's top row */
+.offer-tag {
+  display: inline-flex; align-items: center; padding: 2px 12px;
+  border: 1px solid transparent; border-radius: 40px; background: rgba(11,87,208,.08); color: var(--on-surface);
+  font: 500 11px/16px var(--font-text); letter-spacing: .1px;
+}
+.offer-details { margin-top: 20px; }
+.offer-details .specs { display: flex; flex-wrap: wrap; gap: 8px 16px; list-style: none; margin: 0 0 12px; padding: 0; }
+.offer-details .languages { margin-bottom: 4px; }
+.icon-label { display: flex; align-items: center; column-gap: 6px; color: var(--on-surface); font: 500 11px/16px var(--font-text); letter-spacing: .1px; }
+.icon-label .ms { font-size: 20px; }
+.detailed-lang { font: 500 11px/16px var(--font-text); letter-spacing: .1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Business impact */
+.business-impact-section { padding: 64px 0 48px; margin-bottom: 48px; text-align: center; }
+.business-impact-section h2 { margin-bottom: 8px; }
+.business-impact-section > p { margin-bottom: 16px; }
+.data-points { display: flex; justify-content: center; align-items: stretch; gap: 80px; padding: 80px 0 48px; }
+.data-point { width: 325px; display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 16px 0; }
+.data-point .percentage { color: var(--primary); font-weight: 500; }
+.data-point .description { color: var(--on-surface-variant); }
+
+/* GEAR banner: black with a faint grid */
+.gear-banner {
+  width: 100%; margin: 0; border-radius: 32px; overflow: hidden; /* full width on the live page */
+  background-color: var(--scrim);
+  background-image: linear-gradient(#1f1f1f 1px, transparent 1px), linear-gradient(90deg, #1f1f1f 1px, transparent 1px);
+  background-position: 48px 52px; background-size: 96px 104px;
+}
+.gear-banner-content { display: flex; align-items: center; justify-content: space-between; gap: 64px; max-width: 1200px; margin: 0 auto; padding: 100px 24px; }
+.gear-text-section { flex: 1; max-width: 580px; display: flex; flex-direction: column; align-items: flex-start; }
+.gemini-logo { width: 40px; margin-bottom: 24px; }
+.gear-text-section h2 { color: #fff; margin-bottom: 16px; }
+.gear-text-section p { color: #fff; opacity: .87; margin-bottom: 40px; }
+.gear-text-section p a { text-decoration: underline; font-weight: 500; }
+.gear-image-section { flex: 1; display: flex; justify-content: center; }
+.gear-enterprise-img { width: 100%; max-width: 440px; border-radius: 16px; }
+
+@media (max-width: 1285px) { .empower-image { width: 254px; } }
+@media (max-width: 1100px) {
+  .shape-clover { left: -35px; top: -13px; width: 96px; }
+  .shape-plus { left: 10px; top: 255px; width: 100px; }
+  .shape-yellow { right: -25px; top: 0; bottom: auto; width: 94px; }
+  .shape-circle { bottom: 19px; right: -28px; width: 99px; }
+  .empower-section { padding: 0 24px; }
+  .empower-card { display: grid; grid-template-columns: 1fr auto; max-width: 432px; margin: 0 auto; }
+  .empower-image { grid-column: 1 / -1; width: 100%; justify-content: center; }
+  .silhouetted-image { height: auto; width: 100%; -webkit-mask: none; mask: none; }
+  .empower-text { padding: 24px 16px 40px 24px; }
+  .empower-action-cont { padding: 24px 24px 40px 0; }
+}
+@media (max-width: 970px) { .offers-explore-banner { padding: 12px 30px; } }
+@media (max-width: 900px) {
+  .gear-banner { width: 100%; margin: 0 0 48px; border-radius: 0; }
+  .gear-banner-content { flex-direction: column; gap: 48px; padding: 64px 24px; }
+  .gear-text-section { align-items: center; max-width: 100%; text-align: center; }
+  .gear-enterprise-img { max-width: 320px; }
+  .offers-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 312px; overflow-x: auto; justify-content: start; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .offer-card { scroll-snap-align: start; }
+}
+@media (max-width: 768px) {
+  .business-impact-section { padding: 64px 24px; margin-bottom: 0; }
+  .title-line2 { display: block; }
+  .data-points { flex-direction: column; align-items: center; gap: 32px; }
+}
+@media (max-width: 600px) {
+  .hero-body h1 { font: 500 36px/44px var(--font-display); }
+  .card-grid-section { margin-bottom: 72px; padding-bottom: 24px; }
+}

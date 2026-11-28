@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud | Google Skills (playground)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500&family=Google+Sans+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="shared/assets/fonts/google-symbols.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/shell.css">
+<link rel="stylesheet" href="shared/collections.css">
+<link rel="stylesheet" href="cloud/styles.css">
+</head>
+<body data-nav="cloud" data-rail="expanded" data-crumb="Cloud">
+
+<a class="skip-link" href="#main">Jump to content</a>
+
+<!-- Top bar, side nav, page header and footer come from shared/shell.js -->
+<header id="topbar"></header>
+
+<div class="shell">
+  <nav id="rail"></nav>
+
+  <div class="page">
+    <div id="page-header"></div>
+
+    <main id="main" class="collections">
+      <img class="collections-shape left" src="shared/assets/collections-shape-left.svg" alt="">
+      <img class="collections-shape top-middle" src="shared/assets/collections-shape-top-middle.svg" alt="">
+      <img class="collections-shape top" src="shared/assets/collections-shape-top.svg" alt="">
+
+      <!-- ============ INTRO ============ -->
+      <section class="collections-intro">
+        <h1 class="display-large">The right cloud<br>learning for you</h1>
+      </section>
+
+      <!-- ============ GEAR: MEDIA + MESSAGE ============ -->
+      <section class="collections-media">
+        <div class="section-wrapper">
+          <div class="media-msg-body">
+            <div class="media-msg-text">
+              <h2 class="display-small">Build the future of AI agents with GEAR</h2>
+              <span class="body-large"><strong>Stop prototyping and start shipping.</strong> Join the Gemini Agent Ready (GEAR) program to learn how to deploy enterprise-grade agents at scale. Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills.</span>
+              <a class="btn btn-filled btn-medium" href="#">Join GEAR</a>
+            </div>
+            <div class="media-msg-thumbnail video-image">
+              <img src="shared/assets/gear.png" alt="">
+              <button class="video-play" data-video="yY-Eu_-jqP4" aria-label="Play video"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FEATURED PATHS (from data.js) ============ -->
+      <section class="collections-featured">
+        <div class="section-wrapper">
+          <h2 class="display-small">The latest from Google Cloud</h2>
+          <div class="body-large featured-description">Future proof your AI skills from the experts at Google.</div>
+          <div class="collections-plans-grid" id="cards"></div>
+          <a class="btn btn-tonal btn-medium" href="catalog.html">Explore catalog</a>
+        </div>
+      </section>
+
+      <!-- ============ STATISTICS ============ -->
+      <section class="collections-statistics">
+        <div class="section-wrapper">
+          <h2 class="display-small">Invest in skills to boost your bottom line</h2>
+          <div class="body-large">Bridge the AI skills gap in your organization with the latest learning solutions from Google Cloud.</div>
+          <div class="metrics">
+            <div class="metric">
+              <h5><strong>71%</strong>organizations realize an increase in revenue since engaging with learning resources.</h5>
+              <p>Google/Ipsos, Cloud Learning Services Market Pulse, Quantitative Portion Fielded Sept-Oct 2024, Qualitative Portion Fielded Oct.-Nov. 2024, (U.S., U.K., FR, DE, IN, BR, MX, JP, AU/N.Z.)</p>
+            </div>
+            <div class="metric">
+              <h5><strong>82%</strong>decision-makers agree that technical learning resources help their organization stay ahead in AI.</h5>
+              <p>Google/Ipsos, Cloud Learning Services Market Pulse, Quantitative Portion Fielded Sept.-Oct. 2024, Qualitative Portion Fielded Oct.-Nov. 2024, (U.S., U.K., FR, DE, IN, BR, MX, JP, AU/N.Z.)</p>
+            </div>
+            <div class="metric">
+              <h5><strong>82%</strong>learners prefer some level of instructor-led training vs. on-demand training alone.</h5>
+              <p>Google/Ipsos, Cloud Learning Services Market Pulse, Quantitative Portion Fielded Sept.-Oct. 2024, Qualitative Portion Fielded Oct.-Nov. 2024, (U.S., U.K., FR, DE, IN, BR, MX, JP, AU/N.Z.)</p>
+            </div>
+          </div>
+          <a class="btn btn-outlined btn-medium" href="organizations.html">Request access</a>
+        </div>
+      </section>
+
+      <!-- ============ VISUAL + TEXT ============ -->
+      <section class="collections-visual reverse">
+        <div class="section-wrapper">
+          <div class="visual-img video-image">
+            <img src="cloud/assets/visual.png" alt="">
+            <button class="video-play" data-video="kRkty6a0__I" aria-label="Play video"></button>
+          </div>
+          <div class="visual-txt">
+            <h2 class="display-small">Become a generative AI leader today</h2>
+            <div class="body-large">Learn from the AI experts at Google Cloud and test your skills with hands-on activities. Then, sign up to get certified!</div>
+            <a class="btn btn-outlined btn-medium" href="#">Start path</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CREDENTIALS ACCORDION ============ -->
+      <section class="collections-tabs">
+        <div class="section-wrapper">
+          <h2>Future proof your career<br>with Google credentials</h2>
+          <span class="body-large">No matter where you are in your career journey, research says proving your skills with credentials results in more opportunities and higher pay. Find the Google credential that's right for you.</span>
+          <div class="accordion">
+            <div class="accordion-art">
+              <img data-idx="0" class="active" src="shared/assets/cred-certificates.svg" alt="">
+              <img data-idx="1" src="shared/assets/cred-badges.svg" alt="">
+              <img data-idx="2" src="shared/assets/cred-certifications.svg" alt="">
+            </div>
+            <div class="accordion-sections">
+              <div class="acc-section expanded" data-idx="0">
+                <button class="acc-head" aria-expanded="true"><h4>Kickstart your career with certificates</h4></button>
+                <div class="acc-body"><div class="acc-body-inner">
+                  <p>Unlock new career paths and gain in-demand skills with certificates. Complete a certificate learning path on Google Skills to earn a shareable digital credential. No prerequisites required.</p>
+                  <a href="certificate.html">Explore certificates</a>
+                </div></div>
+              </div>
+              <div class="acc-section" data-idx="1">
+                <button class="acc-head" aria-expanded="false"><h4>Level up with skill badges</h4></button>
+                <div class="acc-body"><div class="acc-body-inner">
+                  <p>Prove your practical, technical skills with skill badges. Complete a series of skill badge courses on Google Skills, earn a badge, then share your achievements with peers and employers.</p>
+                  <a href="skill-badge.html">Explore skill badges</a>
+                </div></div>
+              </div>
+              <div class="acc-section" data-idx="2">
+                <button class="acc-head" aria-expanded="false"><h4>Prove your expertise with certifications</h4></button>
+                <div class="acc-body"><div class="acc-body-inner">
+                  <p>Validate your knowledge and skills with industry-recognized Google Cloud certifications. Prove your ability to solve real-world business challenges with Google Cloud. The certification process involves passing a proctored exam.</p>
+                  <a href="certification.html">Expore certifications</a>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BOTTOM CTA ============ -->
+      <section class="collections-bottom">
+        <div class="section-wrapper">
+          <img class="continue-img" src="shared/assets/continue-shape.svg" alt="">
+          <h3 class="display-medium">Start building your skills today</h3>
+          <p class="body-large">Whether you’re all-in on AI, just want to brush up on the latest, or you’re here to skill up your team — welcome Google Cloud on Google Skills.</p>
+          <a class="btn btn-outlined btn-medium" href="catalog.html">Explore catalog</a>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer"></footer>
+  </div>
+</div>
+
+<script src="shared/shell.js"></script>
+<script src="cloud/data.js"></script>
+<script src="cloud/app.js"></script>
+</body>
+</html>

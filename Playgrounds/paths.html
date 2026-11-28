@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose Your Learning Path | Google Skills (playground)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500&family=Google+Sans+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="shared/assets/fonts/google-symbols.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/shell.css">
+<link rel="stylesheet" href="paths/styles.css">
+</head>
+<body data-nav="paths" data-rail="compact" data-crumb="Paths">
+
+<a class="skip-link" href="#main">Jump to content</a>
+
+<!-- Top bar, side nav, page header and footer come from shared/shell.js -->
+<header id="topbar"></header>
+
+<div class="shell">
+  <nav id="rail"></nav>
+
+  <div class="page">
+    <div id="page-header"></div>
+
+    <main id="main" class="paths-main">
+      <div class="paths-wrapper">
+        <img class="paths-shape top-full" src="paths/assets/shape-top-full.svg" alt="">
+        <img class="paths-shape middle" src="paths/assets/shape-middle.svg" alt="">
+        <img class="paths-shape bottom" src="paths/assets/shape-bottom.svg" alt="">
+
+        <!-- ============ INTRO ============ -->
+        <section class="paths-intro">
+          <h1 class="paths-headline">Shape <strong>your future</strong> self</h1>
+          <p class="body-large">Paths are collections of learnings designed to build deep skills in a particular area. Whether you're looking to earn achievements, build a collection of skill badges, or prepare for a certification, there are paths right for you. When you're done, share your accomplishments on social media and hiring platforms like LinkedIn and Credly.</p>
+        </section>
+
+        <!-- ============ CATEGORIES ============ -->
+        <section class="paths-categories" aria-label="Path categories">
+          <a href="#" class="category-block"><span class="category-icon"><span class="ms">spark</span></span><span class="category-title">AI / ML</span></a>
+          <a href="#" class="category-block"><span class="category-icon"><span class="ms">auto_awesome</span></span><span class="category-title">Agents</span></a>
+          <a href="#" class="category-block"><span class="category-icon"><span class="ms">analytics</span></span><span class="category-title">Data</span></a>
+          <a href="#" class="category-block"><span class="category-icon"><span class="ms">graph_5</span></span><span class="category-title">Dev Tools</span></a>
+          <a href="#" class="category-block"><span class="category-icon"><span class="ms">dns</span></span><span class="category-title">Infrastructure</span></a>
+          <a href="#" class="category-block"><span class="category-icon"><span class="ms">productivity</span></span><span class="category-title">Productivity</span></a>
+          <a href="#" class="category-block"><span class="category-icon"><span class="ms">encrypted</span></span><span class="category-title">Security</span></a>
+        </section>
+
+        <!-- ============ PATH CARDS (from data.js) ============ -->
+        <section class="paths-list">
+          <div class="learning-plans-grid" id="cards"></div>
+        </section>
+
+        <section class="explore">
+          <a class="btn btn-filled btn-medium" href="catalog.html">Explore more paths</a>
+        </section>
+
+        <!-- ============ GEAR: MEDIA + MESSAGE ============ -->
+        <section class="media" id="build-real-world-skills">
+          <div class="media-msg-body">
+            <div class="media-msg-text">
+              <h2 class="display-medium">Build the future of AI agents with GEAR</h2>
+              <span class="body-large"><strong>Stop prototyping and start shipping.</strong> Join the Gemini Agent Ready (GEAR) program to learn how to deploy enterprise-grade agents at scale. Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills.</span>
+              <a class="btn btn-outlined btn-medium" href="#">Join GEAR</a>
+            </div>
+            <div class="media-msg-thumbnail video-image">
+              <img src="shared/assets/gear.png" alt="">
+              <button class="video-play" data-video="yY-Eu_-jqP4" aria-label="Play video"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CREDENTIALS ACCORDION ============ -->
+        <section class="credentials" id="get-credentialed">
+          <h2 class="display-medium credential-title">Which credential is right for you?</h2>
+          <span class="body-large credential-description">Certifications can be a big step, and a big investment. Need to build your skills first? Explore our Skill Badges and Certificates.</span>
+          <div class="accordion">
+            <div class="accordion-art">
+              <img data-idx="0" class="active" src="shared/assets/cred-certificates.svg" alt="">
+              <img data-idx="1" src="shared/assets/cred-badges.svg" alt="">
+              <img data-idx="2" src="shared/assets/cred-certifications.svg" alt="">
+            </div>
+            <div class="accordion-sections">
+              <div class="acc-section expanded" data-idx="0">
+                <button class="acc-head" aria-expanded="true"><h3>Kickstart your career with certificates</h3></button>
+                <div class="acc-body"><div class="acc-body-inner">
+                  <p>Unlock new career paths and gain in-demand skills with certificates. Complete a certificate learning path on Google Skills to earn a shareable digital credential. No prerequisites required.</p>
+                  <a href="certificate.html">Explore certificates</a>
+                </div></div>
+              </div>
+              <div class="acc-section" data-idx="1">
+                <button class="acc-head" aria-expanded="false"><h3>Level up with skill badges</h3></button>
+                <div class="acc-body"><div class="acc-body-inner">
+                  <p>Prove your practical, technical skills with skill badges. Complete a series of skill badge courses on Google Skills, earn a badge, then share your achievements with peers and employers.</p>
+                  <a href="skill-badge.html">Explore skill badges</a>
+                </div></div>
+              </div>
+              <div class="acc-section" data-idx="2">
+                <button class="acc-head" aria-expanded="false"><h3>Prove your expertise with certifications</h3></button>
+                <div class="acc-body"><div class="acc-body-inner">
+                  <p>Validate your knowledge and skills with industry-recognized Google Cloud certifications. Prove your ability to solve real-world business challenges with Google Cloud. The certification process involves passing a proctored exam.</p>
+                  <a href="certification.html">Explore certifications</a>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CONTINUE ============ -->
+        <section class="continue">
+          <img class="continue-img" src="shared/assets/continue-shape.svg" alt="">
+          <h2 class="display-medium">Continue your learning journey</h2>
+          <p class="body-large">Track your learning progress, check out featured content, and celebrate your achievements.</p>
+          <a class="btn btn-outlined btn-medium" href="homepage.html">Visit dashboard</a>
+        </section>
+      </div>
+    </main>
+
+    <footer id="footer"></footer>
+  </div>
+</div>
+
+<script src="shared/shell.js"></script>
+<script src="paths/data.js"></script>
+<script src="paths/app.js"></script>
+</body>
+</html>

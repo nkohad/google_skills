@@ -1,0 +1,5 @@
+/* Technical certification playground — page-specific styles.
+   The layout is shared with the other Credentials pages in shared/credentials.css; add overrides for this page here. */
+
+/* The live page shows this page's video button in red */
+.video-play { color: #ff0000; }
