@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Skills — Homepage (playground)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500&family=Google+Sans+Display:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Jump to content</a>
+
+<!-- ============ TOP APP BAR ============ -->
+<header class="topbar">
+  <button class="icon-btn" id="menu-toggle" aria-label="Menu"><span class="ms">menu</span></button>
+  <a class="logo" href="#" aria-label="Google Skills"><img src="assets/logo.png" alt="Google Skills" width="128" height="24"></a>
+
+  <form class="topbar-search" role="search" onsubmit="return false">
+    <input type="search" placeholder="What do you want to learn today?" aria-label="Search">
+    <button class="icon-btn" aria-label="Search"><span class="ms">search</span></button>
+  </form>
+
+  <div class="topbar-actions">
+    <div class="menu-anchor">
+      <button class="icon-btn" data-menu="help-menu" aria-label="Help options"><span class="ms">help</span></button>
+      <div class="menu" id="help-menu" role="menu">
+        <a role="menuitem" href="#">Help Center</a>
+        <a role="menuitem" href="#">Contact Us</a>
+        <a role="menuitem" href="#">Report Illegal Content</a>
+      </div>
+    </div>
+    <div class="menu-anchor">
+      <button class="icon-btn" data-menu="lang-menu" aria-label="Language options"><span class="ms">language</span></button>
+      <div class="menu menu-scroll" id="lang-menu" role="menu">
+        <a href="#">العربية</a><a href="#">Deutsch</a><a href="#" class="selected">English</a>
+        <a href="#">español (Latinoamérica)</a><a href="#">français</a><a href="#">français (Canada)</a>
+        <a href="#">עברית</a><a href="#">bahasa Indonesia</a><a href="#">italiano</a><a href="#">日本語</a>
+        <a href="#">한국어</a><a href="#">polski</a><a href="#">português (Brasil)</a><a href="#">português (Portugal)</a>
+        <a href="#">русский</a><a href="#">Türkçe</a><a href="#">українська</a><a href="#">简体中文</a><a href="#">繁體中文</a>
+      </div>
+    </div>
+    <a class="btn btn-text" href="#">Sign in</a>
+    <a class="btn btn-filled" href="#">Join</a>
+  </div>
+</header>
+
+<div class="shell">
+  <!-- ============ SIDE NAV (rail) ============ -->
+  <nav class="rail" id="rail" aria-label="Primary">
+    <a class="fab" href="#" aria-label="Sign in"><span class="ms">login</span><span class="fab-label">Sign in</span></a>
+
+    <a class="rail-item active" href="#"><span class="rail-icon"><span class="ms filled">home</span></span><span class="rail-label">Home</span></a>
+    <a class="rail-item" href="#"><span class="rail-icon"><span class="ms">book_2</span></span><span class="rail-label">Catalog</span></a>
+    <a class="rail-item" href="#"><span class="rail-icon"><span class="ms">conversion_path</span></span><span class="rail-label">Paths</span></a>
+
+    <div class="rail-group">
+      <button class="rail-item" aria-expanded="false"><span class="rail-icon"><span class="ms">category</span><span class="ms chevron">arrow_drop_down</span></span><span class="rail-label">Collections</span></button>
+      <div class="rail-sub">
+        <a href="#">AI Boost Bites</a><a href="#">Cloud</a><a href="#">DeepMind</a>
+      </div>
+    </div>
+    <div class="rail-group">
+      <button class="rail-item" aria-expanded="false"><span class="rail-icon"><span class="ms">license</span><span class="ms chevron">arrow_drop_down</span></span><span class="rail-label">Credentials</span></button>
+      <div class="rail-sub">
+        <a href="#">Certificate</a><a href="#">Skill badge</a><a href="#">Certification</a>
+      </div>
+    </div>
+
+    <a class="rail-item" href="#"><span class="rail-icon"><span class="ms">subscriptions</span></span><span class="rail-label">Subscriptions</span></a>
+    <a class="rail-item" href="#"><span class="rail-icon"><span class="ms">corporate_fare</span></span><span class="rail-label">Organizations</span></a>
+  </nav>
+
+  <div class="page">
+    <!-- ============ CONSOLE BANNER ============ -->
+    <aside class="console-banner" aria-label="Free trial">
+      <span>Apply your skills in Google Cloud console</span>
+      <a class="btn btn-outlined-white" href="#">Get started</a>
+    </aside>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="floaters" aria-hidden="true">
+          <div id="f-path" class="float" style="--delay:-1s"><img src="assets/path.png" class="rotate" alt=""></div>
+          <img src="assets/lab.png" class="floatAndRotateSmall" id="f-lab" alt="">
+          <img src="assets/lesson.png" class="float" id="f-lesson" alt="">
+          <div id="f-course2" class="float" style="--delay:-3s"><img src="assets/course2.png" class="rotate" alt=""></div>
+          <div id="f-module" class="rotate"><img src="assets/module.png" class="float" style="--delay:-2s" alt=""></div>
+          <div id="f-course" class="float" style="--delay:-5s"><img src="assets/course.png" class="rotateReverse" alt=""></div>
+          <img src="assets/lab.png" class="floatAndRotateSmall reverse" id="f-lab2" alt="">
+          <div id="f-path2" class="float" style="--delay:-8s"><img src="assets/path2.png" class="rotateReverse" alt=""></div>
+        </div>
+
+        <div class="hero-body">
+          <h1 class="display-large">Build AI skills for tomorrow, today</h1>
+          <p class="hero-sub">Whether you’re just getting started or looking to deepen your knowledge, future proof your skills on Google’s new learning platform built for you.</p>
+
+          <form class="hero-search" role="search" onsubmit="return false">
+            <input type="search" id="hero-search-input" placeholder="What do you want to learn today?" aria-label="What do you want to learn today?">
+            <button class="icon-btn clear hidden" type="button" aria-label="Clear search"><span class="ms">close</span></button>
+            <button class="icon-btn" aria-label="Search"><span class="ms">search</span></button>
+          </form>
+          <div class="hero-suggestions">
+            <a class="suggestion" href="#"><span class="ms">prompt_suggestion</span>AI Boost Bites</a>
+            <a class="suggestion" href="#"><span class="ms">prompt_suggestion</span>DeepMind</a>
+            <a class="suggestion" href="#"><span class="ms">prompt_suggestion</span>Gemini</a>
+          </div>
+
+          <a class="btn btn-filled hero-cta" href="#">Get started</a>
+        </div>
+      </section>
+
+      <!-- ============ FLOATING SECTION NAV ============ -->
+      <nav class="section-nav" aria-label="Page sections">
+        <a href="#learn-ai" class="active">Learn AI</a>
+        <a href="#join-gear">Join GEAR</a>
+        <a href="#train-your-team">Train your team</a>
+        <a href="#get-credentialed">Get credentialed</a>
+      </nav>
+
+      <div class="blocks">
+        <!-- ============ SKILL UP ON AI (dark) ============ -->
+        <section class="block trending" id="learn-ai">
+          <div class="top-matter">
+            <h2 class="display-medium">Skill up on <strong class="ai-gradient">AI</strong> today</h2>
+            <p class="subheader">AI isn’t a future state. It’s here to stay. With more than a decade of AI innovation and integration in the cloud, Google is your trusted partner in navigating this new reality.</p>
+          </div>
+
+          <div class="categories" role="tablist" aria-label="Topics"></div>
+          <div class="cards" id="cards"></div>
+
+          <a class="btn btn-tonal" href="#">Explore catalog</a>
+        </section>
+
+        <!-- ============ JOIN GEAR ============ -->
+        <section class="block media-msg" id="join-gear">
+          <div class="media-msg-text">
+            <h2 class="display-medium">Learn and build with other developers</h2>
+            <p>Continuous learning starts with community. Join the GEAR program and fuel your cloud journey with 35 monthly credits for hands-on learning in Google Skills, at no cost to you.</p>
+            <a class="btn btn-outlined" href="#">Join GEAR</a>
+          </div>
+          <div class="media-msg-thumb">
+            <img src="assets/gear.png" alt="GEAR — Gemini Agent Ready">
+          </div>
+        </section>
+
+        <!-- ============ STATISTICS ============ -->
+        <section class="block stats" id="train-your-team">
+          <span class="team-chip"><span class="ms">corporate_fare</span>For teams</span>
+          <h2 class="display-medium">Hands-on learning is better for business</h2>
+          <div class="metrics">
+            <div class="metric">
+              <h3>77%</h3>
+              <p>of <a href="#">learners</a> prefer some level of instructor-led training vs. on-demand training alone.</p>
+            </div>
+            <div class="metric">
+              <h3>90%</h3>
+              <p>of <a href="#">instructor-led learning</a> is completed vs. less than 5% of self-paced.</p>
+            </div>
+            <div class="metric">
+              <h3>133%</h3>
+              <p>increase in <a href="#">employee retention</a> when companies invest in hands-on learning.</p>
+            </div>
+          </div>
+          <a class="btn btn-outlined" href="#">Skill up your workforce</a>
+        </section>
+
+        <!-- ============ CREDENTIALS ============ -->
+        <section class="block credentials" id="get-credentialed">
+          <div class="credentials-header">
+            <h2 class="display-medium">Future proof your career with Google credentials</h2>
+            <p class="credential-description">Certifications can be a big step, and a big investment. Need to build your skills first? Explore our Skill Badges and Certificates.</p>
+          </div>
+
+          <div class="accordion">
+            <div class="accordion-art">
+              <img data-idx="0" class="active" src="assets/cred-certificates.svg" alt="">
+              <img data-idx="1" src="assets/cred-badges.svg" alt="">
+              <img data-idx="2" src="assets/cred-certifications.svg" alt="">
+            </div>
+            <div class="accordion-sections">
+              <div class="acc-section expanded" data-idx="0">
+                <button class="acc-head" aria-expanded="true"><h3>Kickstart your career with certificates</h3></button>
+                <div class="acc-body"><div class="acc-body-inner">
+                  <p>Unlock new career paths and gain in-demand skills with certificates. Complete a certificate learning path on Google Skills to earn a shareable digital credential. No prerequisites required.</p>
+                  <a href="#">Explore certificates</a>
+                </div></div>
+              </div>
+              <div class="acc-section" data-idx="1">
+                <button class="acc-head" aria-expanded="false"><h3>Level up with skill badges</h3></button>
+                <div class="acc-body"><div class="acc-body-inner">
+                  <p>Prove your practical, technical skills with skill badges. Complete a series of skill badge courses on Google Skills, earn a badge, then share your achievements with peers and employers.</p>
+                  <a href="#">Explore skill badges</a>
+                </div></div>
+              </div>
+              <div class="acc-section" data-idx="2">
+                <button class="acc-head" aria-expanded="false"><h3>Prove your expertise with certifications</h3></button>
+                <div class="acc-body"><div class="acc-body-inner">
+                  <p>Validate your knowledge and skills with industry-recognized Google Cloud certifications. Prove your ability to solve real-world business challenges with Google Cloud. The certification process involves a rigorous exam.</p>
+                  <a href="#">Explore certifications</a>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ START BUILDING ============ -->
+        <section class="block closing">
+          <img src="assets/superg.svg" alt="" width="64" height="64">
+          <h2 class="display-medium">Start building your tomorrow, today</h2>
+          <p>Whether you’re all-in on AI, just want to brush up on the latest, or you’re here to skill up your team — get ready for the latest innovations with the technical experts behind Google Skills.</p>
+          <a class="btn btn-filled" href="#">Get started</a>
+        </section>
+      </div>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <a class="footer-logo" href="#"><img src="assets/logo.png" alt="Google Skills" width="128" height="24"></a>
+      <div class="footer-row">
+        <a href="#">Home</a><a href="#">Catalog</a><a href="#">Paths</a><a href="#">Subscriptions</a>
+        <a href="#">Activities</a><a href="#">Achievements</a><a href="#">Settings</a><a href="#">Sign in or Join</a>
+      </div>
+      <div class="footer-row">
+        <a href="#" class="yt"><span class="ms">smart_display</span>Youtube</a>
+        <a href="#">Help Center</a><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Manage cookies</a>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
