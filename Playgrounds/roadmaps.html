@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build or continue a plan | Google Skills (playground)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500&family=Google+Sans+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="shared/assets/fonts/google-symbols.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/shell.css">
+<link rel="stylesheet" href="shared/roadmap.css">
+<link rel="stylesheet" href="roadmaps/styles.css">
+</head>
+<body data-nav="roadmaps" data-rail="compact" data-crumb="Roadmaps" data-console="off">
+
+<a class="skip-link" href="#main">Jump to content</a>
+
+<!-- Top bar, side nav, page header and footer come from shared/shell.js -->
+<header id="topbar"></header>
+
+<div class="shell">
+  <nav id="rail"></nav>
+
+  <div class="page">
+    <div id="page-header"></div>
+
+    <main id="main" class="rm-main" tabindex="-1">
+      <div class="rm-wrap">
+        <div id="notices"></div>
+        <div class="rm-head">
+          <div>
+            <h1 id="page-h1" tabindex="-1">Build or continue a plan</h1>
+            <p class="body-large rm-lede">Name a class, a job or another goal and get a list of skills to learn. Pick up where you left off at any time.</p>
+          </div>
+          <a class="btn btn-filled btn-medium" id="new-btn" href="goals.html"><span class="ms" aria-hidden="true">add</span>New roadmap</a>
+        </div>
+        <div id="content"></div>
+      </div>
+    </main>
+
+    <footer id="footer"></footer>
+  </div>
+</div>
+
+<script src="shared/shell.js"></script>
+<script src="shared/roadmap.js"></script>
+<script src="roadmaps/data.js"></script>
+<script src="roadmaps/app.js"></script>
+</body>
+</html>
