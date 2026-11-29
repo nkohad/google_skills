@@ -1,0 +1,5 @@
+/* Roadmap placeholder */
+.road-ph { text-align: center; padding: 64px 32px; }
+.road-ph > .ms { font-size: 48px; color: var(--primary); }
+.road-ph h1 { margin: 8px 0 16px; }
+.road-ph .note { margin-top: 16px; color: var(--on-surface-variant); }

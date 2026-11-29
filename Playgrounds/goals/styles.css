@@ -1,0 +1,29 @@
+/* Goals and timeline */
+/* The wireframe has no card around the form: questions sit directly on the page */
+.goals-form.flow-card { background: none; border: 0; border-radius: 0; padding: 0; }
+.goals-form { display: flex; flex-direction: column; gap: 32px; margin-top: 24px; }
+.goals-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.goals-form legend { font: 400 22px/28px var(--font-brand); padding: 0; margin-bottom: 16px; }
+.chips { min-height: 0; margin-bottom: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 4px 0 12px; border-radius: 8px; background: var(--secondary-container); color: var(--on-secondary-container); font: 500 14px/20px var(--font-text); }
+.chip button { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
+.chip button:hover { background: rgba(0,74,119,.12); }
+.chip .ms { font-size: 18px; }
+.combo { position: relative; max-width: 420px; }
+.combo > .ms { position: absolute; left: 16px; top: 14px; font-size: 20px; color: var(--on-surface-variant); pointer-events: none; }
+.combo input { width: 100%; height: 48px; padding: 0 16px 0 48px; border: 1px solid var(--outline); border-radius: 100px; font: 400 16px/24px var(--font-text); color: var(--on-surface); background: var(--surface); }
+.combo input:focus { outline: 2px solid var(--primary); outline-offset: -1px; border-color: var(--primary); }
+.combo ul { position: absolute; z-index: 20; left: 0; right: 0; top: 54px; margin: 0; padding: 8px 0; list-style: none; background: var(--surface); border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px 2px rgba(0,0,0,.15); max-height: 280px; overflow: auto; }
+.combo li { padding: 12px 20px; font: 400 14px/20px var(--font-text); cursor: pointer; }
+.combo li:hover, .combo li:focus { background: var(--surface-container); }
+.combo li.none { color: var(--on-surface-variant); cursor: default; }
+.radios { display: flex; flex-direction: column; gap: 4px; }
+.radio { display: inline-flex; align-items: center; gap: 12px; padding: 8px 12px 8px 0; font: 400 16px/24px var(--font-text); cursor: pointer; width: fit-content; }
+.radio input { position: absolute; opacity: 0; }
+.rb { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--on-surface-variant); position: relative; transition: border-color .15s; flex: none; }
+.rb::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--primary); transform: scale(0); transition: transform .15s var(--ease); }
+.radio:hover .rb { border-color: var(--on-surface); }
+.radio input:checked + .rb { border-color: var(--primary); }
+.radio input:checked + .rb::after { transform: scale(1); }
+.radio input:focus-visible + .rb { outline: 2px solid var(--primary); outline-offset: 3px; }
+.goals-form .flow-actions { margin-top: 0; }
