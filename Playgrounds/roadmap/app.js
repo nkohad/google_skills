@@ -2,6 +2,7 @@
   const flow = window.Flow.get();
   const role = window.ROLE_NAMES.includes(flow.role) ? flow.role : 'Cloud Engineer';
   const { have, learn, total } = window.analyse(role);
+  document.getElementById('stepper').innerHTML = window.Flow.stepper(4);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
