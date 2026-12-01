@@ -20,7 +20,7 @@ const SKILL_OPTIONS = [
 
 export default function MentorSession() {
   const { menteeId = 'alex' } = useParams();
-  const { roadmap, drafts } = useStore();
+  const { roadmap, drafts, helpRequest, shareContext } = useStore();
   const mentee = MENTEES.find(m => m.id === menteeId) || MENTEES[0];
 
   const draft = drafts[menteeId] || {};
@@ -32,6 +32,7 @@ export default function MentorSession() {
   const [sent, setSent] = useState(false);
 
   const pct = mentee.id === 'alex' ? progressOf(roadmap) : mentee.progress;
+  const help = mentee.id === 'alex' && shareContext ? helpRequest : null;
   const toggleSkill = s => setSkills(v => (v.includes(s) ? v.filter(x => x !== s) : [...v, s]));
 
   function submit() {
@@ -155,6 +156,12 @@ export default function MentorSession() {
 
             <Panel tone="info">
               <p className="label-medium text-primary">What they asked for</p>
+              {help && (
+                <p className="body-medium mt-1 text-[#3c4043]">
+                  Help with {help.skill}{help.company ? ` for ${help.company}` : ''}. Finished {help.lab} and reviewed{' '}
+                  {help.reviewed} of {help.total} interview questions.
+                </p>
+              )}
               <p className="body-medium mt-1 italic text-[#3c4043]">
                 &ldquo;I can build the model but I freeze when someone asks me which metric matters
                 and why. I need to be able to say it out loud in an interview.&rdquo;

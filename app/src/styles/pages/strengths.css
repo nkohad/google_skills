@@ -12,7 +12,7 @@
 .learn-item.open { border-color: var(--primary); background: var(--surface-container-low); }
 .learn-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 16px 16px 20px; text-align: left; border-radius: 16px; }
 .learn-head:hover { background: rgba(31,31,31,.04); }
-.learn-head .rank { font: 500 20px/28px var(--font-brand); color: var(--on-surface-variant); }
+.learn-head .rank { flex: none; width: 28px; font: 500 20px/28px var(--font-brand); color: var(--on-surface-variant); }
 .learn-head .name { flex: 1; font: 500 16px/24px var(--font-text); }
 .learn-head .chev { transition: transform .2s var(--ease); color: var(--on-surface-variant); }
 .learn-item.open .chev { transform: rotate(180deg); }

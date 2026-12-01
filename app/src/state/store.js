@@ -5,7 +5,8 @@
 //   localStorage  "roadmap.items"    the learner's saved roadmaps
 //   localStorage  "roadmap.signedIn" mock sign-in flag
 //   sessionStorage "skills-flow-v1"  in-flight roadmap answers
-//   localStorage  "launchpad.v1"     mentors, pods, bookings
+//   localStorage  "launchpad.v1"     mentors, pods, bookings, help requests
+//   localStorage  "labs.v1"          lab progress and Interview Lens answers, per lab
 //
 // One rule drives the shape here: there is a single world, and Learner and
 // Mentor are two views onto it. A session booked as a learner appears on the
@@ -19,6 +20,7 @@ const RM_KEY = 'roadmap.items';
 const SIGN_KEY = 'roadmap.signedIn';
 const FLOW_KEY = 'skills-flow-v1';
 const LP_KEY = 'launchpad.v1';
+const LABS_KEY = 'labs.v1';
 
 let storageOk = true;
 const mem = {};
@@ -61,6 +63,7 @@ const LP_DEFAULTS = {
   shareContext: true,
   feedback: [],
   focusSkills: [],
+  helpRequest: null, // sent from the Interview Lens
   learnerZone: 'ET',
   learnerAvailability: [
     { day: 'Tue', from: 17, to: 20 },
@@ -200,7 +203,7 @@ function journeyRoadmap(lp, list) {
 
 // Sample mentors and pods only exist for pm, swe, data and ux. Other paths borrow the
 // closest one until pod 3 adds their own.
-const NEAREST_GOAL = { cloud: 'swe', sec: 'swe', devops: 'swe', ml: 'data' };
+const NEAREST_GOAL = { cloud: 'swe', sec: 'swe', devops: 'swe', ml: 'data', ba: 'data' };
 
 export function getRoadmap() {
   const lp = getLP();
@@ -208,7 +211,9 @@ export function getRoadmap() {
   if (journey) {
     const open = (journey.gaps || []).filter(g => g.status !== 'Done' && g.source !== 'Mentor feedback');
     const base = roadmapFromPath(pathById(lp, journey.pathId));
-    const currentModule = open[0]?.skill || journey.currentModule || base.currentModule;
+    // The module the learner chose to start, while it is still open, otherwise the first open one.
+    const started = open.find(g => g.skill === journey.startedModule);
+    const currentModule = (started || open[0])?.skill || journey.currentModule || base.currentModule;
     return withFocus({
       ...base,
       ...journey,
@@ -243,7 +248,7 @@ export function getRoadmap() {
 }
 
 // Answers given so far in the roadmap flow (goals, documents, strengths, roadmap).
-const FLOW_DEFAULTS = { docs: {}, role: 'Cloud Engineer', timeline: '1 month', hours: '' };
+const FLOW_DEFAULTS = { docs: {}, role: 'Cloud Engineer', timeline: '1 month', hours: '', readyDate: '', customHours: '', jd: null };
 export const getFlow = () => ({ ...FLOW_DEFAULTS, ...parse(rd(FLOW_KEY, sessionStorage), {}) });
 export function setFlow(patch) {
   wr(FLOW_KEY, JSON.stringify({ ...getFlow(), ...patch }), sessionStorage);
@@ -260,6 +265,56 @@ export function upsertRoadmap(item) {
   const i = list.findIndex(r => r.id === item.id);
   wr(RM_KEY, JSON.stringify(i >= 0 ? list.map((r, n) => (n === i ? item : r)) : [item, ...list]));
   emit();
+}
+
+// -------------------------------------------------------------------- labs
+const LAB_DEFAULTS = {
+  panel: 'collapsed', expanded: null, revealed: [], checked: [], completed: false, endsAt: null, status: 'to-learn',
+};
+const allLabs = () => parse(rd(LABS_KEY), {});
+export const getLabState = id => ({ ...LAB_DEFAULTS, ...allLabs()[id] });
+export function saveLab(id, patch) {
+  wr(LABS_KEY, JSON.stringify({ ...allLabs(), [id]: { ...getLabState(id), ...patch } }));
+  emit();
+}
+
+// A gap as the lab outcome leaves it: 'interview-ready' | 'needs-help' | 'to-learn'.
+// touched keeps a finished one listed as a module in Launchpad.
+export function withLabStatus(gap, status) {
+  if (status === 'interview-ready') return { ...gap, status: 'Done', touched: true, fromLab: true };
+  if (status === 'needs-help') return { ...gap, status: 'Partial', touched: true, fromLab: true };
+  return gap.fromLab ? { ...gap, status: 'To learn', touched: false, fromLab: false } : gap;
+}
+export function setLabStatus(lab, status, patch) {
+  const list = getSavedRoadmaps().map(r => (r.flowAt && lab.roadmapRoles.includes(r.roleKey)
+    ? { ...r, gaps: r.gaps.map(g => (g.skill === lab.skill ? withLabStatus(g, status) : g)), updatedAt: new Date().toISOString() }
+    : r));
+  wr(RM_KEY, JSON.stringify(list));
+  saveLab(lab.id, { ...patch, status });
+}
+export const sendHelpRequest = request => setLP({ helpRequest: { ...request, createdAt: new Date().toISOString() } });
+export const clearHelpRequest = () => setLP({ helpRequest: null });
+
+// Puts the job description and lab demo back to the start.
+export function resetLens(labs) {
+  for (const lab of labs) setLabStatus(lab, 'to-learn');
+  wr(RM_KEY, JSON.stringify(getSavedRoadmaps().map(r => (r.flowAt
+    ? { ...r, startedModule: undefined, gaps: r.gaps.map(g => (g.touched ? { ...g, status: 'To learn', touched: false } : g)) } : r))));
+  wr(LABS_KEY, '{}');
+  setFlow({ jd: null });
+  clearHelpRequest();
+}
+// Lessons ticked off on a course page, by module.
+export const getLessons = skill => getLabState('course:' + skill).lessons || [];
+export const setLessons = (skill, lessons) => saveLab('course:' + skill, { lessons });
+// For modules without a lab, which have no Lens to finish them.
+export function setModuleDone(roadmapId, skill, done) {
+  const r = getSavedRoadmaps().find(x => x.id === roadmapId);
+  if (r) upsertRoadmap({ ...r, gaps: r.gaps.map(g => (g.skill === skill ? { ...g, status: done ? 'Done' : 'To learn', touched: done } : g)) });
+}
+export function startModule(roadmapId, skill) {
+  const r = getSavedRoadmaps().find(x => x.id === roadmapId);
+  if (r) upsertRoadmap({ ...r, startedModule: skill });
 }
 
 export const isSignedIn = () => rd(SIGN_KEY) !== 'false'; // mock: signed in unless set to false
@@ -472,6 +527,7 @@ function getSnapshot() {
       allPods: allPods(lp),
       mentor: activeMentor(lp),
       flow: getFlow(),
+      labs: allLabs(),
       signedIn: isSignedIn(),
       storageOk,
     };

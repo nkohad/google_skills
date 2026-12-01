@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import {
   Avatar, Breadcrumbs, Button, Card, Chip, FocusAreas, Icon, Panel, ProgressBar,
 } from '../components/ui.jsx';
+import HelpRequest from '../components/HelpRequest.jsx';
 import PathDialog from '../components/PathDialog.jsx';
 import { MENTORS } from '../data/mentors.js';
 import { progressOf, useStore } from '../state/store.js';
@@ -42,7 +43,7 @@ function Tile({ to, icon, title, body, cta, tone = 'neutral', badge }) {
 }
 
 export default function LaunchpadHome() {
-  const { roadmap, bookings, myPods } = useStore();
+  const { roadmap, bookings, myPods, helpRequest } = useStore();
   const [goalOpen, setGoalOpen] = useState(false);
   const pct = progressOf(roadmap);
   const next = bookings[0];
@@ -61,6 +62,8 @@ export default function LaunchpadHome() {
           </p>
         </div>
       </div>
+
+      <HelpRequest request={helpRequest} />
 
       {/* goal + progress */}
       <Card className="flex flex-col gap-4 p-6">

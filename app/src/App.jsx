@@ -6,12 +6,13 @@ import Goals from './screens/journey/Goals.jsx';
 import Documents from './screens/journey/Documents.jsx';
 import Strengths from './screens/journey/Strengths.jsx';
 import Roadmap from './screens/journey/Roadmap.jsx';
+import Lab from './screens/lab/Lab.jsx';
 import Soon from './screens/Soon.jsx';
 import LaunchpadHome from './screens/LaunchpadHome.jsx';
 import MentorDirectory from './screens/MentorDirectory.jsx';
 import MentorProfile from './screens/MentorProfile.jsx';
 import BookingConfirmed from './screens/BookingConfirmed.jsx';
-import CourseInContext from './screens/CourseInContext.jsx';
+import Course from './screens/Course.jsx';
 import Pods from './screens/Pods.jsx';
 import PodSpace from './screens/PodSpace.jsx';
 import MentorDashboard from './screens/MentorDashboard.jsx';
@@ -61,12 +62,13 @@ export default function App() {
           <Route path="/documents" element={<Documents />} />
           <Route path="/strengths" element={<Strengths />} />
           <Route path="/roadmap" element={<Roadmap />} />
+          <Route path="/lab/:id" element={<Lab />} />
           <Route path="/soon/:page" element={<Soon />} />
           <Route path="/launchpad" element={<LaunchpadHome />} />
           <Route path="/mentors" element={<MentorDirectory />} />
           <Route path="/mentors/:id" element={<MentorProfile />} />
           <Route path="/booked/:id" element={<BookingConfirmed />} />
-          <Route path="/course" element={<CourseInContext />} />
+          <Route path="/course/:slug?" element={<Course />} />
           <Route path="/pods" element={<Pods />} />
           <Route path="/pods/:podId" element={<PodSpace />} />
           <Route path="/pod" element={<Navigate to="/pods" replace />} />

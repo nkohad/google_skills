@@ -32,11 +32,12 @@ Routes are hash-based, e.g. `index.html#/mentors`.
 | `#/documents` | Your documents | Step 2. Simulated upload. |
 | `#/strengths` | Strengths and gaps | Step 3. |
 | `#/roadmap` | Roadmap | Step 4. Saves the roadmap that Launchpad reads. |
+| `#/lab/:id` | Lab with Interview Lens | Pod 2's simulated lab, interview questions and wrap-up. |
 | `#/launchpad` | Launchpad overview | Start of the mentor and pod screens. |
 | `#/mentors` | Mentor directory | Browse verified mentors, filter by session type. Sorted by relevance to the learner's roadmap, with a line on each card for how many learners on that roadmap the mentor has coached. |
 | `#/mentors/:id` | Mentor profile and booking | Reviews, rating breakdown, day and time picker. The blue panel above the confirm button shows exactly what the mentor will see, with a consent toggle. |
 | `#/booked/:id` | Booking confirmed | What was booked, and what was shared. |
-| `#/course` | In-course mentor prompt | A learner stalled on a module is offered mentors who finished that path, with roadmap context already attached. |
+| `#/course/:module` | Course with Interview Lens | Lessons, lab and Lens for a roadmap module, with mentors for learners who are stuck. |
 | `#/pod` | Pod space | Peers shown by roadmap position, weekly session, rotating pairing, activity feed. |
 | `#/mentor` | Mentor dashboard | Mentee roadmap movement, and the credentials mentoring earns. |
 | `#/mentor/session/:menteeId` | Session and feedback | What the mentor knows before speaking, and structured feedback that writes back to the roadmap. |
@@ -50,7 +51,7 @@ shared without the control fighting it.
 ## State
 
 Everything is in `src/state/store.js`, kept in browser storage under `roadmap.items`,
-`roadmap.signedIn`, `skills-flow-v1` and `launchpad.v1`. Build a roadmap first and Launchpad uses
+`roadmap.signedIn`, `skills-flow-v1`, `launchpad.v1` and `labs.v1`. Build a roadmap first and Launchpad uses
 it; open Launchpad cold and it uses a sample. Mentor feedback is written into the saved roadmap.
 
 ## Styles

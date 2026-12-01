@@ -43,51 +43,12 @@ function ModuleRow({ m }) {
   );
 }
 
-export default function CourseInContext() {
-  const { roadmap, myPods } = useStore();
-  // From the goals flow, the modules are the learner's own skill gaps, so "Module 1"
-  // here is the same Module 1 they started on the roadmap page.
-  const modules = roadmap.fromFlow
-    ? roadmap.gaps.filter(g => g.hours && (g.status !== 'Done' || g.touched)).map(g => ({
-        name: g.skill,
-        state: g.status === 'Done' ? 'done' : g.skill === roadmap.currentModule ? 'current' : 'todo',
-        dur: `~${g.hours} hours`,
-      }))
-    : COURSE_MODULES;
-  const doneCount = modules.filter(m => m.state === 'done').length;
-  const myPod = myPods[0];
+// Also used on the course page that comes from the roadmap flow.
+export function Nudge({ roadmap, myPod, module = roadmap.currentModule }) {
   const pct = progressOf(roadmap);
   const suggested = (roadmap.fromFlow ? MENTORS.filter(m => m.goals.includes(roadmap.goalId)) : MENTORS).slice(0, 3);
-
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-5">
-      <Breadcrumbs items={roadmap.fromFlow ? [roadmap.roadmapName, roadmap.currentModule] : ['Catalog', 'Integrate Generative AI Into Your Data Workflow']} />
-
-      <div className="flex flex-wrap items-start gap-5">
-        <div className="flex min-w-0 flex-[999_1_540px] flex-col gap-5">
-          {/* course header */}
-          <Card className="flex flex-col gap-3 p-6">
-            <div className="flex flex-wrap gap-2">
-              <Chip>Course</Chip>
-              <Chip>Skill badge</Chip>
-              <Chip tone="pod">Featured</Chip>
-            </div>
-            <h1 className="headline-medium text-on-surface">{roadmap.currentCourse}</h1>
-            <div className="flex flex-wrap items-center gap-2.5 body-small text-on-surface-variant">
-              <span className="flex items-center gap-1.5">
-                <Icon name="schedule" size={16} />{roadmap.fromFlow ? modules.find(m => m.state === 'current')?.dur : '3 hours'}
-              </span>
-              <span className="text-outline-variant">&middot;</span>
-              <span>Intermediate</span>
-              <span className="text-outline-variant">&middot;</span>
-              <span>Part of {roadmap.title} roadmap</span>
-            </div>
-            <div className="flex items-center gap-3.5 pt-1">
-              <ProgressBar value={modules.length ? (doneCount / modules.length) * 100 : 0} label="Course progress" />
-              <span className="label-large whitespace-nowrap">{doneCount} of {modules.length} modules</span>
-            </div>
-          </Card>
-
+    <>
           {/* the nudge */}
           <Card className="flex flex-col gap-4 border-2 border-[var(--color-primary-container)] p-6 lp-enter">
             <div className="flex items-start gap-3">
@@ -129,7 +90,7 @@ export default function CourseInContext() {
               <Icon name="rocket_launch" size={16} className="text-primary" />
               <span className="body-small text-[#3c4043]">
                 Your request will include:{' '}
-                <strong className="font-medium">{roadmap.currentModule}</strong>, {roadmap.title}{' '}
+                <strong className="font-medium">{module}</strong>, {roadmap.title}{' '}
                 roadmap {pct}%, {(roadmap.badges || []).length} badges earned
               </span>
               <Link to="/mentors" className="ml-auto label-medium text-primary no-underline hover:underline">
@@ -161,6 +122,55 @@ export default function CourseInContext() {
               {myPod ? 'Open pod' : 'Find a pod'}
             </Button>
           </Panel>
+    </>
+  );
+}
+
+export default function CourseInContext() {
+  const { roadmap, myPods } = useStore();
+  // From the goals flow, the modules are the learner's own skill gaps, so "Module 1"
+  // here is the same Module 1 they started on the roadmap page.
+  const modules = roadmap.fromFlow
+    ? roadmap.gaps.filter(g => g.hours && (g.status !== 'Done' || g.touched)).map(g => ({
+        name: g.skill,
+        state: g.status === 'Done' ? 'done' : g.skill === roadmap.currentModule ? 'current' : 'todo',
+        dur: `~${g.hours} hours`,
+      }))
+    : COURSE_MODULES;
+  const doneCount = modules.filter(m => m.state === 'done').length;
+  const myPod = myPods[0];
+  const pct = progressOf(roadmap);
+
+  return (
+    <div className="mx-auto flex max-w-7xl flex-col gap-5">
+      <Breadcrumbs items={roadmap.fromFlow ? [roadmap.roadmapName, roadmap.currentModule] : ['Catalog', 'Integrate Generative AI Into Your Data Workflow']} />
+
+      <div className="flex flex-wrap items-start gap-5">
+        <div className="flex min-w-0 flex-[999_1_540px] flex-col gap-5">
+          {/* course header */}
+          <Card className="flex flex-col gap-3 p-6">
+            <div className="flex flex-wrap gap-2">
+              <Chip>Course</Chip>
+              <Chip>Skill badge</Chip>
+              <Chip tone="pod">Featured</Chip>
+            </div>
+            <h1 className="headline-medium text-on-surface">{roadmap.currentCourse}</h1>
+            <div className="flex flex-wrap items-center gap-2.5 body-small text-on-surface-variant">
+              <span className="flex items-center gap-1.5">
+                <Icon name="schedule" size={16} />{roadmap.fromFlow ? modules.find(m => m.state === 'current')?.dur : '3 hours'}
+              </span>
+              <span className="text-outline-variant">&middot;</span>
+              <span>Intermediate</span>
+              <span className="text-outline-variant">&middot;</span>
+              <span>Part of {roadmap.title} roadmap</span>
+            </div>
+            <div className="flex items-center gap-3.5 pt-1">
+              <ProgressBar value={modules.length ? (doneCount / modules.length) * 100 : 0} label="Course progress" />
+              <span className="label-large whitespace-nowrap">{doneCount} of {modules.length} modules</span>
+            </div>
+          </Card>
+
+          <Nudge roadmap={roadmap} myPod={myPod} />
 
           <Card className="flex flex-col gap-2 p-5">
             <h2 className="title-large mb-1">Modules</h2>

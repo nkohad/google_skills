@@ -33,6 +33,8 @@ export function pageInfo(pathname) {
   if (!first) return { id: 'home', console: true };
   if (first === 'soon') return { id: second };
   if (FLOW_PAGES.includes(first)) return { id: 'roadmaps', crumb: 'Your roadmap' };
+  if (first === 'lab') return { id: 'roadmaps' }; // the lab page draws its own breadcrumb
+  if (first === 'course') return { id: 'lp-course' }; // draws its own breadcrumb
   const lp = { launchpad: 'lp-home', mentors: 'lp-mentors', booked: 'lp-mentors', pods: 'lp-pods', pod: 'lp-pods', course: 'lp-course', mentor: 'lp-mentor' }[first];
   return { id: lp, launchpad: true };
 }

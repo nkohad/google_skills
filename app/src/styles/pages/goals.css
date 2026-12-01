@@ -28,4 +28,15 @@
 .radio input:checked + .rb::after { transform: scale(1); }
 .radio input:focus-visible + .rb { outline: 2px solid var(--primary); outline-offset: 3px; }
 .goals-form .flow-actions { margin-top: 0; }
+
+/* Job description and custom answers */
+.optional { font-size: 16px; color: var(--on-surface-variant); }
+.jd > p { color: var(--on-surface-variant); margin-bottom: 12px; }
+.jd textarea, .field input { border: 1px solid var(--outline); border-radius: 12px; padding: 12px 16px; font: 400 16px/24px var(--font-text); color: var(--on-surface); background: var(--surface); box-sizing: border-box; }
+.jd textarea { display: block; width: 100%; min-height: 140px; resize: vertical; }
+.field { display: flex; flex-direction: column; gap: 4px; max-width: 420px; margin-top: 12px; font: 500 14px/20px var(--font-text); }
+.field .error { color: #b3261e; font-weight: 400; }
+.link-btn { margin-top: 12px; color: var(--link); text-decoration: underline; font: 500 14px/20px var(--font-text); }
+.custom-btn { margin-top: 8px; height: 32px; padding: 0 16px; border: 1px solid var(--outline); border-radius: 8px; font: 500 14px/20px var(--font-text); }
+.custom-btn[aria-pressed="true"] { border-color: transparent; background: var(--secondary-container); color: var(--on-secondary-container); }
 }

@@ -372,4 +372,13 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; } /* as on the live site */
   .rm-build-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .footer { padding: 40px 24px; }
 }
+
+/* Between phone and full desktop the centered search would sit on top of the buttons, so it takes the space left over */
+@media (min-width: 721px) and (max-width: 1280px) {
+  .topbar-search { position: static; transform: none; flex: 0 1 432px; min-width: 0; width: auto; margin: 0 auto; }
+  .topbar-search input { min-width: 0; }
+  .topbar-actions, .logo, .topbar #menu-toggle { flex: none; }
+  .topbar-actions { margin-left: 0; }
+  .topbar .logo { margin-right: 8px; }
+}
 }

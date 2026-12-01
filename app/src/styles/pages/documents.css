@@ -14,4 +14,5 @@
 .doc-name { font: 400 14px/20px var(--font-text); color: var(--on-surface-variant); margin-right: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
 .btn-small { height: 32px; padding: 0 16px; }
 @media (max-width: 720px) { .doc-row { flex-wrap: wrap; } .doc-desc { flex-basis: calc(100% - 40px); } .doc-name { max-width: 140px; } }
+.gate { margin-top: 16px; color: #b3261e; }
 }

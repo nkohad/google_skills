@@ -23,13 +23,14 @@ function RatingBreakdown({ breakdown }) {
 
 // The consent panel. This is the screen's real argument: the learner sees
 // exactly what leaves Skills before it leaves, and can switch it off.
-function ContextPanel({ roadmap, share, onToggle, mentorName }) {
+function ContextPanel({ roadmap, help, share, onToggle, mentorName }) {
   const pct = progressOf(roadmap);
   const rows = [
     ['flag', `Goal: ${roadmap.title}`],
     ['route', `Roadmap ${pct}% complete`],
     ['workspace_premium', `${(roadmap.badges || []).length} skill badges earned`],
-    ['schedule', `Stuck on: ${roadmap.currentModule}`],
+    ['schedule', `Stuck on: ${help?.skill || roadmap.currentModule}`],
+    ...(help ? [['forum', `Interview Lens: ${help.reviewed} of ${help.total} interview questions reviewed`]] : []),
   ];
   return (
     <Panel tone="info" className="flex flex-col gap-2.5">
@@ -65,11 +66,11 @@ export default function MentorProfile() {
   const { id } = useParams();
   const navigate = useNavigate();
   const mentor = getMentor(id);
-  const { roadmap, shareContext, learnerZone } = useStore();
+  const { roadmap, shareContext, learnerZone, helpRequest } = useStore();
 
   const [type, setType] = useState(mentor?.sessionTypes[0] || 'Mock interview');
   const [time, setTime] = useState(null);
-  const [focus, setFocus] = useState('');
+  const [focus, setFocus] = useState(() => (helpRequest ? `${helpRequest.skill} interview questions${helpRequest.company ? ` for ${helpRequest.company}` : ''}` : ''));
 
   // Mentor hours live in the mentor's timezone; show them in the learner's.
   const byDay = useMemo(
@@ -111,7 +112,7 @@ export default function MentorProfile() {
       shareContext,
       roadmapTitle: roadmap.title,
       roadmapPct: progressOf(roadmap),
-      module: roadmap.currentModule,
+      module: helpRequest?.skill || roadmap.currentModule,
     });
     toast(`Booked with ${mentor.name} for ${activeDay} at ${time} ${learnerZone}.`);
     navigate(`/booked/${booking.id}`);
@@ -299,6 +300,7 @@ export default function MentorProfile() {
 
             <ContextPanel
               roadmap={roadmap}
+              help={helpRequest}
               share={shareContext}
               onToggle={setShareContext}
               mentorName={mentor.name}

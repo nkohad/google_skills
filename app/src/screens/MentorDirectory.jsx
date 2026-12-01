@@ -4,6 +4,7 @@ import {
   Avatar, Breadcrumbs, Button, Card, Chip, FocusAreas, Icon, Panel, Pill, ProgressBar, Stars,
   VerifiedBadge, EmptyState,
 } from '../components/ui.jsx';
+import HelpRequest from '../components/HelpRequest.jsx';
 import PathDialog from '../components/PathDialog.jsx';
 import MyAvailabilityDialog from '../components/MyAvailabilityDialog.jsx';
 import { describeWindows, sharedMinutes } from '../lib/availability.js';
@@ -103,7 +104,7 @@ function MentorCard({ mentor, goalId, learnerZone }) {
 }
 
 export default function MentorDirectory() {
-  const { roadmap, learnerAvailability, learnerZone } = useStore();
+  const { roadmap, learnerAvailability, learnerZone, helpRequest } = useStore();
   const goalId = roadmap.goalId || 'pm';
   const [type, setType] = useState('Mock interview');
   const [sort, setSort] = useState('relevance');
@@ -140,6 +141,8 @@ export default function MentorDirectory() {
           Verified industry professionals who can see where you are on your roadmap.
         </p>
       </div>
+
+      <HelpRequest request={helpRequest} onMentors />
 
       <RoadmapBanner roadmap={roadmap} onChangeGoal={() => setGoalOpen(true)} />
 

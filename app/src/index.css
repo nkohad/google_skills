@@ -11,6 +11,9 @@
 @import "./styles/pages/documents.css";
 @import "./styles/pages/strengths.css";
 @import "./styles/pages/roadmap.css";
+@import "./styles/pages/lens.css";
+@import "./styles/pages/lab.css";
+@import "./styles/pages/course.css";
 
 /* Tailwind names for the values in styles/tokens.css. Change colors there, not here. */
 @theme static {
