@@ -14,6 +14,7 @@
 // A saved roadmap:
 //   { id, title, targetType: "class"|"job"|"other", roles: [], stage, timeline,
 //     links: [], uploads: [{ name, kind }], gaps: [{ skill, demand, status, source, touched? }], updatedAt }
+// Roadmaps from the goals flow also carry flowAt, pathId, currentModule and badges (read by Launchpad).
 // "touched" is an extra flag set when the learner changes a status by hand, so the
 // mock transcript behaviour never overwrites their choice.
 (function () {
@@ -132,9 +133,9 @@
       el.innerHTML = `<div class="rm-table-wrap" role="region" aria-label="Gaps table. Scrolls sideways on small screens." tabindex="0">
         <table class="rm-table"><caption>Gaps identified for ${esc(o.role)} role</caption>
         <thead><tr><th scope="col">Skill</th><th scope="col">Employers who ask for it</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead>
-        <tbody>${o.gaps.map((g, i) => { const [k, t] = lvl(g.demand); return `<tr>
+        <tbody>${o.gaps.map((g, i) => { const [k, t] = lvl(g.demand), n = typeof g.demand === 'number'; return `<tr>
           <th scope="row">${esc(g.skill)}</th>
-          <td><div class="rm-demand"><div class="rm-dbar ${k}" aria-hidden="true"><i style="width:${g.demand}%"></i></div><span class="rm-dtext">${g.demand}%, ${t}</span></div></td>
+          <td><div class="rm-demand"><div class="rm-dbar ${k}" aria-hidden="true"><i style="width:${n ? g.demand : 0}%"></i></div><span class="rm-dtext">${n ? `${g.demand}%, ${t}` : 'Flagged by mentor'}</span></div></td>
           <td>${statusBtn(g, i)}</td>
           <td><button type="button" class="rm-src" data-src="${esc(g.source)}" aria-label="Open source: ${esc(g.source)}">${esc(g.source)}<span class="ms" aria-hidden="true">open_in_new</span></button></td></tr>`; }).join('')}</tbody></table></div>`;
       el.onclick = e => {

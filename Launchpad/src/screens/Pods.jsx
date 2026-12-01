@@ -89,7 +89,7 @@ function PodCard({ pod, mine, pathTitle, onJoin, onLeave }) {
 }
 
 export default function Pods() {
-  const { myPodIds, allPods, roadmap, paths, learnerZone } = useStore();
+  const { myPodIds, allPods, myPods, roadmap, paths, learnerZone } = useStore();
   const [onlyMyPath, setOnlyMyPath] = useState(true);
   const [createOpen, setCreateOpen] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(null);
@@ -103,12 +103,12 @@ export default function Pods() {
   const titleOf = id =>
     PATH_LIBRARY.find(p => p.id === id)?.title || paths.find(p => p.id === id)?.title || 'Custom path';
 
-  const mine = allPods.filter(p => myPodIds.includes(p.id));
+  const mine = myPods;
   const others = useMemo(() => {
     let list = allPods.filter(p => !myPodIds.includes(p.id));
-    if (onlyMyPath) list = list.filter(p => p.pathId === roadmap.pathId);
+    if (onlyMyPath) list = list.filter(p => p.pathId === roadmap.goalId || p.pathId === roadmap.pathId);
     return list;
-  }, [allPods, myPodIds, onlyMyPath, roadmap.pathId]);
+  }, [allPods, myPodIds, onlyMyPath, roadmap.goalId, roadmap.pathId]);
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-5">

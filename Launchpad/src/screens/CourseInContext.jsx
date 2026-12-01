@@ -44,13 +44,24 @@ function ModuleRow({ m }) {
 }
 
 export default function CourseInContext() {
-  const { roadmap } = useStore();
+  const { roadmap, myPods } = useStore();
+  // From the goals flow, the modules are the learner's own skill gaps, so "Module 1"
+  // here is the same Module 1 they started on the roadmap page.
+  const modules = roadmap.fromFlow
+    ? roadmap.gaps.filter(g => g.hours && (g.status !== 'Done' || g.touched)).map(g => ({
+        name: g.skill,
+        state: g.status === 'Done' ? 'done' : g.skill === roadmap.currentModule ? 'current' : 'todo',
+        dur: `~${g.hours} hours`,
+      }))
+    : COURSE_MODULES;
+  const doneCount = modules.filter(m => m.state === 'done').length;
+  const myPod = myPods[0];
   const pct = progressOf(roadmap);
-  const suggested = MENTORS.slice(0, 3);
+  const suggested = (roadmap.fromFlow ? MENTORS.filter(m => m.goals.includes(roadmap.goalId)) : MENTORS).slice(0, 3);
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-5">
-      <Breadcrumbs items={['Catalog', 'Integrate Generative AI Into Your Data Workflow']} />
+      <Breadcrumbs items={roadmap.fromFlow ? [roadmap.roadmapName, roadmap.currentModule] : ['Catalog', 'Integrate Generative AI Into Your Data Workflow']} />
 
       <div className="flex flex-wrap items-start gap-5">
         <div className="flex min-w-0 flex-[999_1_540px] flex-col gap-5">
@@ -64,7 +75,7 @@ export default function CourseInContext() {
             <h1 className="headline-medium text-on-surface">{roadmap.currentCourse}</h1>
             <div className="flex flex-wrap items-center gap-2.5 body-small text-on-surface-variant">
               <span className="flex items-center gap-1.5">
-                <Icon name="schedule" size={16} />3 hours
+                <Icon name="schedule" size={16} />{roadmap.fromFlow ? modules.find(m => m.state === 'current')?.dur : '3 hours'}
               </span>
               <span className="text-outline-variant">&middot;</span>
               <span>Intermediate</span>
@@ -72,8 +83,8 @@ export default function CourseInContext() {
               <span>Part of {roadmap.title} roadmap</span>
             </div>
             <div className="flex items-center gap-3.5 pt-1">
-              <ProgressBar value={50} label="Course progress" />
-              <span className="label-large whitespace-nowrap">3 of 6 modules</span>
+              <ProgressBar value={modules.length ? (doneCount / modules.length) * 100 : 0} label="Course progress" />
+              <span className="label-large whitespace-nowrap">{doneCount} of {modules.length} modules</span>
             </div>
           </Card>
 
@@ -84,7 +95,7 @@ export default function CourseInContext() {
               <div className="min-w-0 flex-1">
                 <h2 className="title-large">Stuck here? You are not the first.</h2>
                 <p className="body-medium mt-0.5 text-on-surface-variant">
-                  14 learners paused on this module. Three mentors who finished this path have time
+                  14 learners paused on this module. Mentors who can help have time
                   this week.
                 </p>
               </div>
@@ -140,18 +151,21 @@ export default function CourseInContext() {
           <Panel tone="pod" className="flex flex-wrap items-center gap-3">
             <Icon name="group" size={20} className="text-purple" />
             <span className="body-medium text-[#3c4043]">
-              <strong className="font-medium">2 people in your pod</strong> are on this module this
-              week
+              {myPod ? (
+                <><strong className="font-medium">2 people in your pod</strong> are on this module this week</>
+              ) : (
+                <>Learn this with others. Join a pod on a similar path.</>
+              )}
             </span>
             <Button as={Link} to="/pods" kind="outlined" size="small" className="ml-auto">
-              Open pod
+              {myPod ? 'Open pod' : 'Find a pod'}
             </Button>
           </Panel>
 
           <Card className="flex flex-col gap-2 p-5">
             <h2 className="title-large mb-1">Modules</h2>
             <ul className="flex flex-col gap-1">
-              {COURSE_MODULES.map(m => (
+              {modules.map(m => (
                 <ModuleRow key={m.name} m={m} />
               ))}
             </ul>
@@ -180,7 +194,7 @@ export default function CourseInContext() {
             </Link>
           </Card>
 
-          <Card className="flex flex-col gap-3 p-5">
+          {myPod && <Card className="flex flex-col gap-3 p-5">
             <h2 className="title-medium">Next up</h2>
             <div className="flex items-center gap-2.5">
               <Icon name="calendar_month" size={18} className="text-on-surface-variant" />
@@ -189,7 +203,7 @@ export default function CourseInContext() {
                 <p className="body-small text-on-surface-variant">Thu 6:00 PM &middot; Meet</p>
               </div>
             </div>
-          </Card>
+          </Card>}
         </div>
       </div>
     </div>

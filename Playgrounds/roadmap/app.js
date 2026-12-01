@@ -51,6 +51,28 @@
   const estimateFor = skill => estimates[skill.name] || 3;
   const totalEstimatedHours = learn.reduce((sum, skill) => sum + estimateFor(skill), 0);
 
+  // Hand-off to Launchpad (pod 3): save this roadmap where Launchpad and the Roadmaps page read it.
+  // One saved roadmap per role. Progress already made on it is kept.
+  const R = window.Roadmaps;
+  const PATHS = {
+    'Cloud Engineer': 'cloud', 'Data Analyst': 'data', 'Machine Learning Engineer': 'ml',
+    'Software Engineer': 'swe', 'AI Agent Developer': 'ml', 'Security Analyst': 'sec'
+  };
+  const savedId = 'flow-' + role.toLowerCase().replace(/ /g, '-');
+  const saved = R.get(savedId);
+  const now = new Date().toISOString();
+  const freshGaps = [...learn, ...have].map(skill => ({
+    skill: skill.name, demand: skill.pct, status: skill.lvl >= .5 ? 'Done' : 'To learn', source: 'Resume', hours: estimateFor(skill)
+  }));
+  R.upsert({
+    stage: 'Exploring', links: [], badges: [], ...saved,
+    id: savedId, title: role, targetType: 'job', roles: [role], pathId: PATHS[role],
+    timeline: flow.timeline,
+    uploads: Object.entries(flow.docs || {}).map(([kind, name]) => ({ name, kind })),
+    gaps: saved ? saved.gaps : freshGaps,
+    currentModule: learn[0]?.name, flowAt: now, updatedAt: now
+  });
+
   document.title = `Your ${role} Roadmap | Google Skills (playground)`;
   document.getElementById('roadmap-title').textContent = `Your ${role} Roadmap`;
   document.getElementById('roadmap-description').textContent =
@@ -128,15 +150,6 @@
   document.getElementById('start-label').textContent =
     `Start Module 1: ${learn[0]?.name || role}`;
   document.getElementById('start-button').addEventListener('click', () => {
-    if (learn[0]?.name.toLowerCase() === 'system design') {
-      window.location.href = 'roadmap-module.html';
-      return;
-    }
-    const first = modules.querySelector('.module-card');
-    if (!first) return;
-    first.classList.add('open');
-    first.querySelector('.module-header').setAttribute('aria-expanded', 'true');
-    first.querySelector('.module-chevron .ms').textContent = 'keyboard_arrow_up';
-    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.location.href = '../Launchpad/dist/index.html#/course';
   });
 })();

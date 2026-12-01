@@ -256,6 +256,7 @@
   function save() {
     const g = st.goal.trim();
     const item = {
+      ...existing,
       id: existing ? existing.id : R.uid(), title: g, targetType: targetType(g),
       roles: st.roles, stage: st.stage, timeline: STOPS[st.tl], links: st.links,
       uploads: st.uploads, gaps: st.gaps, updatedAt: new Date().toISOString(),

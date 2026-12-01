@@ -102,12 +102,12 @@ export function getPaths() {
   return lp.myPaths.map(id => pathById(lp, id)).filter(Boolean);
 }
 
-export const setActivePath = id => setLP({ activePathId: id, focusSkills: [] });
+export const setActivePath = id => setLP({ activePathId: id, focusSkills: [], pathPickedAt: new Date().toISOString() });
 
 export function addPath(id) {
   const lp = getLP();
   if (lp.myPaths.includes(id)) return setActivePath(id);
-  return setLP({ myPaths: [...lp.myPaths, id], activePathId: id, focusSkills: [] });
+  return setLP({ myPaths: [...lp.myPaths, id], activePathId: id, focusSkills: [], pathPickedAt: new Date().toISOString() });
 }
 
 export function removePath(id) {
@@ -140,6 +140,7 @@ export function createCustomPath({ title, skills }) {
     myPaths: [...lp.myPaths, id],
     activePathId: id,
     focusSkills: [],
+    pathPickedAt: new Date().toISOString(),
   });
   return path;
 }
@@ -189,8 +190,39 @@ export function progressOf(roadmap) {
   return Math.round((gaps.filter(g => g.status === 'Done').length / gaps.length) * 100);
 }
 
+// The roadmap the learner built in the goals flow (Playgrounds/roadmap.html), newest
+// first. Picking a path inside Launchpad afterwards takes over from it.
+function journeyRoadmap(lp, list) {
+  const r = (Array.isArray(list) ? list : [])
+    .filter(x => x.flowAt)
+    .sort((a, b) => b.flowAt.localeCompare(a.flowAt))[0];
+  return r && !(lp.pathPickedAt > r.flowAt) ? r : null;
+}
+
+// Sample mentors and pods only exist for pm, swe, data and ux. Other paths borrow the
+// closest one until pod 3 adds their own.
+const NEAREST_GOAL = { cloud: 'swe', sec: 'swe', devops: 'swe', ml: 'data' };
+
 export function getRoadmap() {
   const lp = getLP();
+  const journey = journeyRoadmap(lp, parse(rd(RM_KEY), null));
+  if (journey) {
+    const open = (journey.gaps || []).filter(g => g.status !== 'Done' && g.source !== 'Mentor feedback');
+    const base = roadmapFromPath(pathById(lp, journey.pathId));
+    const currentModule = open[0]?.skill || journey.currentModule || base.currentModule;
+    return withFocus({
+      ...base,
+      ...journey,
+      isDemo: false,
+      fromFlow: true,
+      roadmapName: `${journey.title} roadmap`,
+      currentModule,
+      currentCourse: currentModule,
+      badges: journey.badges || [],
+      goalId: NEAREST_GOAL[journey.pathId] || journey.pathId,
+    });
+  }
+  if (lp.pathPickedAt) return withFocus(roadmapFromPath(pathById(lp, lp.activePathId)));
   const base = roadmapFromPath(pathById(lp, lp.activePathId));
   const list = parse(rd(RM_KEY), null);
   if (Array.isArray(list) && list.length) {
@@ -265,16 +297,17 @@ export function sendFeedback(fb) {
 
     const list = parse(rd(RM_KEY), null);
     if (Array.isArray(list) && list.length) {
-      const r = { ...list[0] };
+      const target = journeyRoadmap(getLP(), list) || list[0];
+      const r = { ...target };
       const gaps = [...(r.gaps || [])];
       for (const skill of flagged) {
         const i = gaps.findIndex(g => g.skill.toLowerCase() === skill.toLowerCase());
-        if (i >= 0) gaps[i] = { ...gaps[i], status: 'In progress', source: 'Mentor feedback' };
-        else gaps.push({ skill, demand: 'Flagged', status: 'In progress', source: 'Mentor feedback' });
+        if (i >= 0) gaps[i] = { ...gaps[i], status: 'Partial', source: 'Mentor feedback' };
+        else gaps.push({ skill, demand: 'Flagged', status: 'Partial', source: 'Mentor feedback', fromMentor: true });
       }
       r.gaps = gaps;
       r.updatedAt = new Date().toISOString();
-      wr(RM_KEY, JSON.stringify([r, ...list.slice(1)]));
+      wr(RM_KEY, JSON.stringify(list.map(x => (x === target ? r : x))));
     }
   }
   emit();
@@ -293,7 +326,14 @@ export const setMentorPaused = v => setLP({ mentorPaused: !!v });
 
 // ------------------------------------------------------------------ pods
 export const allPods = (lp = getLP()) => [...SEED_PODS, ...(lp.pods || [])];
-export const getMyPods = (lp = getLP()) => allPods(lp).filter(p => lp.myPodIds.includes(p.id));
+// The sample pod the prototype starts in is for product managers, so it is left out
+// when the learner arrives from the goals flow with a different role.
+export const getMyPods = (lp = getLP()) => {
+  const r = getRoadmap();
+  return allPods(lp).filter(
+    p => lp.myPodIds.includes(p.id) && !(p.mine && r.fromFlow && p.pathId !== r.goalId)
+  );
+};
 
 export function joinPod(id) {
   const lp = getLP();

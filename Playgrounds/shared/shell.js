@@ -37,6 +37,7 @@
       { id: 'certification', label: 'Certification', href: 'certification.html' },
     ] },
     { id: 'roadmaps', label: 'Roadmaps', icon: 'route', href: 'roadmaps.html' },
+    { id: 'launchpad', label: 'Launchpad', icon: 'rocket_launch', href: '../Launchpad/dist/index.html' },
     { id: 'subscriptions', label: 'Subscriptions', icon: 'subscriptions', href: '#' },
     { id: 'organizations', label: 'Organizations', icon: 'corporate_fare', href: 'organizations.html' },
   ];
