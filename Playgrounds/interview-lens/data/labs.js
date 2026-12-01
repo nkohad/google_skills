@@ -9,13 +9,49 @@ window.InterviewLabs = [{
   level: 'Introductory',
   overview: 'Build a small web service that can handle a burst of traffic. Follow a request from Cloud Run to a Redis cache and compare how the service behaves before and after caching.',
   objectives: ['Deploy a containerized web service on Cloud Run.', 'Identify how instance count changes as traffic grows.', 'Use Redis to serve repeated reads and compare the results.'],
-  setup: 'Select Start Lab to begin your timed session. Use the example credentials in Lab details. Commands and measurements in this playground are simulated.',
-  architecture: [['public', 'Web requests'], ['cloud', 'Cloud Run'], ['storage', 'Redis cache']],
+  moduleNumber: 1,
+  credits: 5,
+  updated: '3 days ago',
+  codeLabel: 'GSP-DEMO',
+  setup: 'The examples use a sample product catalog and a recorded traffic trace. You can inspect the commands, copy them, and check each task in this playground.',
   tasks: [
-    { title: 'Deploy a simple web service to Cloud Run', description: 'Inspect the example deployment. Each instance serves the same container, so a request can go to any available instance.', code: 'service: web-service\nregion: us-central1\ncontainerPort: 8080' },
-    { title: 'Load test it and watch it scale', description: 'Compare these two samples from the simulated load test. Watch the instance count increase as more requests arrive.', code: 'Requests/sec    Active instances\n          12                   1\n         180                   6' },
-    { title: 'Add a cache with Memorystore (Redis)', description: 'Look up a product by its cache key. On a miss, read the database and store the result with a short expiry for the next request.', code: 'GET product:42\nSET product:42 "Cloud mug" EX 60\nGET product:42' },
-    { title: 'Check your results', description: 'Compare repeated reads for the same workload. Use the cache hit rate and database reads to explain what changed.', code: '                    Before    After\nCache hit rate          0%      80%\nDatabase reads/min    1000      200' }
+    {
+      title: 'Deploy a simple web service to Cloud Run',
+      description: 'The catalog service listens on port 8080. Each container serves the same product records, so incoming requests can use any available instance.',
+      steps: ['In **Cloud Run**, inspect the deployment command for the catalog image.', 'In **Revisions**, compare the service name and region with the sample output.'],
+      code: `gcloud run deploy catalog-web \\
+  --image="us-central1-docker.pkg.dev/skills-lab-demo/apps/catalog:v1" \\
+  --region="us-central1" --port=8080`,
+      output: 'service: catalog-web\nrevision: catalog-web-00001\nregion: us-central1\nstatus: Ready'
+    },
+    {
+      title: 'Load test it and watch it scale',
+      description: 'A saved load test replays a burst of product lookups. Read the two samples to see how Cloud Run responds as traffic grows.',
+      steps: ['In **Cloud Run jobs**, start the sample catalog-burst job.', 'Open **Logs Explorer** to inspect its two recorded samples.', 'Compare **requests per second** with **active instances** in the before and peak samples.'],
+      code: `gcloud run jobs execute catalog-burst --region=us-central1 --wait
+gcloud logging read 'resource.type="cloud_run_job" AND labels.test="catalog-burst"' \\
+  --project=skills-lab-demo --limit=2 \\
+  --format="table(jsonPayload.sample,jsonPayload.rps,jsonPayload.instances)"`,
+      output: 'sample       requests/sec    active instances\nbefore       12              1\npeak         180             6'
+    },
+    {
+      title: 'Add a cache with Memorystore (Redis)',
+      description: 'The catalog image can cache a product lookup for 60 seconds. Use the Redis address on the service’s private network to enable that cache.',
+      steps: ['In **Memorystore**, find the private address of the catalog-cache instance.', 'In **Cloud Run**, inspect the cache settings for the next revision. A missing key still falls back to the database.'],
+      code: `gcloud redis instances describe catalog-cache --region=us-central1 --format="value(host)"
+gcloud run services update catalog-web --region=us-central1 \\
+  --update-env-vars="REDIS_HOST=10.20.0.5,CACHE_TTL=60"`,
+      output: 'host: 10.20.0.5\nrevision: catalog-web-00002\ncache key: product:42\nexpiry: 60 seconds'
+    },
+    {
+      title: 'Check your results',
+      description: 'Compare two runs of the same workload. A cache hit avoids a database lookup, so the read count should fall even when traffic stays constant.',
+      steps: ['Open **Logs Explorer** and inspect the comparison for the two revisions.', 'Use **cache hit rate** and **database reads per minute** to explain the difference.'],
+      code: `gcloud logging read 'jsonPayload.experiment="catalog-cache-comparison"' \\
+  --project=skills-lab-demo --limit=2 \\
+  --format="table(jsonPayload.revision,jsonPayload.hitRate,jsonPayload.dbReads)"`,
+      output: 'revision             cache hit rate    database reads/min\ncatalog-web-00001    0%                1000\ncatalog-web-00002    80%               200'
+    }
   ],
   congratulations: 'You explored how a web service scales under load and how a Redis cache reduces database reads.',
   lens: {

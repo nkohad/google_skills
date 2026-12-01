@@ -5,31 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lab | Google Skills</title>
   <link rel="icon" href="shared/assets/chip-lab.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;family=Google+Sans+Text:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="shared/shell.css">
   <link rel="stylesheet" href="shared/flow.css">
   <link rel="stylesheet" href="interview-lens/styles.css">
+  <link rel="stylesheet" href="interview-lens/reader.css">
 </head>
-<body class="lab-page">
+<body class="lab-page reader-page">
   <a class="skip-link" href="#instructions">Jump to instructions</a>
-  <header class="lab-bar">
-    <a class="wordmark" id="plan-link" href="roadmap.html">Google <strong>Skills</strong></a>
-    <span id="bar-title"></span>
-    <div class="lab-controls" id="lab-controls" hidden>
-      <span id="timer" role="timer" aria-label="Time remaining"></span>
-      <button class="btn btn-filled" id="start" type="button">Start Lab</button>
-      <button class="btn btn-outlined" id="end" type="button">End Lab</button>
-      <span class="complete-tag" id="completed-tag" hidden>Completed</span>
+  <header class="topbar">
+    <button type="button" id="menu-toggle" class="icon-btn" aria-label="Navigation menu" aria-controls="lab-rail"><span class="ms">menu</span></button>
+    <a id="plan-link" class="wordmark" href="roadmap.html" aria-label="Google Skills"><span class="google-letters"></span> Skills</a>
+    <form class="topbar-search" id="lab-search" role="search">
+      <input type="search" id="query" aria-label="Search lab sections" placeholder="What do you want to learn today?">
+      <button class="icon-btn" aria-label="Search"><span class="ms">search</span></button>
+    </form>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="share" aria-label="Copy lab link"><span class="ms">share</span></button>
+      <span class="score" aria-label="0 points"><span class="ms filled">star</span> 0</span>
+      <span class="score" aria-label="0 day streak"><span class="ms filled">local_fire_department</span> 0</span>
+      <button class="icon-btn" popovertarget="help-menu" aria-label="Help"><span class="ms">help_outline</span></button>
+      <button class="icon-btn" popovertarget="language-menu" aria-label="Language"><span class="ms">language</span></button>
+      <button class="avatar" popovertarget="account-menu" aria-label="Student profile"></button>
     </div>
+    <div class="lab-popover" popover id="help-menu"><a href="https://support.google.com/qwiklabs/" target="_blank" rel="noopener">Google Skills Help Center</a></div>
+    <div class="lab-popover" popover id="language-menu">Language · English</div>
+    <div class="lab-popover" popover id="account-menu"><strong id="account-name"></strong><a data-plan>My roadmap</a></div>
   </header>
-  <main class="lab-grid" id="workspace">
-    <aside class="lab-side" id="details" aria-label="Lab details and contents"></aside>
-    <article id="instructions" tabindex="-1"></article>
-    <aside id="lens" aria-label="Interview Lens" hidden></aside>
-  </main>
+  <nav class="rail" id="lab-rail" aria-label="Primary navigation"></nav>
+  <div class="lab-stage">
+    <div class="crumb-row"><nav aria-label="Breadcrumb" id="lab-crumbs"></nav><div class="console-link">Apply your skills in Google Cloud console <a class="btn btn-outlined-white" href="https://console.cloud.google.com/" target="_blank" rel="noopener">Get started</a></div></div>
+    <div class="contents-row">
+      <label class="contents-field"><span>Contents</span><select id="contents"></select></label>
+      <button type="button" class="btn btn-outlined" id="feedback"><span class="ms">rate_review</span>Send feedback</button>
+    </div>
+    <main id="reader" tabindex="-1">
+      <div id="workspace" class="reading-grid">
+        <div class="reading-column">
+          <header class="lab-hero" id="hero">
+            <span class="hero-kind"><i aria-hidden="true"></i> Lab</span>
+            <h1 id="lab-title"></h1><div class="hero-meta" id="metadata"></div>
+            <div class="hero-actions">
+              <button class="btn mint" id="session-action"></button>
+              <span id="timer" role="timer" aria-label="Time remaining" hidden></span>
+              <span id="completed-tag" class="complete-tag" hidden>Completed</span>
+              <progress id="task-progress" aria-label="Lab task progress" value="0" max="4"></progress>
+            </div>
+          </header>
+          <div class="section-toolbar" id="section-toolbar"><label><select id="section-menu" aria-label="Current section"></select></label></div>
+          <aside class="ai-banner" id="ai-banner"><span class="sparkle" aria-hidden="true">✦</span><span>This lab may incorporate AI tools to support your learning.</span><button class="icon-btn" id="dismiss-banner" aria-label="Dismiss AI notice"><span class="ms">close</span></button></aside>
+          <article id="instructions" tabindex="-1"></article>
+        </div>
+        <aside id="lens" aria-label="Interview Lens" hidden></aside>
+      </div>
+    </main>
+    <nav class="bottom-bar" aria-label="Lab sections"><button class="btn btn-filled" id="previous"><span class="ms">chevron_left</span>Previous</button><button class="btn btn-filled" id="next">Next<span class="ms">chevron_right</span></button></nav>
+  </div>
+  <dialog id="feedback-dialog"><form method="dialog"><h2>Lab feedback</h2><label>What could we improve?<textarea id="feedback-text" rows="4"></textarea></label><p>Feedback is saved in this browser for the demo.</p><div><button value="cancel" class="btn btn-outlined">Cancel</button><button value="save" class="btn btn-filled">Save feedback</button></div></form></dialog>
   <script src="shared/flow.js"></script>
   <script src="interview-lens/data/labs.js"></script>
   <script src="interview-lens/state.js"></script>
   <script src="interview-lens/panel.js"></script>
+  <script src="interview-lens/reader.js"></script>
   <script src="interview-lens/lab.js"></script>
 </body>
 </html>

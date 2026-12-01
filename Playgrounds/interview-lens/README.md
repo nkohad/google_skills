@@ -5,7 +5,7 @@ From the repository root run `python3 -m http.server 8000`, then open [the demo 
 ## Demo
 
 1. On the Software Engineer roadmap (S1), select **Start Module 1: System design**.
-2. The lab opens with a collapsed Lens (S2). **Start Lab** starts the 45-minute countdown. Use **Contents** to jump to Task 2. **Open Lens** shows three collapsed questions (S3). Task 2’s **See questions** opens the first question directly (S4).
+2. The lab opens with a collapsed Lens (S2). Select **Start** in the navy header to begin the 45-minute countdown. The same button now says **End Lab**. Use the sticky section menu to jump to Task 2. **Open Lens** shows three collapsed questions (S3). Task 2’s **See questions** opens the first question directly (S4).
 3. Select **Show key points**. A question counts as reviewed on reveal. The Google and Microsoft questions link to the related lab task. Each task has a copyable example and a simulated progress check.
 4. Select **End Lab** for the wrap-up (S5). Copy the resume bullet or interview line. **I can answer these** opens the interview-ready confirmation (S6). **Undo** restores the previous status.
 5. **Back to my plan** shows the updated skill, coverage and completed lab (S8). **View Module 2: Cloud deployment** opens its existing module details. This module has no lab.
@@ -18,7 +18,8 @@ From the repository root run `python3 -m http.server 8000`, then open [the demo 
 | Path relative to Playgrounds | Purpose |
 | --- | --- |
 | `lab.html` | Shared lab shell, selected by the `id` query parameter. |
-| `interview-lens/data/labs.js` | Hand-written lab instructions, optional architecture, tasks and optional Lens content. Add a lab entry with the roadmap role and exact skill name to reuse the template. |
+| `interview-lens/data/labs.js` | Hand-written lab metadata, task steps, commands, example output and optional Lens content. Add a lab entry with the roadmap role and exact skill name to reuse the template. |
+| `interview-lens/reader.js`, `interview-lens/reader.css` | Signed-in lab layout, navigation rail, section selection and scrolling, search and feedback. |
 | `interview-lens/lab.js` | Lab details, credentials, navigation, countdown, progress checks, clipboard and completion. |
 | `interview-lens/panel.js` | Role selection, questions, key points, wrap-up and skill decisions. |
 | `interview-lens/state.js` | Profile adapter, per-lab local storage, help handoffs, navigation and reset. |

@@ -71,9 +71,9 @@ window.createInterviewPanel = ({ lab, student, copyButton }) => {
     if (hint) hint.hidden = !supported;
     if (focus) root.querySelector('h2').focus({ preventScroll: true });
   }
-  function highlight(target) {
+  function highlight(target, block = 'center') {
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
+    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block });
     target.classList.remove('highlight');
     void target.offsetWidth;
     target.classList.add('highlight');
@@ -100,7 +100,7 @@ window.createInterviewPanel = ({ lab, student, copyButton }) => {
       document.getElementById('q-' + id).focus({ preventScroll: true });
       return;
     }
-    if (control.dataset.task) { highlight(document.getElementById('task-' + control.dataset.task)); return; }
+    if (control.dataset.task) { highlight(document.getElementById('task-' + control.dataset.task), 'start'); return; }
     switch (control.dataset.action) {
       case 'open':
       case 'collapse':

@@ -6,6 +6,9 @@
   const plan = Lens.roadmap.href;
   $('plan-link').href = plan;
   if (!lab) {
+    document.body.classList.add('unavailable');
+    $('hero').remove();
+    $('plan-link').textContent = 'Google Skills';
     $('instructions').innerHTML = '<h1>Lab unavailable</h1><a href="' + escape(plan) + '">Back to my plan</a>';
     return;
   }
@@ -15,8 +18,10 @@
   const save = patch => Lens.save(lab.id, patch);
   const copyValues = new Map();
   document.title = lab.title + ' | Google Skills';
-  $('bar-title').textContent = lab.title;
-  $('lab-controls').hidden = false;
+  $('lab-title').textContent = lab.title;
+  $('metadata').innerHTML = [lab.credits + ' Credits', lab.minutes + ' minutes', lab.level, 'Updated ' + lab.updated]
+    .map(label => '<span>' + escape(label) + '</span>').join('');
+  $('task-progress').max = lab.tasks.length;
   $('workspace').classList.toggle('with-lens', hasLens);
 
   function copyButton(key, value, label, withText = false) {
@@ -51,47 +56,64 @@
     }, 2000);
   }
 
-  const sections = [['overview', 'Overview'], ['objectives', 'Objectives'], ['setup', 'Setup and requirements'],
-    ...lab.tasks.map((task, i) => ['task-' + (i + 1), 'Task ' + (i + 1) + '. ' + task.title]), ['congratulations', 'Congratulations']];
-  const credentials = [['Username', 'maya@example.test'], ['Password', 'demo-session-45'], ['Project ID', 'skills-lab-demo']];
-  $('details').innerHTML = '<a class="back-plan" href="' + escape(plan) + '">' + icon('arrow_back') + 'My roadmap</a>' +
-    '<section><h2>Lab details</h2><div class="lab-meta">' + icon('schedule') + lab.minutes + ' minutes</div><div class="lab-meta">' +
-    icon('signal_cellular_alt') + escape(lab.level) + '</div></section>' +
-    '<nav aria-label="Table of contents"><h2>Contents</h2>' + sections.map(([id, title]) =>
-      '<a href="#' + id + '">' + escape(title) + '</a>').join('') + '</nav>' +
-    '<details class="credentials" open><summary>Mock credentials</summary>' + credentials.map(([label, value]) =>
-      '<div><small>' + label + '</small><p><code>' + value + '</code>' + copyButton(label, value, label) + '</p></div>').join('') + '</details>';
-
+  const sections = [['overview', 'Overview'], ['setup', 'Setup and requirements'],
+    ...lab.tasks.map((task, i) => ['task-' + (i + 1), 'Task ' + (i + 1) + '. ' + task.title])];
+  const navigation = mountLabReader(lab, sections);
   const hint = hasLens && lab.lens.hint;
+  const credentials = [['Username', 'maya@example.test'], ['Password', 'demo-session-45'], ['Project ID', 'skills-lab-demo']];
+  const steps = items => '<ol>' + items.map(item => '<li>' + escape(item).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</li>').join('') + '</ol>';
+
+  function shellCode(source) {
+    const tokens = source.split(/("[^"]*"|'[^']*'|--[\w-]+|\bgcloud\b)/g);
+    return tokens.map((token, i) => {
+      if (i % 2 === 0) return escape(token);
+      const style = token.startsWith('-') ? 'flag' : token === 'gcloud' ? 'command' : 'string';
+      return '<span class="syntax-' + style + '">' + escape(token) + '</span>';
+    }).join('');
+  }
+  function outputBlock(output) {
+    const lines = output.split('\n').map(line =>
+      escape(line).replace(/^(.+?)(?=:| {2,}|$)/, '<span>$1</span>')).join('\n');
+    return '<p class="output-label">Output:</p><pre class="sample-output"><code>' + lines + '</code></pre>';
+  }
   function taskMarkup(task, i) {
     const number = i + 1;
     return '<section id="task-' + number + '" tabindex="-1"><h2>Task ' + number + '. ' + escape(task.title) + '</h2><p>' +
-      escape(task.description) + '</p><div class="code-sample">' + copyButton('task-' + number, task.code, 'Task ' + number + ' example') +
-      '<pre><code>' + escape(task.code) + '</code></pre></div>' +
-      (hint && hint.task === number ? '<div class="inline-hint" id="inline-hint">' + icon('forum') + '<span>' + escape(hint.text) +
-        ' · <button class="text-link" id="see-questions">See questions</button></span></div>' : '') +
+      escape(task.description) + '</p>' + steps(task.steps) + '<div class="code-sample">' +
+      copyButton('task-' + number, task.code, 'Task ' + number + ' command') + '<pre><code>' + shellCode(task.code) + '</code></pre></div>' +
+      outputBlock(task.output) +
+      (hint && hint.task === number ? '<div class="lab-note" id="inline-hint"><strong>Note:</strong> ' + escape(hint.text) +
+        ' · <button class="text-link" id="see-questions">See questions</button></div>' : '') +
       '<button type="button" data-check="' + number + '" class="btn btn-outlined check-task">Check my progress</button></section>';
   }
   function instructions() {
     const current = ui();
+    $('section-toolbar').hidden = current.completed;
+    document.querySelector('.bottom-bar').hidden = current.completed;
+    $('contents').disabled = current.completed;
+    $('ai-banner').hidden = current.completed || Boolean(current.aiDismissed);
     if (current.completed) {
       const summary = current.checked.length === lab.tasks.length
         ? 'You finished all ' + lab.tasks.length + ' tasks.'
         : current.checked.length + ' of ' + lab.tasks.length + ' tasks checked.';
       $('instructions').innerHTML = '<section class="complete-summary"><span class="success-icon">' + icon('check_circle') +
-        '</span><h1>Lab complete</h1><p>' + escape(lab.title) + '</p><p>' + summary + '</p>' +
+        '</span><h2>Lab complete</h2><p>' + escape(lab.title) + '</p><p>' + summary + '</p>' +
         '<a class="back-plan" href="' + escape(plan) + '">' + icon('arrow_back') + 'My roadmap</a></section>';
-      $('details').querySelector('nav').hidden = true;
       return;
     }
-    $('instructions').innerHTML = '<header class="lab-hero"><span class="lab-kind">' + icon('science') + 'Lab</span><h1>' + escape(lab.title) +
-      '</h1><div class="hero-meta"><span>' + icon('schedule') + lab.minutes + ' minutes</span><span>' + icon('signal_cellular_alt') + escape(lab.level) +
-      '</span></div></header><section id="overview"><h2>Overview</h2><p>' + escape(lab.overview) + '</p>' +
-      (lab.architecture ? '<div class="architecture">' + lab.architecture.map(([symbol, label]) =>
-        '<span>' + icon(symbol) + escape(label) + '</span>').join(icon('arrow_forward')) + '</div>' : '') + '</section>' +
-      '<section id="objectives"><h2>Objectives</h2><ul>' + lab.objectives.map(o => '<li>' + escape(o) + '</li>').join('') + '</ul></section>' +
-      '<section id="setup"><h2>Setup and requirements</h2><p>' + escape(lab.setup) + '</p></section>' + lab.tasks.map(taskMarkup).join('') +
-      '<section id="congratulations"><h2>Congratulations</h2><p>' + escape(lab.congratulations) + '</p><button class="btn btn-outlined" id="finish">End Lab</button></section>';
+    $('instructions').innerHTML = '<div class="lab-signature"><h2>' + escape(lab.codeLabel) +
+      '</h2><div class="self-paced"><span aria-label="Google">' + navigation.brand + '</span> Cloud <span>Self-Paced Labs</span></div></div>' +
+      '<section id="overview"><h2>Overview</h2><p>' + escape(lab.overview) + '</p><h2>Objectives</h2><p>By the end of this lab, you can:</p><ul>' +
+      lab.objectives.map(o => '<li>' + escape(o) + '</li>').join('') + '</ul></section>' +
+      '<section id="setup"><h2>Setup and requirements</h2><h3>Prepare your session</h3><p>' + escape(lab.setup) + '</p>' +
+      '<div class="lab-note pink"><strong>Note:</strong> The timer runs for ' + lab.minutes + ' minutes from the moment you select <strong>Start</strong>. Your session continues if you refresh.</div>' +
+      '<h3>Open the sample project</h3>' + steps(['Select **Start** in the lab header. The countdown appears beside **End Lab**.',
+        'Expand **Mock credentials** to find the sample project ID used in the commands.']) +
+      '<details class="credentials"><summary>Mock credentials</summary>' + credentials.map(([label, value]) =>
+        '<div><small>' + label + '</small><p><code>' + value + '</code>' + copyButton(label, value, label) + '</p></div>').join('') + '</details>' +
+      '<div class="lab-note"><strong>Note:</strong> All command output comes from the sample project. Use <strong>Check my progress</strong> to record each task in this browser.</div></section>' +
+      lab.tasks.map(taskMarkup).join('') + '<section id="congratulations"><h2>Congratulations</h2><p>' + escape(lab.congratulations) +
+      '</p><a class="text-link" href="#hero">Return to the lab header</a></section>';
     current.checked.forEach(markChecked);
   }
   function markChecked(number) {
@@ -104,23 +126,41 @@
 
   function refreshTimer() {
     const current = ui();
-    const remaining = current.endsAt ? Math.max(0, Math.ceil((current.endsAt - Date.now()) / 1000)) : lab.minutes * 60;
+    const running = Boolean(current.endsAt) && !current.completed;
+    const remaining = Math.max(0, Math.ceil((current.endsAt - Date.now()) / 1000));
     $('timer').textContent = Math.floor(remaining / 60).toString().padStart(2, '0') + ':' + (remaining % 60).toString().padStart(2, '0');
-    $('timer').hidden = $('end').hidden = current.completed;
-    $('start').hidden = current.completed || Boolean(current.endsAt);
+    $('timer').hidden = !running;
+    $('session-action').hidden = current.completed;
+    const label = running ? 'End Lab' : 'Start';
+    if ($('session-action').getAttribute('aria-label') !== label) {
+      $('session-action').innerHTML = icon(running ? 'stop' : 'play_arrow') + label;
+      $('session-action').setAttribute('aria-label', label);
+    }
     $('completed-tag').hidden = !current.completed;
-    if (current.endsAt && !remaining && !current.completed) finish();
+    if (running && !remaining) finish();
   }
   function finish() {
     save({ completed: true, panel: 'wrapup', endsAt: null });
-    instructions();
-    refreshTimer();
+    sync();
+    $('reader').scrollTop = 0;
     if (hasLens) panel.render(true);
-    window.scrollTo({ top: 0, behavior: 'instant' });
   }
   const panel = hasLens && window.createInterviewPanel({ lab, student, copyButton });
-  $('start').onclick = () => { save({ endsAt: Date.now() + lab.minutes * 60000 }); refreshTimer(); $('end').focus(); };
-  $('end').onclick = finish;
+  const narrow = matchMedia('(max-width: 1023px)');
+  function placeLens() {
+    if (narrow.matches) $('hero').after($('lens'));
+    else $('workspace').append($('lens'));
+  }
+  placeLens();
+  narrow.addEventListener('change', placeLens);
+  $('session-action').onclick = () => {
+    if (ui().endsAt) { finish(); return; }
+    save({ endsAt: Date.now() + lab.minutes * 60000 });
+    refreshTimer();
+  };
+  $('dismiss-banner').onclick = () => { save({ aiDismissed: true }); $('ai-banner').hidden = true; };
+  $('share').dataset.copy = 'share';
+  copyValues.set('share', location.href.split('#')[0]);
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
@@ -132,14 +172,16 @@
       const number = Number(button.dataset.check);
       save({ checked: [...new Set([...ui().checked, number])] });
       markChecked(number);
+      $('task-progress').value = ui().checked.length;
       Flow.toast('Task ' + number + ' checked');
     }
-    if (button.id === 'finish') finish();
     if (button.id === 'see-questions') panel.openHint();
   });
   function sync() {
     instructions();
     if (hasLens) panel.render();
+    $('task-progress').value = ui().checked.length;
+    navigation.syncSection();
     refreshTimer();
   }
   sync();
