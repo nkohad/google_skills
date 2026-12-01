@@ -1,281 +1,437 @@
-// New roadmap flow: three steps on one page. With ?id=... it edits that roadmap.
+// Google Skills: Build a roadmap playground
+// Screen 1 goals (target role, ready by, time per week), screen 2 journey uploads, screen 3 strengths and gaps.
+// Mock only. Uploads record file names and a kind guessed from the name. Nothing is parsed or saved.
 (function () {
-  const R = window.Roadmaps, esc = R.esc, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  if (!R.signedIn()) { location.replace('roadmaps.html'); return; }
-  R.storageNotice($('#notices'));
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const STOPS = ['1 month', '3 months', '6 months', '1 year', '2+ years'];
-  const KINDS = ['Transcript', 'Syllabus', 'Job Descriptions', 'Resume'];
-  const OK_EXT = ['pdf', 'docx', 'txt', 'csv', 'png', 'jpg', 'jpeg'];
-  const editId = new URLSearchParams(location.search).get('id');
-  const existing = editId ? R.get(editId) : null;
-  if (editId && !existing) { R.flash('That roadmap could not be found.'); location.replace('roadmaps.html'); return; }
+  /* ---------- MOCK DATA ---------- */
+  // demand: mock share of employers who ask for the skill (0 to 100)
+  // source: the document where the skill shows up. Only Resume counts as "have"; other documents raise the level.
+  const ROLES = {
+    'Associate Product Manager': [
+      { skill: 'Product sense', demand: 93, source: 'Resume' },
+      { skill: 'Metrics and analytics', demand: 90, source: 'Transcript' },
+      { skill: 'SQL', demand: 87, source: 'Transcript' },
+      { skill: 'A/B testing', demand: 84, source: 'Syllabus' },
+      { skill: 'User research', demand: 81, source: 'Syllabus' },
+      { skill: 'Prioritization frameworks', demand: 76, source: 'Resume' },
+      { skill: 'Technical fluency', demand: 71, source: 'Transcript' },
+      { skill: 'Written communication', demand: 66, source: 'Resume' },
+    ],
+    'Data analyst': [
+      { skill: 'SQL', demand: 92, source: 'Resume' },
+      { skill: 'Data visualization', demand: 88, source: 'Resume' },
+      { skill: 'Statistics', demand: 84, source: 'Transcript' },
+      { skill: 'Python', demand: 81, source: 'Syllabus' },
+      { skill: 'Excel', demand: 76, source: 'Resume' },
+      { skill: 'Experiment design', demand: 70, source: 'Transcript' },
+      { skill: 'Communication', demand: 65, source: 'Resume' },
+    ],
+    'Product manager': [
+      { skill: 'Roadmapping', demand: 88, source: 'Resume' },
+      { skill: 'User research', demand: 85, source: 'Syllabus' },
+      { skill: 'Stakeholder communication', demand: 80, source: 'Resume' },
+      { skill: 'Experiment design', demand: 74, source: 'Transcript' },
+      { skill: 'SQL', demand: 70, source: 'Transcript' },
+      { skill: 'Market analysis', demand: 66, source: 'Syllabus' },
+      { skill: 'Presentation skills', demand: 62, source: 'Resume' },
+    ],
+    'Cloud engineer': [
+      { skill: 'Cloud networking', demand: 90, source: 'Transcript' },
+      { skill: 'Infrastructure as code', demand: 86, source: 'Syllabus' },
+      { skill: 'Linux administration', demand: 79, source: 'Resume' },
+      { skill: 'Kubernetes', demand: 75, source: 'Resume' },
+      { skill: 'Security basics', demand: 72, source: 'Syllabus' },
+      { skill: 'Scripting (Bash)', demand: 68, source: 'Resume' },
+      { skill: 'Monitoring', demand: 60, source: 'Transcript' },
+    ],
+    'Machine learning engineer': [
+      { skill: 'Python', demand: 94, source: 'Syllabus' },
+      { skill: 'Model evaluation', demand: 87, source: 'Transcript' },
+      { skill: 'Deep learning', demand: 80, source: 'Syllabus' },
+      { skill: 'Data pipelines', demand: 74, source: 'Resume' },
+      { skill: 'Linear algebra', demand: 69, source: 'Transcript' },
+      { skill: 'SQL', demand: 63, source: 'Resume' },
+      { skill: 'Software testing', demand: 58, source: 'Resume' },
+    ],
+  };
+  // Used for any role typed in by hand.
+  const GENERIC = [
+    { skill: 'Communication', demand: 85, source: 'Resume' },
+    { skill: 'Data analysis', demand: 82, source: 'Transcript' },
+    { skill: 'Project management', demand: 78, source: 'Resume' },
+    { skill: 'Excel', demand: 74, source: 'Syllabus' },
+    { skill: 'Problem solving', demand: 70, source: 'Resume' },
+    { skill: 'Presentation skills', demand: 66, source: 'Transcript' },
+    { skill: 'Research methods', demand: 60, source: 'Syllabus' },
+  ];
+  const READY_PRESETS = ['2 weeks', '1 month', '2–3 months', '6 months or more', 'No set date, just exploring'];
+  const TIME_PRESETS = ['1–2 hours', '3–5 hours', '6–10 hours', '10+ hours'];
+  const DOC_KINDS = ['resume', 'transcript', 'syllabus', 'other'];
 
-  const st = {
-    step: 1, goal: existing ? existing.title : '',
-    roles: existing ? [...existing.roles] : [], rolesTouched: !!existing, prefillFor: existing ? existing.title : null,
-    stage: existing ? existing.stage : 'Applying soon',
-    tl: existing && STOPS.includes(existing.timeline) ? STOPS.indexOf(existing.timeline) : 2,
-    links: existing ? [...existing.links] : [], uploads: existing ? existing.uploads.map(u => ({ ...u })) : [],
-    gaps: existing ? existing.gaps.map(g => ({ ...g })) : [], gapsFor: existing ? existing.gaps.map(g => g.skill).join('|') : '',
-    kind: 'Resume',
+  /* ---------- State ---------- */
+  const state = {
+    step: 1,
+    reached: 1,
+    role: '',
+    jobText: '',        // pasted job description (optional)
+    docs: { resume: '', transcript: '', syllabus: '', other: '' }, // file name per kind; "other" can hold several
   };
 
-  const stepsEl = $('#steps'), back = $('#back'), next = $('#next'), hint = $('#next-hint');
-  const LABELS = ['Name your goal', 'Your goals', 'Where you are'];
+  const screens = $$('.rn-screen');
 
   /* ---------- Helpers ---------- */
-  const roleByName = n => ROLES.find(r => r.name.toLowerCase() === n.toLowerCase());
-  const words = t => (t.toLowerCase().match(/[a-z0-9+]+/g) || []).filter(w => w.length > 2);
-  // Picks three roles whose name or keywords share words with the goal. Falls back to defaults.
-  function suggestRoles(goal) {
-    const w = words(goal);
-    const scored = ROLES.map(r => ({ n: r.name, s: w.filter(x => (r.name + ' ' + r.kw).toLowerCase().includes(x)).length }))
-      .filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.n);
-    const out = scored.slice(0, 3);
-    DEFAULT_ROLES.forEach(d => { if (out.length < 3 && !out.includes(d)) out.push(d); });
-    return out;
+  // Typed roles (for example "Google APM") get the closest skill set by keyword. Order matters: first match wins.
+  const PROFILE_RULES = [
+    { re: /\bapm\b|associate product/i, key: 'Associate Product Manager' },
+    { re: /product/i, key: 'Product manager' },
+    { re: /data|analyst|analytics/i, key: 'Data analyst' },
+    { re: /cloud|devops|sre|infrastructure|platform/i, key: 'Cloud engineer' },
+    { re: /machine|\bml\b|\bai\b|deep learning/i, key: 'Machine learning engineer' },
+  ];
+  function skillsFor(role) {
+    if (ROLES[role]) return ROLES[role];
+    const hit = PROFILE_RULES.find(r => r.re.test(role || ''));
+    return hit ? ROLES[hit.key] : GENERIC;
   }
-  function targetType(goal) {
-    if (/\b(intro|class|course|cs ?\d|[a-z]{2,4} ?\d{3,4}|101|201|fundamentals|exam)\b/i.test(goal)) return 'class';
-    if (/\b(engineer|analyst|manager|developer|scientist|designer|intern|role|job)\b/i.test(goal) || roleByName(goal)) return 'job';
-    return 'other';
+  function uploaded() { return new Set(DOC_KINDS.filter(k => state.docs[k])); }
+  function todayISO() {
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
-  function genGaps(roleName) {
-    const r = roleByName(roleName);
-    const src = r ? r.skills : GENERIC_SKILLS;
-    return src.map(g => ({ ...g })).sort((a, b) => b.demand - a.demand).slice(0, 8);
-  }
-  // MOCK BEHAVIOUR: adding a Transcript or Syllabus file marks some "To learn" gaps whose
-  // source is that document as "Partial". Removing the last file of that kind undoes it,
-  // unless the learner has already changed that status by hand (touched).
-  function applyUploadEffects() {
-    const has = k => st.uploads.some(u => u.kind === k);
-    st.gaps.forEach(g => {
-      if (g.touched || !['Transcript', 'Syllabus'].includes(g.source)) return;
-      if (has(g.source) && g.status === 'To learn') { g.status = 'Partial'; g.auto = true; }
-      else if (!has(g.source) && g.auto) { g.status = 'To learn'; delete g.auto; }
+
+  /* ---------- Navigation between screens ---------- */
+  const stepBtns = $$('.rn-step-btn');
+  function renderStepper() {
+    stepBtns.forEach(btn => {
+      const n = Number(btn.dataset.goto);
+      btn.classList.toggle('is-current', n === state.step);
+      btn.classList.toggle('is-done', n < state.step);
+      if (n === state.step) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
+      btn.disabled = n > state.reached;
     });
   }
-  const tailorPct = () => Math.min(100, new Set(st.uploads.map(u => u.kind)).size * 20 + Math.min(st.links.length, 2) * 10);
+  stepBtns.forEach(b => b.addEventListener('click', () => goTo(Number(b.dataset.goto))));
 
-  /* ---------- Stepper and step switching ---------- */
-  function renderSteps() {
-    stepsEl.innerHTML = LABELS.map((l, i) => {
-      const n = i + 1, cls = n < st.step ? 'done' : n === st.step ? 'current' : '';
-      return `<li class="${cls}"${n === st.step ? ' aria-current="step"' : ''}><span class="dot" aria-hidden="true">${n < st.step ? '<span class="ms">check</span>' : n}</span><span>${l}<span class="rm-sr">${n < st.step ? ', completed' : n === st.step ? ', current step' : ''}</span></span></li>`;
-    }).join('');
-  }
-  function go(n, focus = true) {
-    st.step = n;
-    $$('[data-step]').forEach(s => { s.hidden = +s.dataset.step !== n; });
-    renderSteps();
-    back.textContent = 'Back';
-    next.textContent = n === 1 ? 'Next' : n === 2 ? 'Start Tailoring' : 'Save roadmap';
-    document.title = `${LABELS[n - 1]}, step ${n} of 3 | Google Skills (playground)`;
-    if (n === 2) enterStep2();
-    if (n === 3) enterStep3();
-    updateNext();
-    if (focus) { const h = $(`#h-${n}`); h.focus(); R.say(`Step ${n} of 3: ${h.textContent}`, { toast: false }); window.scrollTo({ top: 0 }); }
-  }
-  function updateNext() {
-    const blocked = st.step === 2 && !st.roles.length;
-    next.setAttribute('aria-disabled', blocked);
-    hint.hidden = !blocked;
-    next.setAttribute('aria-describedby', blocked ? 'next-hint' : '');
-    if (!blocked) next.removeAttribute('aria-describedby');
+  function goTo(n) {
+    if (n > state.reached) return;
+    state.step = n;
+    screens.forEach(s => { s.hidden = Number(s.dataset.step) !== n; });
+    renderStepper();
+    if (n === 3) renderStrengths();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    const h = $(`.rn-screen[data-step="${n}"] .rn-title`);
+    if (h) h.focus({ preventScroll: true });
   }
 
-  /* ---------- Step 1 ---------- */
-  const goal = $('#goal'), goalErr = $('#goal-err');
-  goal.value = st.goal;
-  $('#suggestions').innerHTML = ROLE_SUGGESTIONS.map(s => `<li><button type="button" class="rm-chip" data-s="${esc(s)}">${esc(s)}</button></li>`).join('');
-  $('#suggestions').addEventListener('click', e => {
-    const b = e.target.closest('[data-s]'); if (!b) return;
-    goal.value = b.dataset.s; st.goal = goal.value; goalErr.hidden = true; goal.removeAttribute('aria-invalid'); goal.focus();
-  });
-  goal.addEventListener('input', () => { st.goal = goal.value; if (goal.value.trim()) { goalErr.hidden = true; goal.removeAttribute('aria-invalid'); } });
+  $$('[data-back-to]').forEach(b => b.addEventListener('click', () => {
+    const n = Number(b.dataset.backTo);
+    if (n === 1) $('#role-search').focus();
+    goTo(n);
+  }));
 
-  /* ---------- Step 2 ---------- */
-  const chips = $('#role-chips'), search = $('#role-search'), results = $('#role-results');
-  function enterStep2() {
-    const g = st.goal.trim();
-    if (!st.rolesTouched && st.prefillFor !== g) { st.roles = suggestRoles(g); st.prefillFor = g; }
-    $('#stage').value = st.stage; setSlider();
-    renderRoles(); renderSources();
-  }
-  function renderRoles(focusName) {
-    const base = ROLES.slice(0, 8).map(r => r.name);
-    const all = [...new Set([...st.roles, ...base])];
-    chips.innerHTML = all.map(n => {
-      const on = st.roles.includes(n);
-      return `<li><button type="button" class="rm-chip" aria-pressed="${on}" data-r="${esc(n)}">${on ? '<span class="ms" aria-hidden="true">check</span>' : ''}${esc(n)}</button></li>`;
-    }).join('');
-    if (focusName) { const b = [...chips.querySelectorAll('[data-r]')].find(x => x.dataset.r === focusName); (b || search).focus(); }
-    updateNext();
-  }
-  chips.addEventListener('click', e => {
-    const b = e.target.closest('[data-r]'); if (!b) return;
-    const n = b.dataset.r;
-    st.rolesTouched = true;
-    st.roles = st.roles.includes(n) ? st.roles.filter(x => x !== n) : [...st.roles, n];
-    renderRoles(n);
-    R.say(`${n} ${st.roles.includes(n) ? 'selected' : 'removed'}. ${st.roles.length} selected.`, { toast: false });
-  });
+  /* ---------- Screen 1: goals ---------- */
+  const roleWrap = $('#role-chip-wrap');
+  const search = $('#role-search');
+  const suggest = $('#role-suggest');
 
-  const isLink = v => /^https?:\/\/\S+$/i.test(v.trim());
-  function addLink(v) {
-    const url = v.trim();
-    if (!st.links.includes(url)) st.links.push(url);
-    search.value = ''; renderResults(); renderSources(); search.focus();
-    R.say('Source added', { toast: false });
+  function renderRole() {
+    roleWrap.innerHTML = state.role
+      ? `<button type="button" class="rn-chip" data-clear aria-label="Remove ${esc(state.role)}"><span class="ms" aria-hidden="true">check</span>${esc(state.role)}<span class="ms rn-x" aria-hidden="true">close</span></button>`
+      : '';
+    refreshGoals();
   }
-  function addRole(n) {
-    st.rolesTouched = true; if (!st.roles.includes(n)) st.roles.push(n);
-    search.value = ''; renderResults(); renderRoles(); search.focus();
-    R.say(`${n} added. ${st.roles.length} roles selected.`, { toast: false });
+
+  function roleSuggestions(q) {
+    const t = q.trim();
+    if (!t) return [];
+    const lower = t.toLowerCase();
+    const items = Object.keys(ROLES)
+      .filter(r => r.toLowerCase().includes(lower) && r !== state.role)
+      .map(r => ({ label: r, value: r }));
+    const exact = Object.keys(ROLES).some(r => r.toLowerCase() === lower);
+    if (!exact) items.push({ label: `Use "${t}" as your role`, value: t });
+    return items;
   }
-  function renderResults() {
-    const q = search.value.trim();
-    if (!q) { results.hidden = true; results.innerHTML = ''; return; }
-    let items;
-    if (isLink(q)) items = [`<li><button type="button" class="rm-result" data-link="1"><span class="ms" aria-hidden="true">link</span>Add this link as a source</button></li>`];
-    else {
-      const ql = q.toLowerCase();
-      items = ROLES.filter(r => !st.roles.includes(r.name) && (r.name + ' ' + r.kw).toLowerCase().includes(ql))
-        .map(r => `<li><button type="button" class="rm-result" data-add="${esc(r.name)}"><span class="ms" aria-hidden="true">add</span>${esc(r.name)}</button></li>`);
-      if (!roleByName(q)) items.push(`<li><button type="button" class="rm-result" data-add="${esc(q)}"><span class="ms" aria-hidden="true">add</span>Add "${esc(q)}" as a custom role</button></li>`);
-    }
-    results.innerHTML = items.join(''); results.hidden = false;
+
+  function renderSuggest() {
+    const items = roleSuggestions(search.value);
+    suggest.hidden = items.length === 0;
+    search.setAttribute('aria-expanded', String(items.length > 0));
+    suggest.innerHTML = items.map(it => `<li role="presentation"><button type="button" role="option" data-value="${esc(it.value)}">${esc(it.label)}</button></li>`).join('');
   }
-  search.addEventListener('input', renderResults);
+
+  function pickRole(value) {
+    state.role = value;
+    search.value = '';
+    renderSuggest();
+    renderRole();
+  }
+
+  search.addEventListener('input', renderSuggest);
   search.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { search.value = ''; renderResults(); }
-    if (e.key === 'Enter') { e.preventDefault(); const f = results.querySelector('button'); if (f) f.click(); }
-  });
-  search.addEventListener('paste', e => {
-    const t = (e.clipboardData || window.clipboardData)?.getData('text') || '';
-    if (isLink(t)) { e.preventDefault(); addLink(t); }
-  });
-  results.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.link) addLink(search.value); else addRole(b.dataset.add);
-  });
-
-  function renderSources() {
-    $('#sources').hidden = !st.links.length;
-    $('#source-chips').innerHTML = st.links.map((l, i) => `<li class="rm-chip rm-chip-x"><span class="rm-link-text" title="${esc(l)}">${esc(l.replace(/^https?:\/\//i, ''))}</span><button type="button" data-rl="${i}" aria-label="Remove source ${esc(l)}"><span class="ms" aria-hidden="true">close</span></button></li>`).join('');
-  }
-  $('#source-chips').addEventListener('click', e => {
-    const b = e.target.closest('[data-rl]'); if (!b) return;
-    st.links.splice(+b.dataset.rl, 1); renderSources(); search.focus(); R.say('Source removed', { toast: false });
-  });
-
-  $('#stage').addEventListener('change', e => { st.stage = e.target.value; });
-  const slider = $('#timeline'), out = $('#tl-out');
-  $('.rm-ticks').innerHTML = STOPS.map(s => `<span>${s}</span>`).join('');
-  function setSlider() {
-    slider.value = st.tl;
-    out.textContent = STOPS[st.tl];
-    slider.setAttribute('aria-valuetext', STOPS[st.tl]);
-    $('#slider').style.setProperty('--p', st.tl / 4);
-  }
-  slider.addEventListener('input', () => { st.tl = +slider.value; setSlider(); });
-
-  /* ---------- Step 3 ---------- */
-  function enterStep3() {
-    const primary = st.roles[0];
-    const key = genGaps(primary).map(g => g.skill).join('|');
-    if (!st.gaps.length || st.gapsFor !== key) {
-      // Skill list for this role differs from what was saved, so rebuild it
-      if (!(existing && st.gaps.length && existing.roles[0] === primary)) { st.gaps = genGaps(primary); applyUploadEffects(); }
-      st.gapsFor = key;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const first = suggest.querySelector('button');
+      if (first) pickRole(first.dataset.value);
+    } else if (e.key === 'Escape') {
+      search.value = '';
+      renderSuggest();
     }
-    renderKinds(); renderFiles(); renderGapsTable(); updateTailor();
-    $('#gaps-note').textContent = st.roles.length > 1 ? `Showing gaps for your first selected role, ${primary}.` : '';
-  }
-  function renderKinds() {
-    $('#kinds').innerHTML = KINDS.map(k => {
-      const added = st.uploads.some(u => u.kind === k);
-      return `<li><button type="button" class="rm-chip${added ? ' added' : ''}${st.kind === k ? ' current' : ''}" data-k="${k}" aria-pressed="${st.kind === k}">${added ? '<span class="ms" aria-hidden="true">check</span>' : ''}${k}<span class="rm-sr">${added ? ', file added' : ', no file yet'}</span></button></li>`;
-    }).join('');
-    $('#kind-now').textContent = st.kind;
-  }
-  $('#kinds').addEventListener('click', e => {
-    const b = e.target.closest('[data-k]'); if (!b) return;
-    st.kind = b.dataset.k; renderKinds();
-    $(`#kinds [data-k="${st.kind}"]`).focus();
-    R.say(`New files will be saved as ${st.kind}`, { toast: false });
+  });
+  suggest.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) pickRole(b.dataset.value);
+  });
+  roleWrap.addEventListener('click', e => {
+    if (!e.target.closest('[data-clear]')) return;
+    state.role = '';
+    renderRole();
+    search.focus();
   });
 
-  function renderFiles() {
-    $('#files').innerHTML = st.uploads.map((u, i) => `<li><span class="ms" aria-hidden="true">description</span><span class="rm-fname">${esc(u.name)}</span><span class="rm-kind">${esc(u.kind)}</span><button type="button" class="icon-btn" data-rf="${i}" aria-label="Remove ${esc(u.name)}"><span class="ms" aria-hidden="true">close</span></button></li>`).join('');
-    $('#files').hidden = !st.uploads.length;
+  // Ready by and time per week: a preset radio, or the small Custom button that reveals an input.
+  const readyBtn = $('#ready-custom-btn');
+  const readyBox = $('#ready-custom');
+  const readyDate = $('#ready-date');
+  const readyError = $('#ready-error');
+  const timeBtn = $('#time-custom-btn');
+  const timeBox = $('#time-custom');
+  const timeHours = $('#time-hours');
+  const timeError = $('#time-error');
+  readyDate.min = todayISO();
+
+  function checkedValue(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : '';
   }
-  $('#files').addEventListener('click', e => {
-    const b = e.target.closest('[data-rf]'); if (!b) return;
-    const [u] = st.uploads.splice(+b.dataset.rf, 1);
-    applyUploadEffects(); renderKinds(); renderFiles(); renderGapsTable(); updateTailor();
-    R.say(`Removed ${u.name}`);
-    ($('#files button') || $('#choose')).focus();
+
+  function readyIsCustom() { return readyBtn.getAttribute('aria-pressed') === 'true'; }
+  function timeIsCustom() { return timeBtn.getAttribute('aria-pressed') === 'true'; }
+
+  function readyValid() {
+    if (!readyIsCustom()) return !!checkedValue('ready');
+    return !!readyDate.value && readyDate.value >= todayISO();
+  }
+
+  function timeValid() {
+    if (!timeIsCustom()) return !!checkedValue('time'); // a preset must be picked
+    const n = Number(timeHours.value);
+    return timeHours.value !== '' && Number.isFinite(n) && n >= 1 && n <= 80;
+  }
+
+  // Switch Custom on or off. Turning Custom on clears the presets. Turning it off puts back "1 month" if nothing is chosen.
+  function setCustom(which, on) {
+    const btn = which === 'ready' ? readyBtn : timeBtn;
+    const box = which === 'ready' ? readyBox : timeBox;
+    btn.setAttribute('aria-pressed', String(on));
+    box.hidden = !on;
+    if (on) $$(`input[name="${which}"]`).forEach(r => { r.checked = false; });
+    else if (which === 'ready' && !checkedValue('ready')) $('input[name="ready"][value="1 month"]').checked = true;
+    refreshGoals();
+  }
+
+  readyBtn.addEventListener('click', () => setCustom('ready', !readyIsCustom()));
+  timeBtn.addEventListener('click', () => setCustom('time', !timeIsCustom()));
+  // Picking a preset turns Custom off without touching the preset the user just chose.
+  $$('input[name="ready"]').forEach(r => r.addEventListener('change', () => {
+    readyBtn.setAttribute('aria-pressed', 'false');
+    readyBox.hidden = true;
+    refreshGoals();
+  }));
+  $$('input[name="time"]').forEach(r => r.addEventListener('change', () => {
+    timeBtn.setAttribute('aria-pressed', 'false');
+    timeBox.hidden = true;
+    refreshGoals();
+  }));
+  readyDate.addEventListener('input', refreshGoals);
+  timeHours.addEventListener('input', refreshGoals);
+
+  function refreshGoals() {
+    readyError.hidden = !(readyIsCustom() && readyDate.value && !readyValid());
+    timeError.hidden = !(timeIsCustom() && timeHours.value !== '' && !timeValid());
+    $('#to-journey').disabled = !(state.role && readyValid() && timeValid());
+  }
+
+  $('#to-journey').addEventListener('click', () => {
+    if ($('#to-journey').disabled) return;
+    state.reached = Math.max(state.reached, 2);
+    goTo(2);
   });
-  function kindFor(name) {
-    if (/transcript/i.test(name)) return 'Transcript';
-    if (/syllab/i.test(name)) return 'Syllabus';
-    if (/job|posting|description|\bjd\b/i.test(name)) return 'Job Descriptions';
-    if (/resume|\bcv\b/i.test(name)) return 'Resume';
-    return st.kind;
-  }
-  function addFiles(fileList) {
-    const added = [], skipped = [];
-    [...fileList].forEach(f => {
-      const ext = f.name.split('.').pop().toLowerCase();
-      if (!OK_EXT.includes(ext)) { skipped.push(f.name); return; }
-      const kind = kindFor(f.name);
-      if (!st.uploads.some(u => u.name === f.name && u.kind === kind)) { st.uploads.push({ name: f.name, kind }); added.push(f.name); }
+
+  /* ---------- Screen 2: journey uploads ---------- */
+  const fileResume = $('#file-resume');
+  const fileOther = $('#file-other');
+  let pendingKind = '';
+
+  function docRow(kind) { return document.querySelector(`.rn-doc[data-kind="${kind}"]`); }
+
+  function renderDocs() {
+    DOC_KINDS.forEach(kind => {
+      const row = docRow(kind);
+      if (!row) return;
+      const name = state.docs[kind];
+      row.classList.toggle('is-on', !!name);
+      row.querySelector('[data-file]').textContent = name;
+      // Uploaded files show View and delete. Other documents can still add more files.
+      row.querySelector('[data-upload]').hidden = !!name && kind !== 'other';
+      row.querySelector('[data-upload]').textContent = kind === 'other' && name ? 'Add more' : 'Upload';
+      row.querySelector('[data-view]').hidden = !name;
+      row.querySelector('[data-remove]').hidden = !name;
     });
-    applyUploadEffects(); renderKinds(); renderFiles(); renderGapsTable(); updateTailor();
-    R.say((added.length ? `Added ${added.length} file${added.length > 1 ? 's' : ''}. ` : '') + (skipped.length ? `Skipped ${skipped.join(', ')}: type not accepted.` : ''));
+    const missing = !state.docs.resume;
+    $('#resume-gate').hidden = !missing;
+    $('#to-strengths').disabled = missing;
   }
-  const fileInput = $('#file-input'), drop = $('#drop');
-  $('#choose').addEventListener('click', () => { fileInput.value = ''; fileInput.click(); });
-  fileInput.addEventListener('change', () => addFiles(fileInput.files));
-  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
-  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
 
-  function updateTailor() {
-    const p = tailorPct();
-    $('#tailor-bar').setAttribute('aria-valuenow', p);
-    $('#tailor-bar i').style.width = p + '%';
-    $('#tailor-pct').textContent = p + '%';
+  function setDoc(kind, name) {
+    if (kind === 'other') state.docs.other = state.docs.other ? state.docs.other + ', ' + name : name;
+    else state.docs[kind] = name;
+    renderDocs();
   }
-  function renderGapsTable() { R.renderGaps($('#gaps'), { role: st.roles[0], gaps: st.gaps, onChange: () => {} }); }
 
-  /* ---------- Navigation ---------- */
-  function save() {
-    const g = st.goal.trim();
-    const item = {
-      id: existing ? existing.id : R.uid(), title: g, targetType: targetType(g),
-      roles: st.roles, stage: st.stage, timeline: STOPS[st.tl], links: st.links,
-      uploads: st.uploads, gaps: st.gaps, updatedAt: new Date().toISOString(),
-    };
-    R.upsert(item);
-    R.flash(`Saved ${g}`);
-    location.href = 'roadmaps.html';
+  function clearDoc(kind) {
+    state.docs[kind] = '';
+    $('#preview-note').hidden = true;
+    renderDocs();
   }
-  $('#flow').addEventListener('submit', e => {
-    e.preventDefault();
-    if (st.step === 1) {
-      if (!goal.value.trim()) { goalErr.hidden = false; goal.setAttribute('aria-invalid', 'true'); goal.focus(); return; }
-      st.goal = goal.value.trim(); go(2);
-    } else if (st.step === 2) {
-      if (!st.roles.length) { R.say('Select at least one target role to continue.'); chips.querySelector('button')?.focus(); return; }
-      go(3);
-    } else save();
+
+  $$('.rn-doc').forEach(row => {
+    const kind = row.dataset.kind;
+    row.querySelector('[data-upload]').addEventListener('click', () => {
+      if (kind === 'resume') { fileResume.click(); return; }
+      pendingKind = kind;
+      fileOther.click();
+    });
+    row.querySelector('[data-remove]').addEventListener('click', () => clearDoc(kind));
   });
-  back.addEventListener('click', () => { if (st.step === 1) location.href = existing ? 'roadmap-view.html?id=' + encodeURIComponent(existing.id) : 'roadmaps.html'; else go(st.step - 1); });
+  $$('[data-view]').forEach(b => b.addEventListener('click', () => { $('#preview-note').hidden = false; }));
 
-  if (existing) { $('#page-h1').textContent = 'Edit roadmap'; }
-  go(1, false);
+  fileResume.addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (f) setDoc('resume', f.name);
+    e.target.value = '';
+  });
+  fileOther.addEventListener('change', e => {
+    const names = [...e.target.files].map(f => f.name);
+    if (names.length && pendingKind) {
+      if (pendingKind === 'other') names.forEach(n => setDoc('other', n));
+      else setDoc(pendingKind, names[0]);
+    }
+    e.target.value = '';
+    pendingKind = '';
+  });
+
+  // Dropping files on the journey screen: the first file goes to the resume if it is missing, otherwise by its name.
+  const journey = $('[data-step="2"]');
+  ['dragenter', 'dragover'].forEach(ev => journey.addEventListener(ev, e => e.preventDefault()));
+  journey.addEventListener('drop', e => {
+    e.preventDefault();
+    [...e.dataTransfer.files].forEach(f => {
+      let kind;
+      if (!state.docs.resume || /resume|\bcv\b/i.test(f.name)) kind = 'resume';
+      else if (/transcript/i.test(f.name)) kind = 'transcript';
+      else if (/syllab/i.test(f.name)) kind = 'syllabus';
+      else kind = 'other';
+      if (kind === 'other') setDoc('other', f.name); else setDoc(kind, f.name);
+    });
+  });
+
+  $('#to-strengths').addEventListener('click', () => {
+    if ($('#to-strengths').disabled) return;
+    state.reached = Math.max(state.reached, 3);
+    goTo(3);
+  });
+
+  /* ---------- Screen 3: strengths and gaps ---------- */
+  // Skills you have come from the resume only. Other documents raise your level on the skills to learn.
+  function levelFor(up) {
+    let level = 20;
+    if (up.has('transcript')) level += 20;
+    if (up.has('syllabus')) level += 20;
+    if (state.jobText.trim()) level += 10;
+    return Math.min(level, 90);
+  }
+
+  // The job title comes from the top of the pasted job description. Section headings such as "About Google"
+  // are skipped, and a line with a job-title word (intern, manager, analyst...) is preferred.
+  // With no usable line, the role the user picked or typed is used.
+  function targetTitle() {
+    // TEMPORARY (mock): the Google software engineer example always reads "Google Software Engineer".
+    if (/google/i.test(state.jobText) && /software engineer/i.test(state.jobText)) return 'Google Software Engineer';
+    const SECTION = /^(about|overview|job description|description|responsibilities|qualifications|minimum|preferred|what you|who you|the role|in this role|our mission)/i;
+    const TITLE_WORD = /\b(intern|internship|manager|engineer|analyst|scientist|specialist|associate|designer|director|lead|developer|coordinator|researcher|consultant)\b/i;
+    const lines = state.jobText.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 10)
+      .filter(l => l.length <= 80 && !SECTION.test(l) && !/:$/.test(l));
+    const pick = lines.find(l => TITLE_WORD.test(l)) || lines[0];
+    return pick || state.role || 'your target role';
+  }
+
+  function renderStrengths() {
+    const role = targetTitle();
+    const skills = skillsFor(state.role).slice().sort((a, b) => b.demand - a.demand);
+    const up = uploaded();
+    const haveSkills = skills.filter(s => s.source === 'Resume');
+    const learnSkills = skills.filter(s => s.source !== 'Resume');
+    const level = levelFor(up);
+
+    $('#target-name').textContent = role;
+    $('#summary-line').textContent = `You already show ${haveSkills.length} of the ${skills.length} skills employers most often ask for. Here's what to focus on next.`;
+
+    $('#learn-list').innerHTML = learnSkills.map((s, i) => {
+      // Tag rule (mock): very high demand is "High demand"; mid-demand skills stand out when a class or job description is uploaded.
+      const tag = s.demand >= 80
+        ? '<span class="rn-tag"><span class="ms" aria-hidden="true">local_fire_department</span>High demand</span>'
+        : (state.jobText.trim() && s.demand >= 70 ? '<span class="rn-tag"><span class="ms" aria-hidden="true">star</span>Stands out</span>' : '');
+      const open = i === 0;
+      return `<li class="rn-item${open ? ' is-open' : ''}">
+        <button type="button" class="rn-item-head" aria-expanded="${open}" aria-controls="learn-body-${i}" data-toggle="${i}">
+          <span class="rn-rank">#${i + 1}</span>
+          <span class="rn-item-name">${esc(s.skill)}</span>
+          ${tag}
+          <span class="ms rn-chev" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="rn-item-body" id="learn-body-${i}" ${open ? '' : 'hidden'}>
+          <p>${s.demand}% of employers hiring for ${esc(role)} roles ask for this skill</p>
+          <div class="rn-level">
+            <span>Your level:</span>
+            <div class="rn-level-track" role="img" aria-label="Your level ${level} percent"><span style="width:${level}%"></span></div>
+          </div>
+        </div>
+      </li>`;
+    }).join('');
+
+    $('#have-list').innerHTML = haveSkills.map(s =>
+      `<li class="rn-have-item"><span>${esc(s.skill)}</span><span class="ms" aria-hidden="true">open_in_new</span></li>`).join('');
+  }
+
+  $('#learn-list').addEventListener('click', e => {
+    const b = e.target.closest('[data-toggle]');
+    if (!b) return;
+    const item = b.closest('.rn-item');
+    const body = item.querySelector('.rn-item-body');
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    item.classList.toggle('is-open', open);
+    body.hidden = !open;
+  });
+
+  $('#save').addEventListener('click', () => { $('#saved-msg').hidden = false; });
+
+  $('#job-text').addEventListener('input', e => { state.jobText = e.target.value; });
+
+  /* ---------- Initial state ---------- */
+  renderRole();
+  renderSuggest();
+  renderDocs();
+  refreshGoals();
+  renderStepper();
+  goTo(1);
+  // Interview Lens / JD overlay: expose the values already collected by this form.
+  mountJobDescription({ pickRole, selection: () => ({ role: state.role,
+    timeline: readyIsCustom() ? readyDate.value : checkedValue('ready'),
+    hours: timeIsCustom() ? timeHours.value + ' hours' : checkedValue('time') }),
+    podSkills: role => skillsFor(role).map(s => ({ name: s.skill, pct: s.demand, have: s.source === 'Resume', lvl: s.source === 'Resume' ? 1 : levelFor(uploaded()) / 100 })) });
 })();

@@ -1,7 +1,8 @@
 (function () {
-  const flow = window.Flow.get();
-  const role = window.ROLE_NAMES.includes(flow.role) ? flow.role : 'Cloud Engineer';
-  const { have, learn, total } = window.analyse(role);
+  const flow = window.InterviewLens.profile();
+  // Interview Lens / JD overlay: rank matches within Pod 1's original skill groups.
+  const role = flow.jd?.role || (window.ROLE_NAMES.includes(flow.role) ? flow.role : 'Cloud Engineer');
+  const { have, learn, total } = JobDescription.groups(role, flow.jd);
   document.getElementById('stepper').innerHTML = window.Flow.stepper(4);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -127,7 +128,10 @@
 
   document.getElementById('start-label').textContent =
     `Start Module 1: ${learn[0]?.name || role}`;
+  const openLensModule = window.mountRoadmapLens({ role, have, learn, total });
+  JobDescription.decorate(flow.jd, learn);
   document.getElementById('start-button').addEventListener('click', () => {
+    if (openLensModule) return openLensModule();
     if (learn[0]?.name.toLowerCase() === 'system design') {
       window.location.href = 'roadmap-module.html';
       return;
