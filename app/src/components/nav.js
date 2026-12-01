@@ -53,7 +53,7 @@ export const pageInfo = pathname => {
     const parent = m && sub ? { label: m.name, to: `/launchpad/mentors/${m.id}` } : { label: 'Mentors', to: '/launchpad/mentors' };
     return { id: 'mentors', parent, crumb: at === 'sessions' ? 'Your session' : sub ? 'Book a session' : m?.name, console: true };
   }
-  const id = pathname.match(/^\/roadmaps\/([^/]+)$/)?.[1];
+  const id = pathname.match(/^\/roadmaps\/([^/]+)(?:\/evaluation)?$/)?.[1];
   const r = id === 'mine' ? ROADMAPS.mine : builtRoadmaps().find(x => x.id === id);
   return r
     ? { id: 'roadmap', parent: { label: 'Roadmap', to: '/roadmaps/mine' }, crumb: r.role, console: true }

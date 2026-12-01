@@ -3,7 +3,7 @@
 import { courseProgress, linkTo, remember, slug } from '../data/courses.js';
 import { A, Ms, asset } from './skills.jsx';
 
-const TYPES = {
+export const TYPES = {
   course: { label: 'Course', icon: 'chip-course', darkIcon: 'chip-course-dark', w: 13, h: 13 },
   lab: { label: 'Lab', icon: 'chip-lab', w: 17, h: 12 },
   learning_path: { label: 'Path', icon: 'chip-path', darkIcon: 'chip-path-dark', w: 12, h: 12 },

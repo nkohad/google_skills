@@ -1,4 +1,4 @@
-// Between the last question and the roadmap: checks off what you shared.
+// Between the last question and the evaluation: checks off what you shared.
 import { useEffect, useRef, useState } from 'react';
 import { Ms, asset } from './skills.jsx';
 
@@ -23,7 +23,7 @@ export default function Analyzing({ items, onDone }) {
         <li key={x.title} className={i < done ? 'on' : ''}><Ms>{i < done ? 'check_circle' : x.icon}</Ms><span>{x.title}</span></li>
       ))}</ul>
       <div className="rb-review" role="progressbar" aria-label="Review progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><i style={{ width: `${percent}%` }} /></div>
-      <button type="button" className="btn btn-text" onClick={onDone}>Skip to my roadmap</button>
+      <button type="button" className="btn btn-text" onClick={onDone}>Skip</button>
     </div>
   );
 }

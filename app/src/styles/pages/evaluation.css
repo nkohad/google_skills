@@ -1,0 +1,89 @@
+/* Evaluation (/#/roadmaps/:id/evaluation): between the builder and the roadmap. The header,
+   headings, panels and rows take their sizes and colors from the roadmap page. */
+@scope (.pg-evaluation) {
+:scope { --panel: #001d35; --panel-chip: #142f45; --on-panel: #d3e3fd; background: var(--surface-container-low); padding: 48px 24px 112px; outline: none; }
+.ev-wrap { max-width: 1120px; margin: 0 auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* header: a panel with a tab that drops from its lower right */
+.ev-hero { position: relative; min-height: 277px; padding: 24px 32px 40px; border-radius: 32px 32px 0 32px; background: var(--panel); color: #fff; }
+.ev-hero::after { content: ""; position: absolute; top: 100%; right: 0; width: calc(100% - 620px); height: 48px; border-radius: 0 0 32px 24px; background: var(--panel); }
+.ev-hero::before { content: ""; position: absolute; top: 100%; right: calc(100% - 620px); width: 24px; height: 24px; background: radial-gradient(circle at 0 100%, transparent 23.5px, var(--panel) 24px); }
+.ev-top { display: flex; justify-content: space-between; gap: 32px; }
+.ev-title { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.ev-hero .chip-type { background: #294155; color: #fff; }
+h1 { margin-top: 8px; font: 400 32px/40px var(--font-display); letter-spacing: var(--track-heading); outline: none; overflow-wrap: anywhere; }
+.ev-standing { text-wrap: balance; max-width: 720px; margin-top: 8px; font: 400 18px/24px var(--font-text); color: var(--on-panel); }
+.ev-details { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; }
+.ev-details li { overflow-wrap: anywhere; padding: 4px 12px; border-radius: 8px; background: var(--panel-chip); font: var(--type-body-strong); }
+.ev-shape { flex: none; }
+.ev-actions { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
+.ev-start { background: #fff; color: var(--on-surface-variant); border: 1px solid var(--outline-variant); }
+.ev-start .ms { font-size: 20px; }
+.ev-hero :focus-visible { outline-color: #fff; }
+.ev-bar { flex: 1; height: 8px; border-radius: 100px; overflow: hidden; background: var(--secondary-container); }
+.ev-bar i { display: block; height: 100%; border-radius: inherit; background: var(--primary); outline: 2px solid #fff; }
+.ev-count { white-space: nowrap; font: var(--type-body-strong); }
+/* sits beside the tab */
+.ev-source { max-width: 588px; min-height: 56px; margin-top: 16px; font: var(--type-card-body); color: var(--on-surface-variant); }
+.ev-source a { white-space: nowrap; color: var(--link); font-weight: 500; }
+
+h2 { margin: 48px 0 16px; font: 400 28px/36px var(--font-brand); }
+h3 { font: var(--type-body-strong); }
+.ev-card, .ev-list { border-radius: 32px; background: var(--surface); }
+.ev-cols { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 24px; align-items: start; }
+.ev-cols.one { grid-template-columns: minmax(0, 1fr); }
+.ev-cols h2 { margin-top: 24px; }
+.ev-list { list-style: none; margin: 0; padding: 16px; }
+.ev-list p, .ev-card p { font: var(--type-card-body); color: var(--on-surface-variant); }
+.ev-hint { margin-top: 16px; font: var(--type-caption); color: var(--on-surface-variant); }
+.ev-skill { border-radius: 16px; }
+.ev-skill.on { box-shadow: inset 0 0 0 2px var(--primary); }
+.ev-skill button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px 16px; border-radius: 16px; text-align: left; }
+.ev-skill:not(.on) button:hover { background: var(--surface-container-low); }
+.ev-num { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-container-highest); font: var(--type-action); }
+.on .ev-num { background: var(--primary); color: var(--on-primary); }
+.ev-name { flex: 1; min-width: 0; }
+.ev-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 8px; white-space: nowrap; font: var(--type-caption); font-weight: 500; }
+.ev-tag .ms { font-size: 16px; }
+.ev-tag.high { background: var(--secondary-container); color: var(--on-secondary-container); }
+.ev-tag.standout { background: var(--yellow-container); color: var(--on-yellow-container); }
+.ev-more { padding: 0 16px 20px 52px; }
+.ev-course { margin-top: 16px; }
+.ev-labels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.ev-course strong { display: block; font: var(--type-body-strong); }
+.ev-time { display: flex; align-items: center; gap: 4px; margin-top: 4px; font: var(--type-card-body); }
+.ev-have { display: flex; gap: 12px; padding: 16px; }
+.ev-have .ms { color: var(--tertiary); }
+
+.ev-card { padding: 32px; }
+.ev-points { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 32px; margin: 0; padding: 0; }
+.ev-points .card-progress { margin: 16px 0; }
+.ev-points .ev-stat { margin-top: 4px; font: var(--type-card-title); color: var(--on-surface); }
+.ev-pace { margin-top: 24px; }
+.ev-note { display: flex; gap: 8px; margin-top: 12px; }
+.ev-note:first-child { margin-top: 0; }
+.ev-note .ms { flex: none; font-size: 20px; }
+
+@media (max-width: 965px) {
+  :scope { padding-top: 32px; }
+  .ev-cols { grid-template-columns: minmax(0, 1fr); }
+  .ev-points { grid-auto-flow: row; }
+  .ev-hero { border-radius: 32px; }
+  .ev-hero::before, .ev-hero::after { display: none; }
+  .ev-source { min-height: 0; }
+}
+@media (max-width: 720px) {
+  :scope { padding: 24px 16px 96px; }
+  .ev-hero { padding: 24px; }
+  .ev-shape { width: 64px; height: 64px; }
+  .ev-top { gap: 16px; }
+  h1 { font-size: 28px; line-height: 36px; }
+  .ev-actions { flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+  .ev-start { width: 100%; }
+  .ev-card { padding: 24px; }
+  .ev-skill button { flex-wrap: wrap; }
+  .ev-name { flex-basis: calc(100% - 96px); }
+  .ev-skill .ev-tag { order: 1; margin-left: 36px; }
+}
+}
