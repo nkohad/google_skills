@@ -12,21 +12,58 @@
 <link rel="stylesheet" href="shared/flow.css">
 <link rel="stylesheet" href="roadmap/styles.css">
 </head>
-<body data-nav="roadmaps" data-rail="compact" data-crumb="Your roadmap" data-console="off">
+<body class="roadmap-page" data-nav="roadmaps" data-rail="compact" data-crumb="Your roadmap" data-console="off">
 <a class="skip-link" href="#main">Jump to content</a>
 <header id="topbar"></header>
 <div class="shell">
   <nav id="rail"></nav>
   <div class="page">
     <div id="page-header"></div>
-    <main id="main" class="flow-main">
-      <div class="flow-wrap">
-        <div class="flow-card road-ph">
-          <span class="ms" aria-hidden="true">conversion_path</span>
-          <h1>Your roadmap</h1>
-          <p class="body-large" id="road-sum"></p>
-          <p class="body-medium note">Placeholder. The roadmap screens are being built by another group and will replace this page.</p>
-          <div class="flow-actions" style="justify-content:center"><a class="btn btn-outlined btn-medium" href="strengths-gaps.html">Back to strengths and gaps</a><a class="btn btn-filled btn-medium" href="paths.html">Browse paths</a></div>
+    <main id="main" class="roadmap-main flow-main" tabindex="-1">
+      <div class="roadmap-wrap">
+        <div id="stepper"></div>
+        <section class="roadmap-hero" aria-labelledby="roadmap-title">
+          <div class="roadmap-icon" aria-hidden="true"><span class="ms">code</span></div>
+          <div class="roadmap-heading">
+            <h1 id="roadmap-title"></h1>
+            <p id="roadmap-description"></p>
+            <div class="roadmap-meta" id="roadmap-meta" aria-label="Roadmap details"></div>
+          </div>
+        </section>
+
+        <div class="roadmap-layout">
+          <section class="roadmap-panel" aria-label="Learning modules">
+            <div class="roadmap-line" aria-hidden="true"></div>
+            <div id="roadmap-modules"></div>
+          </section>
+
+          <aside class="roadmap-sidebar" aria-label="Profile coverage and skills summary">
+            <section class="progress-card">
+              <div class="progress-head">
+                <h2>Profile Coverage</h2>
+                <span id="coverage-label"></span>
+              </div>
+              <div class="progress-track" id="coverage-track" role="progressbar" aria-label="Profile skills coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="progress-fill"></div>
+              </div>
+            </section>
+
+            <section class="skills-card">
+              <h2>Skills Summary</h2>
+              <div class="skills-section">
+                <h3><span class="ms" aria-hidden="true">check_circle</span>Skills you have</h3>
+                <div class="skill-chips" id="skills-have"></div>
+              </div>
+              <div class="skills-section skills-build">
+                <h3><span class="ms" aria-hidden="true">gps_fixed</span>Skills to build</h3>
+                <div class="skill-chips" id="skills-build"></div>
+              </div>
+            </section>
+
+            <button class="start-button" id="start-button" type="button">
+              <span id="start-label">Start Module 1</span><span class="ms" aria-hidden="true">arrow_forward</span>
+            </button>
+          </aside>
         </div>
       </div>
     </main>
@@ -35,8 +72,7 @@
 </div>
 <script src="shared/shell.js"></script>
 <script src="shared/flow.js"></script>
-<script>
-(function(){var s=Flow.get();document.getElementById("road-sum").textContent="Target role: "+s.role+" · Ready by: "+s.timeline+(s.hours?" · "+s.hours+" per week":"");})();
-</script>
+<script src="strengths-gaps/data.js"></script>
+<script src="roadmap/app.js"></script>
 </body>
 </html>
