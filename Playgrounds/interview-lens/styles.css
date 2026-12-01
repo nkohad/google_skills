@@ -96,9 +96,10 @@
 #jd-company,#job-text { width: 100%; border: 1px solid var(--outline); border-radius: 10px; padding: 12px 14px; font: 400 16px/24px var(--font-text); }
 #job-text { resize: vertical; min-height: 140px; }
 .jd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 8px; }
-.jd-chip,.jd-evidence,.audience .jd-target,.jd-question .company { color: #174ea6; background: #e8f0fe; border-radius: 12px; padding: 3px 8px; font: 500 12px/18px var(--font-text); }
+.jd-chip,.audience .jd-target,.jd-question .company { color: #174ea6; background: #e8f0fe; border-radius: 12px; padding: 3px 8px; font: 500 12px/18px var(--font-text); }
 .jd-chip { align-self: center; padding: 6px 12px; text-decoration: underline; }
-.lesson-copy .jd-evidence { align-self: flex-start; color: #174ea6; border-left: 3px solid var(--primary); }
-.skill-chips > span:has(.jd-evidence) { flex-wrap: wrap; gap: 4px; white-space: normal; }
+.jd-star { color: #1a73e8; font-size: 0.85em; margin-left: 4px; cursor: help; }
+.jd-key { margin: 4px 0 0; font: 400 14px/20px var(--font-text); color: var(--on-surface-variant, #444746); }
+.jd-key .jd-star { margin: 0 2px 0 0; cursor: default; }
 .question.jd-question { border-left: 3px solid var(--primary); }
 .jd-caption { font-size: 13px; }

@@ -68,22 +68,29 @@ Preferred qualifications: Experience with system design or building scalable ser
     chip.href = InterviewLens.link('../roadmap-new.html', { step: 'jd' });
     chip.textContent = 'Tailored to your ' + jd.company + ' job description · Edit';
     document.getElementById('roadmap-meta').append(chip);
-    const evidence = jd.company + ' asks for this';
+    // Quiet marker: a small star next to each skill the job description names. Original stat tags stay as they are.
+    const tip = 'Listed in your ' + jd.company + ' job description';
+    const star = () => {
+      const el = document.createElement('span');
+      el.className = 'jd-star';
+      el.title = tip;
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', tip);
+      el.textContent = '\u2605';
+      return el;
+    };
+    const key_ = document.createElement('p');
+    key_.className = 'jd-key';
+    key_.append(star(), ' Asked for in ' + jd.company + "'s job description");
+    key_.firstChild.removeAttribute('title');
+    document.getElementById('roadmap-title').after(key_);
     document.querySelectorAll('.module-card').forEach((card, i) => {
       if (!jd.skillsInJd.includes(key(learn[i].name))) return;
-      for (const el of card.querySelectorAll('.lesson-copy > span, .module-demand')) {
-        el.classList.add('jd-evidence');
-        el.textContent = evidence;
-      }
+      card.querySelector('.module-heading > strong').append(star());
     });
     for (const list of document.querySelectorAll('.skill-chips')) {
       const matches = [...list.children].filter(el => jd.skillsInJd.includes(key(el.firstChild.textContent)));
-      for (const el of matches) {
-        const label = document.createElement('small');
-        label.className = 'jd-evidence';
-        label.textContent = evidence;
-        el.append(label);
-      }
+      for (const el of matches) el.append(star());
       list.prepend(...matches);
     }
   }
