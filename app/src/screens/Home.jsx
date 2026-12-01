@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityCard } from '../components/ActivityCard.jsx';
+import JobTrailer from '../components/JobTrailer.jsx';
 import { A, Accordion, Ms, SectionNav, asset } from '../components/skills.jsx';
 import { CATEGORIES } from '../data/home.js';
 
-const SECTIONS = [['learn-ai', 'Learn AI'], ['join-gear', 'Join GEAR'], ['train-your-team', 'Train your team'], ['get-credentialed', 'Get credentialed']];
+const SECTIONS = [['learn-ai', 'Learn AI'], ['join-gear', 'Join GEAR'], ['get-job-ready', 'Get job-ready'], ['train-your-team', 'Train your team'], ['get-credentialed', 'Get credentialed']];
 const TYPE = { Path: 'learning_path', Course: 'course', Lab: 'lab' };
 const CREDENTIALS = [
   {"title": "Kickstart your career with certificates", "body": "Unlock new career paths and gain in-demand skills with certificates. Complete a certificate learning path on Google Skills to earn a shareable digital credential. No prerequisites required.", "linkLabel": "Explore certificates", "img": "shared/cred-certificates.svg"},
@@ -100,6 +101,8 @@ export default function Home() {
             <img src={asset('shared/gear.png')} alt="GEAR: Gemini Agent Ready" />
           </div>
         </section>
+
+        <JobTrailer />
 
         <section className="block stats" id="train-your-team">
           <span className="team-chip"><Ms>corporate_fare</Ms>For teams</span>

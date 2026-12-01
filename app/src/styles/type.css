@@ -1,3 +1,21 @@
+/* Type roles: what text is for. Pick a role, not a size. See DESIGN.md.
+   Use as `font: var(--type-section); letter-spacing: var(--track-heading);` */
+:root {
+  --type-page: 500 57px/64px var(--font-display);       /* h1 */
+  --type-section-feature: 500 48px/52px var(--font-display); /* h2 on the black panel */
+  --type-section: 500 45px/52px var(--font-display);    /* h2 */
+  --type-stat: 700 48px/58px var(--font-text);          /* big numbers */
+  --type-hero-sub: 400 24px/32px var(--font-brand);     /* under the h1 */
+  --type-card-title: 500 22px/28px var(--font-brand);   /* h3: cards, accordion */
+  --type-section-sub: 400 18px/24px var(--font-text);   /* under an h2 */
+  --type-body: 400 16px/24px var(--font-text);
+  --type-body-strong: 500 16px/24px var(--font-text);
+  --type-card-body: 400 14px/20px var(--font-text);
+  --type-action: 500 14px/20px var(--font-text);        /* buttons, links */
+  --type-caption: 400 12px/16px var(--font-text);
+  --track-heading: -0.02em;                             /* h1, h2 and stats only */
+}
+
 /* Type scale and icon font. */
 .display-large   { font: 400 57px/64px var(--font-display); }
 .display-medium  { font: 400 45px/52px var(--font-display); }

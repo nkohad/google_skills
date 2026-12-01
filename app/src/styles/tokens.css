@@ -3,11 +3,18 @@
   --primary: #0b57d0;
   --on-primary: #fff;
   --primary-container: #d3e3fd;
-  --on-primary-container: #041e49;
+  --on-primary-container: #0842a0;
   --secondary: #00639b;
   --secondary-container: #c2e7ff;
   --on-secondary-container: #004a77;
+  --tertiary: #146c2e;
+  --tertiary-container: #c4eed0;
+  --on-tertiary-container: #0f5223;
+  --error: #b3261e;
+  --error-container: #f9dedc;
+  --on-error-container: #8c1d18;
   --surface: #fff;
+  --surface-dim: #d3dbe5;
   --surface-container-low: #f8fafd;
   --surface-container: #f0f4f9;
   --surface-container-high: #e9eef6;
@@ -16,6 +23,10 @@
   --on-surface-variant: #444746;
   --outline: #747775;
   --outline-variant: #c4c7c5;
+  --inverse-surface: #303030;
+  --inverse-on-surface: #f2f2f2;
+  --black-panel: #060606; /* "Skill up on AI" */
+  --ai-gradient: linear-gradient(90deg, #4385f4, #7a7adb, #aa70b6, #d96671);
   --scrim: #000;
   --green: #458c47;
   --green-dark: #38733a;
