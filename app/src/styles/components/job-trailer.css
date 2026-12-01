@@ -1,0 +1,49 @@
+/* "Start with the job you want". Headings, copy, cards and button follow the
+   other homepage blocks; the cards match ActivityCard (radius, padding, type).
+   The thread sits at the same height in every card, so it reads as one line. */
+@scope (.job-trailer) {
+:scope { --gap: 16px; gap: 40px; margin-bottom: 80px; }
+.top-matter { max-width: 720px; display: flex; flex-direction: column; gap: 16px; }
+.subheader { font: var(--type-section-sub); color: var(--on-surface-variant); }
+
+.jt-wrap { width: 100%; container-type: inline-size; }
+.jt-beats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); text-align: left; }
+.jt-beat {
+  position: relative; display: grid; grid-template-rows: 28px 56px 72px 88px 56px; gap: 16px;
+  padding: 24px 0; border-radius: 32px; background: var(--surface-container-low);
+}
+.jt-chip, h3, .jt-before, .jt-after { padding: 0 24px; }
+.chip-type .ms { font-size: 16px; margin-right: 4px; }
+h3 { font: var(--type-card-title); }
+.jt-before, .jt-after { display: flex; flex-direction: column; gap: 12px; font: var(--type-card-body); color: var(--on-surface-variant); }
+.jt-before { justify-content: flex-end; }
+
+/* the thread, and the piece that bridges the gap to the next card */
+.jt-thread {
+  position: relative; display: flex; align-items: center; padding: 8px 24px;
+  background: var(--secondary-container); color: var(--on-secondary-container); font: var(--type-body-strong);
+}
+.jt-thread strong { display: block; font: var(--type-card-title); }
+.jt-beat:not(:last-child) .jt-thread::after {
+  content: ""; position: absolute; left: 100%; top: 0; width: var(--gap); height: 100%; background: var(--secondary-container);
+}
+.posting .jt-thread { margin-left: 12px; padding-left: 12px; border-radius: 16px 0 0 16px; }
+.lens .jt-thread { margin-right: 12px; padding-right: 12px; border-radius: 0 16px 16px 0; }
+
+/* unread lines of the posting */
+i { display: block; height: 8px; border-radius: 4px; background: var(--surface-container-highest); }
+.w60 { width: 60%; } .w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; }
+
+.have { display: flex; gap: 8px; color: var(--tertiary); }
+.have .ms { font-size: 20px; }
+.stop { display: flex; align-items: center; gap: 8px; }
+.stop::before { content: ""; width: 12px; height: 12px; border: 2px solid var(--outline); border-radius: 50%; }
+.jt-note { margin-top: 16px; font: var(--type-caption); color: var(--on-surface-variant); }
+
+@container (max-width: 1000px) {
+  .jt-beats { grid-template-columns: minmax(0, 560px); justify-content: center; }
+  .jt-beat { grid-template-rows: auto; }
+  .jt-beat .jt-thread { min-height: 64px; margin: 0 12px; padding: 8px 12px; border-radius: 16px; }
+  .jt-beat:not(:last-child) .jt-thread::after { display: none; }
+}
+}

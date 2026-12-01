@@ -1,0 +1,46 @@
+/* The one set of design values: colors, fonts, sizes. */
+:root {
+  --primary: #0b57d0;
+  --on-primary: #fff;
+  --primary-container: #d3e3fd;
+  --on-primary-container: #041e49;
+  --secondary: #00639b;
+  --secondary-container: #c2e7ff;
+  --on-secondary-container: #004a77;
+  --surface: #fff;
+  --surface-container-low: #f8fafd;
+  --surface-container: #f0f4f9;
+  --surface-container-high: #e9eef6;
+  --surface-container-highest: #dde3ea;
+  --on-surface: #1f1f1f;
+  --on-surface-variant: #444746;
+  --outline: #747775;
+  --outline-variant: #c4c7c5;
+  --scrim: #000;
+  --green: #458c47;
+  --green-dark: #38733a;
+  --link: #0b57d0;
+
+  --font-brand: "Google Sans", "Google Sans Text", Roboto, Arial, sans-serif;
+  --font-display: "Google Sans", Roboto, Arial, sans-serif; /* the live site sets display type in Google Sans */
+  --font-text: "Google Sans Text", "Google Sans", Roboto, Arial, sans-serif;
+
+  --topbar-h: 64px;
+  --rail-compact-w: 96px;
+  --rail-expanded-w: 196px;
+  --rail-w: var(--rail-compact-w);
+  --ease: cubic-bezier(.2, 0, 0, 1);
+}
+@font-face {
+  font-family: "Google Symbols";
+  src: url("/fonts/google-symbols.woff2") format("woff2");
+  font-display: block;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  color: var(--on-surface);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}

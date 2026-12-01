@@ -1,0 +1,66 @@
+@scope (.gs) {
+/* ---------- Activity cards ----------
+   Measured from the live site's ql-activity-card (grid view).
+   Light by default; add .dark for the homepage's dark block. */
+.activity-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px; height: 100%;
+  background: var(--surface); color: var(--on-surface);
+  border-radius: 32px; padding: 24px; text-align: left;
+  transition: background-color .2s var(--ease);
+}
+.activity-card:hover { background: var(--surface-container-high); }
+.activity-card .card-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 24px; }
+.chip-type {
+  display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 40px;
+  background: rgba(26, 115, 232, .08); color: var(--on-surface);
+  font: 500 13px/20px var(--font-brand); letter-spacing: .23px;
+}
+.chip-type img { margin-right: 4px; }
+.chip-badge {
+  display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid transparent; border-radius: 40px;
+  background: rgba(11, 87, 208, .08); color: var(--on-surface);
+  font: 500 11px/20px var(--font-brand); letter-spacing: .2px;
+}
+.chip-badge .ms { font-size: 14px; margin-right: 4px; }
+.activity-card h3 {
+  font: 500 22px/28px var(--font-brand); color: inherit; margin-bottom: 8px; text-wrap: wrap; /* not balanced: on the live site it sits in shadow DOM */
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+/* metadata ("Managed by Google Cloud") sits in the footer, under the duration */
+.activity-card .card-meta { display: block; font: 400 12px/16px var(--font-text); }
+.activity-card .card-desc {
+  font: 400 14px/20px var(--font-text); color: var(--on-surface-variant);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.activity-card .card-foot { display: flex; align-items: center; gap: 40px; }
+.activity-card .foot-left { flex: 1; min-width: 0; }
+.activity-card .duration { white-space: nowrap; display: flex; align-items: center; gap: 4px; font: 400 14px/20px var(--font-text); }
+.activity-card .card-go {
+  margin-left: auto; width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  background: var(--secondary-container); color: var(--on-secondary-container);
+  display: grid; place-items: center;
+}
+/* in progress: the bar replaces the duration and the arrow */
+.card-progress { display: flex; align-items: center; gap: 4px; }
+.card-progress .bar { flex: 1; height: 8px; border-radius: 100vh; overflow: hidden; background: var(--secondary-container); }
+/* the outline is the gap between the fill and the track, so it takes the card's color */
+.card-progress .bar-fill { height: 100%; min-width: 8px; border-radius: 100vh; background: var(--primary); outline: 2px solid var(--surface); }
+.card-progress .percent { font: 400 14px/20px var(--font-text); color: var(--on-surface-variant); }
+.card-progress + .card-meta { margin-top: 2px; line-height: 22px; }
+.activity-card:hover .bar-fill { outline-color: var(--surface-container-high); }
+/* dark (homepage "Skill up on AI" block) */
+.activity-card.dark { background: #1f1f1f; color: #fff; border: 2px solid var(--outline); border-radius: 35px; padding: 26px; }
+.activity-card.dark:hover { background: #2a2a2a; }
+.activity-card.dark .chip-type { background: rgba(255, 255, 255, .08); color: #fff; }
+.activity-card.dark .card-desc { color: #fff; }
+.activity-card.dark .chip-badge { background: rgba(255, 255, 255, .08); color: #fff; }
+.chip-type img.invert { filter: invert(1); }
+.activity-card.dark .percent { color: #fff; }
+.activity-card.dark .bar-fill { outline-color: #1f1f1f; }
+.activity-card.dark:hover .bar-fill { outline-color: #2a2a2a; }
+
+/* ---------- Card grid ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(var(--row), auto); gap: var(--gap); text-align: left; }
+@media (max-width: 1100px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .card-grid { grid-template-columns: minmax(0, 1fr); } }
+}
