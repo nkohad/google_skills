@@ -1,0 +1,7 @@
+/* Card preview page (/#/cards) */
+@scope (.pg-cards) {
+:scope { background: var(--surface-container-low); padding: 48px 24px; display: grid; gap: 40px; }
+h1, section { width: 100%; max-width: 960px; margin: 0 auto; }
+h2 { margin-bottom: 16px; }
+.on-black { max-width: 1120px; padding: 40px 24px; border-radius: 32px; background: #000; color: #fff; }
+}

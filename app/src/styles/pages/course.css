@@ -1,0 +1,80 @@
+/* Course page (/#/courses/:id) and the Contents menu it shares with labs. From the live
+   course page's source and stylesheet (Dec 1, 2026). */
+@scope (.gs) {
+.cm { position: relative; width: 437px; max-width: 100%; }
+.cm-field { position: relative; display: flex; align-items: center; width: 100%; height: 56px; padding: 0 12px 0 34px; border: 1px solid var(--outline); border-radius: 28px; font: var(--type-body); text-align: left; }
+.cm-label { position: absolute; top: -9px; left: 30px; padding: 0 4px; background: var(--surface-container-low); font: var(--type-caption); color: var(--on-surface-variant); }
+.cm-value { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cm-menu { position: absolute; z-index: 20; top: 60px; left: 0; width: 100%; max-height: 60vh; overflow: auto; padding: 8px; border-radius: 16px; background: var(--surface-container); box-shadow: 0 2px 6px 2px rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.3); }
+.cm-menu a, .cm-menu p, .cm-locked { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; font: var(--type-card-body); color: var(--on-surface); }
+.cm-menu p { font: var(--type-action); color: var(--on-surface-variant); }
+.cm-menu a:hover { background: rgba(31,31,31,.08); }
+.cm-menu [aria-current] { background: var(--secondary-container); color: var(--on-secondary-container); }
+.cm-menu .ms { font-size: 20px; flex: none; }
+.cm-menu .done { color: var(--tertiary); }
+.cm-locked { color: var(--on-surface-variant); }
+.cm-locked span:nth-child(2) { flex: 1; }
+}
+@scope (.pg-course) {
+:scope { --panel: #001d35; --panel-chip: #142f45; padding: 72px 24px 80px; background: var(--surface-container-low); outline: none; }
+.co-wrap { max-width: 1120px; margin: 0 auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cap { text-transform: capitalize; }
+.co-hero { position: relative; min-height: 277px; margin-bottom: 72px; padding: 24px 32px; border-radius: 32px 32px 0 32px; background: var(--panel); color: #fff; }
+.co-hero::after { content: ""; position: absolute; top: 100%; right: 0; width: 500px; height: 48px; border-radius: 0 0 32px 24px; background: var(--panel); }
+.co-hero::before { content: ""; position: absolute; top: 100%; right: 500px; width: 24px; height: 24px; background: radial-gradient(circle at 0 100%, transparent 23.5px, var(--panel) 24px); }
+.co-top { display: flex; justify-content: space-between; gap: 32px; }
+.co-hero .chip-type { background: #294155; color: #fff; }
+h1 { margin-top: 8px; font: 400 36px/44px var(--font-display); overflow-wrap: anywhere; }
+.co-details { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; }
+.co-details li { padding: 6px 12px; border-radius: 8px; background: var(--panel-chip); font: var(--type-body-strong); }
+.co-shape { flex: none; }
+.co-actions { display: flex; align-items: center; gap: 24px; margin-top: 39px; }
+.co-start { background: #fff; color: var(--on-surface-variant); border: 1px solid var(--outline-variant); }
+.co-start .ms, .co-outlined .ms { font-size: 20px; }
+.co-bar { flex: 1; height: 8px; border-radius: 100px; overflow: hidden; background: var(--secondary-container); }
+.co-bar i { display: block; height: 100%; border-radius: inherit; background: var(--primary); outline: 2px solid #fff; }
+.co-points { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 88px; height: 32px; border-radius: 19px; background: var(--panel-chip); font: var(--type-body); }
+.co-points .ms { font-size: 20px; color: #e86e00; }
+.co-text { display: grid; gap: 16px; margin: 24px 0; font: var(--type-body); }
+.co-text a { color: var(--link); font-weight: 500; }
+.co-challenge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 24px; border-radius: 16px; background: #0842a0; color: #fff; }
+.co-challenge .chip-badge { background: #3060af; color: #fff; }
+.co-challenge h2 { margin-top: 8px; font: 700 22px/28px var(--font-brand); }
+.co-challenge h2 span { display: block; }
+.co-challenge-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.co-raised { background: var(--surface-container-low); color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15); }
+.co-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 16px; margin: 24px 0 48px; }
+.co-outlined { border: 1px solid var(--outline-variant); color: var(--on-surface-variant); }
+.co-views { display: flex; gap: 2px; }
+.co-views .btn { background: var(--secondary-container); color: var(--on-secondary-container); border-radius: 8px; }
+.co-views .btn:first-child { border-radius: 20px 8px 8px 20px; }
+.co-views .btn:last-child { border-radius: 8px 20px 20px 8px; }
+.co-views .btn[aria-pressed="true"] { background: var(--secondary); color: #fff; border-radius: 20px; }
+.co-activities { display: grid; gap: 16px; }
+.co-activities.grid { grid-auto-rows: minmax(300px, auto); grid-template-columns: repeat(auto-fill, minmax(min(302px, 100%), 1fr)); }
+.co-badge { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 24px; border-radius: 32px; background: var(--surface); color: var(--on-surface-variant); }
+.co-badge h3 { margin: 24px 0 8px; font: var(--type-card-title); }
+.co-badge p { font: var(--type-card-body); }
+.co-badge > .ms { align-self: flex-end; }
+.co-badge .earned { color: var(--tertiary); }
+.co-leave { margin-top: 48px; background: var(--error); color: #fff; }
+.co-dialog { width: min(560px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 28px; background: var(--surface-container-high); color: var(--on-surface); }
+.co-dialog::backdrop { background: rgba(0,0,0,.32); }
+.co-dialog h2 { margin-bottom: 16px; font: 400 24px/32px var(--font-brand); }
+.co-dialog p { margin-bottom: 16px; font: var(--type-card-body); color: var(--on-surface-variant); }
+.co-dialog form { text-align: right; }
+@media (max-width: 965px) {
+  :scope { padding-top: 32px; }
+  .co-hero { border-radius: 32px; margin-bottom: 24px; }
+  .co-hero::before, .co-hero::after { display: none; }
+}
+@media (max-width: 720px) {
+  :scope { padding: 24px 16px 48px; }
+  .co-hero { padding: 24px; }
+  .co-shape { display: none; }
+  h1 { font-size: 28px; line-height: 36px; }
+  .co-actions { flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .co-bar { order: 3; flex-basis: 100%; }
+}
+}
