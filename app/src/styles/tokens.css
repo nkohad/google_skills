@@ -10,6 +10,11 @@
   --tertiary: #146c2e;
   --tertiary-container: #c4eed0;
   --on-tertiary-container: #0f5223;
+  /* pods: the yellow of the live site's shapes, and tints of it */
+  --yellow: #fcbd00;
+  --yellow-container: #ffdf99;
+  --yellow-container-low: #fff4d6;
+  --on-yellow-container: #5c4300;
   --error: #b3261e;
   --error-container: #f9dedc;
   --on-error-container: #8c1d18;

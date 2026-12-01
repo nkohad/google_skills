@@ -30,3 +30,25 @@
   .pg-pods :is(.pd-mine, .pd-open):has(.pod-group) { grid-template-columns: minmax(0, 1fr); }
 }
 }
+/* Pods' colors: yellow for surfaces, blue for progress, actions and you. */
+@scope (.gs) {
+.pg-pods:not(.pg-mentors), .pod-group {
+  --secondary-container: var(--yellow-container);
+  --on-secondary-container: var(--on-yellow-container);
+}
+.pg-pods:not(.pg-mentors) .bar-fill, .pod-group .bar-fill { background: var(--primary); }
+.dark .pod-group .bar-fill { background: var(--yellow); }
+.pod-people i.you { background: var(--primary); color: #fff; }
+/* yours: white, like the other pods */
+.pg-pods .pd-mine:has(.pod-group) { background: var(--surface); }
+.pg-pods .pd-mine:has(.pod-group) .bar { background: var(--secondary-container); }
+.pg-pods .pd-mine:has(.pod-group) .bar-fill { outline-color: var(--surface); }
+.pg-pods .pd-why .ms { color: var(--primary); }
+/* people: a pastel each */
+[data-tone="0"] { background: #ffd6e0 !important; color: #8a1c4a !important; } /* pink */
+[data-tone="1"] { background: #c9f0ee !important; color: #00504d !important; } /* aqua */
+[data-tone="2"] { background: #ffe9a8 !important; color: #5c4300 !important; } /* yellow */
+[data-tone="3"] { background: #e4d9ff !important; color: #4a2c91 !important; } /* lavender */
+[data-tone="4"] { background: #ffd9c2 !important; color: #7a3300 !important; } /* peach */
+[data-tone="5"] { background: #d3e3fd !important; color: #0842a0 !important; } /* blue */
+}

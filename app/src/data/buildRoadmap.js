@@ -106,23 +106,42 @@ function toRoadmap(a) {
   return { mine: true, title: role, role, company, hours: a.hours, managed: 'Managed by you', updated: ready, skills, whole: known?.whole ?? [] };
 }
 
-// Your roadmap sits with the others as ROADMAPS.mine. Not enumerable, so lists of
-// the roadmaps Skills offers don't include it.
-const KEY = 'gs-roadmap';
-const set = r => Object.defineProperty(ROADMAPS, 'mine', { value: r, configurable: true });
+// Roadmaps you have built, newest first. Each sits with the others under its own id, and the
+// newest is also ROADMAPS.mine. Not enumerable, so lists of the roadmaps Skills offers don't
+// include them.
+const KEY = 'gs-roadmaps', OLD_KEY = 'gs-roadmap'; // the old key held a single roadmap
+let built = [];
+export const builtRoadmaps = () => built;
+const put = (id, value) => Object.defineProperty(ROADMAPS, id, { value, configurable: true });
+const set = list => {
+  built = list;
+  list.forEach(r => put(r.id, r));
+  if (list.length) put('mine', list[0]);
+};
 
+// Adds a roadmap, or with the id of one you built, replaces that one. Returns its id.
 // The job description and resume aren't saved. Only words matched in them (like "Excel") are.
-export function saveRoadmap(a) {
-  const r = toRoadmap(a);
-  set(r);
-  try { localStorage.setItem(KEY, JSON.stringify(r)); } catch { /* storage blocked: kept until reload */ }
+export function saveRoadmap(a, id) {
+  const editing = built.some(x => x.id === id);
+  const r = { ...toRoadmap(a), id: editing ? id : `my-${Date.now()}` };
+  set(editing ? built.map(x => (x.id === id ? r : x)) : [r, ...built]);
+  try { localStorage.setItem(KEY, JSON.stringify(built)); } catch { /* storage blocked: kept until reload */ }
+  return r.id;
+}
+
+// What an edit starts from when its answers are gone (after a reload).
+export function answersFrom(id) {
+  const r = built.find(x => x.id === id);
+  if (!r) return EMPTY;
+  const topic = TOPICS.find(t => Object.keys(t.roles).some(x => x.toLowerCase() === r.role.toLowerCase()));
+  return { ...EMPTY, topic: topic?.id ?? '', role: r.role, company: r.company, hours: r.hours };
 }
 
 try {
   localStorage.removeItem('gs-my-roadmap'); // an earlier format
-  const r = JSON.parse(localStorage.getItem(KEY));
-  if (r?.skills?.length) {
-    r.skills.forEach(s => s.learn.forEach(c => { delete c.meta; })); // saved before cards dropped their week line
-    set(r);
-  }
+  const old = JSON.parse(localStorage.getItem(OLD_KEY));
+  const list = JSON.parse(localStorage.getItem(KEY)) ?? (old ? [{ ...old, id: 'my-first' }] : []);
+  const good = list.filter(r => r?.id && r.skills?.length);
+  good.forEach(r => r.skills.forEach(s => s.learn.forEach(c => { delete c.meta; }))); // saved before cards dropped their week line
+  set(good);
 } catch { /* none saved */ }

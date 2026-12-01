@@ -2,19 +2,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { A, Ms } from '../components/skills.jsx';
-import { MentorCard, RoadmapLink, Snack, Switch, useRoadmapLink } from '../components/launchpad.jsx';
+import { MentorCard, RoadmapPicker, Snack, Switch, useRoadmapLink, workplace } from '../components/launchpad.jsx';
 import { MENTORS, match } from '../data/launchpad.js';
-import { HELP, SORTS, dayText, loadSessions, myMentors, saveSessions, slots, timeText } from '../data/mentors.js';
+import { HELP, SORTS, dayText, loadSessions, myMentors, saveSessions, slots, timeText, initialsOf, toneOfMentor } from '../data/mentors.js';
 
 function MyMentor({ m, upcoming, last, onBook, onCancel }) {
   return (
     <li className="mt-mine">
       <div className="lp-person">
-        <span className="lp-avatar" aria-hidden="true">{m.name[0]}</span>
+        <span className="lp-avatar" data-tone={toneOfMentor(m)} aria-hidden="true">{initialsOf(m)}</span>
         <div>
           <h3>{m.name}</h3>
           <p className="lp-role">{m.jobs[0][0]}{m.peer && ' intern'}</p>
-          <p className="lp-company">{m.jobs[0][1]}</p>
+          <p className="lp-company">{workplace(m)}</p>
         </div>
       </div>
       <div className="mt-sessions">
@@ -86,7 +86,7 @@ function BookDialog({ m, picked, sessions, onBook, onClose }) {
 export default function Mentors() {
   // ?help=resume starts filtered; ?book=mei opens that mentor's booking.
   const [params, setParams] = useSearchParams();
-  const { g, connected, toggle } = useRoadmapLink();
+  const { g, choose } = useRoadmapLink();
   const [sessions, setSessions] = useState(loadSessions);
   const [help, setHelp] = useState(() => (params.get('help') || '').split(',').filter(h => Object.hasOwn(HELP, h)));
   const [sort, setSort] = useState('relevance');
@@ -134,7 +134,7 @@ export default function Mentors() {
               <p>Get 30 minutes, one-on-one, with someone who’s been where you’re going.</p>
             </div>
           </div>
-          <RoadmapLink connected={connected} toggle={toggle} />
+          <RoadmapPicker g={g} choose={choose} />
         </header>
 
         <section aria-labelledby="mt-mine-h">

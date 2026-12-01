@@ -1,6 +1,6 @@
 // Example mentors (pods are in pods.js). All of them are invented, including where they have worked.
 import { TOPICS } from './builder.js';
-import './buildRoadmap.js'; // adds ROADMAPS.mine, if you have built one
+import { builtRoadmaps } from './buildRoadmap.js';
 import { ROADMAPS } from './roadmaps.js';
 
 // jobs: newest first. years is their time in that job.
@@ -28,11 +28,14 @@ export const MENTORS = [
   { id: 'ivy', name: 'Ivy J.', jobs: [['Project coordinator', 'Deloitte', 12]], rating: 4.9, ratings: 104, skills: ['spreadsheets', 'collaboration', 'no-code', 'prompting'], help: ['career', 'offers', 'linkedin', 'resume'], next: 9, hour: 11 },
 ];
 
-// Used until you build a roadmap. The page says so.
-const EXAMPLE = { role: 'Software engineer', company: 'Google', skills: ['python', 'databases', 'cloud', 'kubernetes'].map(id => ({ id })) };
-export const goal = () => {
-  const { mine } = ROADMAPS;
-  return mine ? { ...mine, example: false } : { ...EXAMPLE, example: true };
+// Stands in until you build a roadmap. The picker labels it.
+const EXAMPLE = { id: 'example', example: true, role: 'Software engineer', company: 'Google', skills: ['python', 'databases', 'cloud', 'kubernetes'].map(id => ({ id })) };
+
+// The roadmaps Launchpad can match to: the ones you built, newest first, then the rest you manage.
+export const myRoadmaps = () => {
+  const built = builtRoadmaps();
+  const managed = Object.entries(ROADMAPS).map(([id, r]) => ({ ...r, id, role: r.role.replace(/^./, c => c.toUpperCase()) }));
+  return [...(built.length ? built : [EXAMPLE]), ...managed];
 };
 
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();

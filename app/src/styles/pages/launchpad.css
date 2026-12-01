@@ -26,8 +26,10 @@ h2 { font: var(--type-section); letter-spacing: var(--track-heading); }
 .duration .ms { font-size: 20px; }
 
 #mentors .card-grid { --row: 0px; }
-.lp-goal { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin-top: -16px; text-align: center; font: var(--type-card-body); color: var(--on-surface-variant); }
-.lp-goal strong { font: var(--type-action); color: var(--on-surface); }
+.lp-top .lp-picker { margin: 8px auto -16px; }
+.lp-top .lp-menu { left: 50%; transform: translateX(-50%); }
+.lp-dark .lp-pick { color: var(--surface-container-highest); }
+.lp-dark .lp-pick strong { color: #fff; }
 
 .lp-dark { padding: 64px; border-radius: 32px; background: var(--black-panel); }
 .lp-dark h2 { font: var(--type-section-feature); color: #fff; }

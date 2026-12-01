@@ -48,9 +48,9 @@ function SkillRow({ s, on, onPick, disabled }) {
   return (
     <Row className="rm-row" aria-current={on ? 'true' : undefined} onClick={onPick} disabled={disabled}>
       <span className="rm-name">{have && <Ms className="filled">check_circle</Ms>}{s.name}{have && <span className="sr-only">, you have this</span>}</span>
-      <span className="rm-level">
-        <span className="bar" aria-hidden="true"><i className={have ? 'done' : ''} style={{ width: `${s.level}%` }} /></span>
-        <span><span className="sr-only">Your level: </span>{s.level}%</span>
+      <span className="rm-level card-progress">
+        <span className="bar" aria-hidden="true">{s.level > 0 && <span className="bar-fill" style={{ display: 'block', width: `${s.level}%` }} />}</span>
+        <span className="percent"><span className="sr-only">Your level: </span>{s.level}%</span>
       </span>
     </Row>
   );
@@ -76,7 +76,7 @@ function Skill({ s, r, rep, only }) {
 
 const SHOW = [['all', 'All'], ['build', 'To build'], ['have', 'You have']];
 
-const Source = ({ r }) => r.mine ? <p className="rm-source">Based on your answers. We match words; we don’t test you. <A to="/roadmaps/new">Edit answers</A></p> : <p className="rm-source">Job postings: <a href={r.source.href} target="_blank" rel="noreferrer">{r.source.label}</a>. Your levels and progress are example data.</p>;
+const Source = ({ r }) => r.mine ? <p className="rm-source">Based on your answers. We match words; we don’t test you. <A to={`/roadmaps/new?edit=${r.id}`}>Edit answers</A></p> : <p className="rm-source">Job postings: <a href={r.source.href} target="_blank" rel="noreferrer">{r.source.label}</a>. Your levels and progress are example data.</p>;
 
 function Whole({ r, only = r.whole, as: H = 'h2' }) {
   if (!only.length) return null;

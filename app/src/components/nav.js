@@ -1,4 +1,5 @@
-import '../data/buildRoadmap.js'; // adds ROADMAPS.mine, if you have built one
+import { builtRoadmaps } from '../data/buildRoadmap.js'; // also adds them to ROADMAPS
+import { findPod } from '../data/podRoom.js';
 import { crumbsFor } from '../data/courses.js';
 import { ROADMAPS } from '../data/roadmaps.js';
 
@@ -41,9 +42,15 @@ const PAGES = {
 };
 const courseInfo = pathname => { const c = crumbsFor(pathname); return c ? { ...c, console: true } : {}; };
 // Your own roadmap: Roadmap, then the role. The company is in the page's details.
-export const pageInfo = pathname => (pathname === '/roadmaps/mine' && ROADMAPS.mine
-  ? { id: 'roadmap', parent: { label: 'Roadmap', to: '/roadmaps/mine' }, crumb: ROADMAPS.mine.role, console: true }
-  : PAGES[pathname] || courseInfo(pathname));
+export const pageInfo = pathname => {
+  const pod = findPod(pathname.match(/^\/launchpad\/pods\/([^/]+)$/)?.[1]);
+  if (pod) return { id: 'pods', parent: { label: 'Pods', to: '/launchpad/pods' }, crumb: pod.name, console: true };
+  const id = pathname.match(/^\/roadmaps\/([^/]+)$/)?.[1];
+  const r = id === 'mine' ? ROADMAPS.mine : builtRoadmaps().find(x => x.id === id);
+  return r
+    ? { id: 'roadmap', parent: { label: 'Roadmap', to: '/roadmaps/mine' }, crumb: r.role, console: true }
+    : PAGES[pathname] || courseInfo(pathname);
+};
 
 export const LANGS = ['العربية', 'Deutsch', 'English', 'español (Latinoamérica)', 'français', 'français (Canada)', 'עברית',
   'bahasa Indonesia', 'italiano', '日本語', '한국어', 'polski', 'português (Brasil)', 'português (Portugal)',

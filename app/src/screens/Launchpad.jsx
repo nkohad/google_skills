@@ -2,7 +2,7 @@
 // of each, and leads to their own pages.
 import { A, Accordion, Ms, SectionNav, asset } from '../components/skills.jsx';
 import { PodFacts, PodGroup } from '../components/Pod.jsx';
-import { MentorCard, RoadmapLink, targetOf, useRoadmapLink } from '../components/launchpad.jsx';
+import { MentorCard, RoadmapPicker, useRoadmapLink } from '../components/launchpad.jsx';
 import { topMentors } from '../data/launchpad.js';
 import { loadSessions } from '../data/mentors.js';
 import { PODS, loadPods, podStats, recommendedPods } from '../data/pods.js';
@@ -25,16 +25,9 @@ const STEPS = [
   { icon: 'event', title: 'Leave with a next step', body: 'Meet on Google Meet, then finish with one thing to do before you apply or meet again.' },
 ];
 
-// Who the mentors below are for.
-const Goal = ({ g }) => (
-  <p className="lp-goal">{g
-    ? <span>{g.example ? 'Matched to an example roadmap' : 'Matched to your roadmap'}: <strong>{targetOf(g)}</strong></span>
-    : <span>Top rated, across every role</span>}</p>
-);
-
 function PodCard({ p, stats }) {
   return (
-    <A className="activity-card dark" to="/launchpad/pods">
+    <A className="activity-card dark" to={`/launchpad/pods/${p.id}`}>
       <div className="card-text">
         <div className="card-labels">
           <span className="chip-type"><img src={asset('shared/chip-pod-dark.svg')} width="12" height="12" alt="" />Pod</span>
@@ -57,7 +50,7 @@ const Actions = () => (
 );
 
 export default function Launchpad() {
-  const { g, connected, toggle } = useRoadmapLink();
+  const { g, choose } = useRoadmapLink();
   const pods = loadPods();
   const sessions = loadSessions();
   const recommended = g ? recommendedPods(pods, g) : [];
@@ -70,7 +63,6 @@ export default function Launchpad() {
         <h1>Stuck? Get help from <strong>people who’ve been there</strong></h1>
         <p>Job searching is hard to do alone. Talk one-on-one with a mentor in the role you want, or join a pod of students working toward the same one.</p>
         <Actions />
-        <RoadmapLink connected={connected} toggle={toggle} />
       </section>
 
       <SectionNav items={SECTIONS} />
@@ -88,8 +80,8 @@ export default function Launchpad() {
           <div className="lp-top">
             <h2 id="mentors-h">Talk to a mentor</h2>
             <p>Get 30 minutes, one-on-one, with someone who works in the role you want or is a year or two ahead of you. Bring one question and get advice for your situation.</p>
+            <RoadmapPicker g={g} choose={choose} />
           </div>
-          <Goal g={g} />
           <div className="card-grid">{topMentors(g).map(x => <MentorCard key={x.m.id} {...x} sessions={sessions} bookTo={`/launchpad/mentors?book=${x.m.id}`} />)}</div>
           <A className="btn btn-medium btn-outlined" to="/launchpad/mentors">Explore mentors</A>
         </section>
@@ -98,6 +90,7 @@ export default function Launchpad() {
           <div className="lp-top">
             <h2 id="pods-h">Join a pod</h2>
             <p>Meet weekly with up to five other students who want the same role, on a similar deadline. Practice together, share what works and keep each other going.</p>
+            <RoadmapPicker g={g} choose={choose} />
           </div>
           <div className="card-grid">{shown.map(p => <PodCard key={p.id} p={p} stats={podStats(p, pods)} />)}</div>
           <A className="btn btn-medium btn-tonal" to="/launchpad/pods">Explore pods</A>

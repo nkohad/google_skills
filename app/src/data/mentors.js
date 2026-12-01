@@ -53,7 +53,17 @@ export const SORTS = {
   soonest: ['Available soonest', (a, b) => (a.free ?? Infinity) - (b.free ?? Infinity) || byRating(a, b)],
 };
 
-// Is Launchpad using your roadmap? Yes, until you say otherwise.
+// Which roadmap Launchpad matches to: its id, or 'off'. The first one until you choose.
 const LINK = 'gs-launchpad-roadmap';
-export const loadConnected = () => { try { return localStorage.getItem(LINK) !== 'off'; } catch { return true; } };
-export const saveConnected = on => { try { localStorage.setItem(LINK, on ? 'on' : 'off'); } catch { /* kept until reload */ } };
+export const loadChoice = () => { try { return localStorage.getItem(LINK); } catch { return null; } };
+export const saveChoice = id => { try { localStorage.setItem(LINK, id); } catch { /* kept until reload */ } };
+// A roadmap you just built becomes the one in use, unless you turned matching off.
+export const chooseNew = id => { if (loadChoice() !== 'off') saveChoice(id); };
+
+// Each mentor's petal color, 0 to 5 (the pastels in pod.css). It is theirs on every page.
+// Listed in the default order of the Mentors page, so neighbors there differ.
+const TONES = ['priya', 'marcus', 'elena', 'nadia', 'omar', 'grace', 'ana', 'dev', 'sam', 'ravi', 'hana', 'theo', 'ivy', 'lena', 'mei', 'jonah', 'sara', 'luis'];
+export const toneOfMentor = m => Math.max(0, TONES.indexOf(m.id)) % 6;
+
+// Two letters, like everyone else's petal: Priya N. is PN.
+export const initialsOf = m => m.name.split(' ').map(w => w[0]).join('').slice(0, 2);

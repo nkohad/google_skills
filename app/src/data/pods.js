@@ -40,6 +40,10 @@ export function savePods(s) {
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* kept until reload */ }
 }
 
+// Each member's petal color, 0 to 5. Everyone in a pod gets a different one, and pods
+// start at different colors. i: their place in the pod's members.
+export const toneOf = (members, i) => ([...members[0]].reduce((n, c) => n + c.charCodeAt(0), 0) + i) % 6;
+
 // Who is in a pod and how far along they are, with you in both once you join.
 export function podStats(p, s) {
   const inIt = p.own || s.joined.includes(p.id);

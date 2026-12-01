@@ -1,7 +1,7 @@
 // The panel beside a lab. During the lab, a question arrives as you reach each task.
 // After it, the same questions come back with a resume bullet and an interview opener.
 // Questions come in pages that fit the panel, and the wheel over it never moves the lab.
-// Launchpad isn't built: its buttons are here but off. Turn them on by giving them an onClick.
+// Its Launchpad links lead to people: a pod to practice with, or a mentor to ask.
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ROADMAPS } from '../data/roadmaps.js';
@@ -29,8 +29,11 @@ export function useArrived(count) {
   return n;
 }
 
-const Launchpad = ({ icon, children, className = '' }) => (
-  <button type="button" className={`btn il-launchpad ${className}`} disabled title="Coming with Launchpad"><Ms>{icon}</Ms>{children}</button>
+// newTab: for links you can use mid-lab. Leaving the lab would end its timer.
+const Launchpad = ({ icon, to, newTab, children }) => (
+  <A className="btn il-launchpad" to={to} {...(newTab && { target: '_blank', rel: 'noopener' })}>
+    <Ms>{icon}</Ms>{children}{newTab && <span className="sr-only"> (opens in a new tab)</span>}
+  </A>
 );
 
 // Who asks it. Your target company comes first, in its own color. It's dummy data, so
@@ -136,13 +139,13 @@ function Confident() {
         <>
           <p>Great. What would you like to do next?</p>
           <button type="button" ref={back} className="btn btn-filled" onClick={() => go(ROADMAPS.mine ? '/roadmaps/mine' : '/roadmaps/data-analyst')}><Ms>arrow_back</Ms>Back to my plan</button>
-          <Launchpad icon="group">Test with a peer</Launchpad>
+          <Launchpad icon="group" to="/launchpad/pods">Test with a peer</Launchpad>
           <button type="button" className="btn btn-text" onClick={() => setYes(false)}>Change my answer</button>
         </>
       ) : (
         <>
           <button type="button" className="btn btn-filled" onClick={() => setYes(true)}>Yes</button>
-          <Launchpad icon="rocket_launch">No, I need help</Launchpad>
+          <Launchpad icon="rocket_launch" to="/launchpad/mentors?help=interviews">No, I need help</Launchpad>
         </>
       )}
     </section>
@@ -232,7 +235,7 @@ export default function InterviewLens({ lens, arrived, complete, open, setOpen }
         </div>
         {tab === 'practice' && shown.length > 0 && <Pager {...pager} waiting={waiting} fresh={!complete} />}
         {tab === 'say' && <Confident />}
-        {!complete && <footer><span>Stuck on this lab?</span><Launchpad icon="rocket_launch">Ask a mentor</Launchpad></footer>}
+        {!complete && <footer><span>Stuck on this lab?</span><Launchpad icon="rocket_launch" to="/launchpad/mentors" newTab>Ask a mentor</Launchpad></footer>}
       </aside>
     </>
   );

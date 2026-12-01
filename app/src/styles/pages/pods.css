@@ -5,6 +5,7 @@
 .pd-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 h1 { font: var(--type-page); letter-spacing: var(--track-heading); }
 .pd-top p { margin-top: 8px; font: var(--type-section-sub); color: var(--on-surface-variant); }
+header .lp-picker { margin-top: 8px; }
 .pd-create { gap: 8px; }
 h2 { margin-bottom: 24px; font: 400 32px/40px var(--font-brand); outline: none; scroll-margin-top: 100px; }
 .pd-sub { margin: -16px 0 24px; font: var(--type-body); color: var(--on-surface-variant); }

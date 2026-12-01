@@ -1,16 +1,17 @@
 // Four questions that become a roadmap. Opens from "Build my roadmap" on the homepage.
 import { useEffect, useId, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import Analyzing from '../components/Analyzing.jsx';
 import RoadMap, { MapKey } from '../components/RoadMap.jsx';
 import { Ms } from '../components/skills.jsx';
 import { EXAMPLE_JD, EXAMPLE_RESUME, TOPICS } from '../data/builder.js';
-import { EMPTY, daysUntil, hoursText, plan, readSkills, reviewed, saveRoadmap } from '../data/buildRoadmap.js';
+import { EMPTY, answersFrom, daysUntil, hoursText, plan, readSkills, reviewed, saveRoadmap } from '../data/buildRoadmap.js';
+import { chooseNew } from '../data/mentors.js';
 import { ACCEPT, readFile } from '../data/readFile.js';
 
 const STEPS = ['Goal', 'Job description', 'Resume', 'Time'];
 const WEEKS = [1, 2, 4, 8, 12];
-let draft = EMPTY; // kept in memory so "Edit answers" returns to them; gone on reload
+const drafts = {}; // answers by roadmap id ('new' for one not built yet), so "Edit answers" returns to them; gone on reload
 
 const ErrorText = ({ children, ...props }) => <p className="rb-error" role="alert" {...props}><Ms>error</Ms>{children}</p>;
 
@@ -196,15 +197,22 @@ const ASK = [
 ];
 const BODY = [Goal, Job, Resume, Time];
 
+// ?edit=<id> changes a roadmap you built. Without it, you build another one.
 export default function RoadmapBuilder() {
+  const [params] = useSearchParams();
+  const edit = params.get('edit');
+  return <Builder key={edit ?? 'new'} edit={edit} />;
+}
+
+function Builder({ edit }) {
   const go = useNavigate();
-  const [a, setA] = useState(draft);
+  const [a, setA] = useState(() => drafts[edit ?? 'new'] ?? answersFrom(edit));
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState({});
-  const [reviewing, setReviewing] = useState(false);
+  const [reviewing, setReviewing] = useState(null); // the saved roadmap's id
   const head = useRef(null), shown = useRef(0), form = useRef(null);
   const p = plan(a);
-  useEffect(() => { draft = a; }, [a]);
+  useEffect(() => { if (!reviewing) drafts[edit ?? 'new'] = a; }, [a]);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (shown.current !== step) head.current?.focus({ preventScroll: true });
@@ -226,8 +234,11 @@ export default function RoadmapBuilder() {
     if (step === 3 && a.when === 'date' && !(a.date && daysUntil(a.date) > 0)) bad.date = 'Choose a date after today.';
     if (Object.keys(bad).length) return setErrors(bad);
     if (step < 3) return move(step + 1);
-    saveRoadmap(a);
-    setReviewing(true);
+    const id = saveRoadmap(a, edit);
+    if (id !== edit) chooseNew(id);
+    if (!edit) delete drafts.new;
+    drafts[id] = a;
+    setReviewing(id);
   };
   const skips = (step === 1 && !a.jd.trim()) || (step === 2 && !a.resume.trim() && !p.skills.some(s => s.state === 'have'));
   const Body = BODY[step];
@@ -235,7 +246,7 @@ export default function RoadmapBuilder() {
   // time isn't known until the last question, so until then every stop counts
   const road = !a.topic ? [] : step === 3 ? p.skills : p.skills.map(s => (s.state === 'later' ? { ...s, state: 'stop' } : s));
 
-  if (reviewing) return <main id="main" tabIndex={-1} className="pg-builder"><Analyzing items={reviewed(a)} onDone={() => go('/roadmaps/mine')} /></main>;
+  if (reviewing) return <main id="main" tabIndex={-1} className="pg-builder"><Analyzing items={reviewed(a)} onDone={() => go(`/roadmaps/${reviewing}`)} /></main>;
 
   return (
     <main id="main" tabIndex={-1} className="pg-builder">

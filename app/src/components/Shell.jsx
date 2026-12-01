@@ -1,5 +1,5 @@
 // The one shell for the whole prototype: top bar, side nav, page header, footer.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { A, Ms, asset } from './skills.jsx';
 import { LANGS, NAV, pageInfo } from './nav.js';
@@ -14,7 +14,7 @@ function Menu({ id, icon, label, open, setOpen, scroll, children }) {
   );
 }
 
-function TopBar({ expanded, onMenu }) {
+function TopBar({ expanded, onMenu, searchOpen, onSearchClose, searchRef }) {
   const [open, setOpen] = useState(null);
   useEffect(() => {
     const close = () => setOpen(null);
@@ -27,8 +27,9 @@ function TopBar({ expanded, onMenu }) {
     <header className="topbar" id="topbar">
       <button className="icon-btn" id="menu-toggle" aria-label="Menu" aria-controls="rail" onClick={onMenu}><Ms>{expanded ? 'menu_open' : 'menu'}</Ms></button>
       <Link className="logo" to="/" aria-label="Google Skills"><img src={asset('shared/logo.png')} alt="Google Skills" width="128" height="24" /></Link>
-      <form className="topbar-search" role="search" onSubmit={e => e.preventDefault()}>
-        <input type="search" placeholder="What do you want to learn today?" aria-label="Search" />
+      <form className={`topbar-search${searchOpen ? ' open' : ''}`} role="search" onSubmit={e => e.preventDefault()}
+        onBlur={e => !e.currentTarget.contains(e.relatedTarget) && onSearchClose()}>
+        <input ref={searchRef} type="search" placeholder="What do you want to learn today?" aria-label="Search" />
         <button className="icon-btn" aria-label="Search"><Ms>search</Ms></button>
       </form>
       <div className="topbar-actions">
@@ -55,14 +56,16 @@ function NavIcon({ name }) {
   );
 }
 
-function RailGroup({ item, current, expanded }) {
+// Sub menus only show in the wide nav: picking a group in the narrow one widens it.
+function RailGroup({ item, current, expanded, onExpand }) {
   const on = item.children.some(c => c.id === current);
-  const [open, setOpen] = useState(on);
+  const [picked, setOpen] = useState(on);
+  const open = picked && expanded;
   useEffect(() => { if (on) setOpen(true); }, [on]);
   const chevron = <Ms className="chevron">{open ? 'arrow_drop_up' : 'arrow_drop_down'}</Ms>;
   return (
     <div className={`rail-group${open ? ' open' : ''}`}>
-      <button className={`rail-item${on ? ' active' : ''}`} aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button className={`rail-item${on ? ' active' : ''}`} aria-expanded={open} onClick={() => { setOpen(!open); if (!expanded) onExpand(); }}>
         <span className="rail-icon"><NavIcon name={item.icon} />{!expanded && chevron}</span>
         <span className="rail-label">{item.label}</span>
         {expanded && chevron}
@@ -99,16 +102,24 @@ export default function Shell({ children }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [drawer]);
 
+  // The nav's search button puts you in the top bar's search field (on narrow screens it shows it first).
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchRef = useRef(null);
+  useEffect(() => { if (searchOpen) searchRef.current?.focus(); }, [searchOpen]);
+
   const expanded = mobile || wide;
   return (
     <div className={`gs${drawer ? ' rail-open' : ''}`} data-rail={expanded ? 'expanded' : 'compact'}>
       <a className="skip-link" href="#main" onClick={e => { e.preventDefault(); const m = document.getElementById('main'); m?.focus(); m?.scrollIntoView(); }}>Jump to content</a>
-      <TopBar expanded={!mobile && wide} onMenu={() => (mobile ? setDrawer(d => !d) : setWide(w => !w))} />
+      <TopBar expanded={!mobile && wide} onMenu={() => (mobile ? setDrawer(d => !d) : setWide(w => !w))}
+        searchOpen={searchOpen} onSearchClose={() => setSearchOpen(false)} searchRef={searchRef} />
       <div className="shell">
         <nav className="rail" id="rail" aria-label="Primary" inert={mobile && !drawer}>
-          <A className="fab" aria-label="Sign in"><Ms>login</Ms><span className="fab-label">Sign in</span></A>
+          {mobile // phones have no Sign in in the top bar, so it stays here
+            ? <A className="fab fab-labeled"><Ms>login</Ms><span className="fab-label">Sign in</span></A>
+            : <button className="fab" aria-label="Search" onClick={() => setSearchOpen(true)}><Ms>search</Ms></button>}
           {NAV.map(n => n.children
-            ? <RailGroup key={n.id} item={n} current={info.id} expanded={expanded} />
+            ? <RailGroup key={n.id} item={n} current={info.id} expanded={expanded} onExpand={() => setWide(true)} />
             : (
               <A key={n.id} to={n.to} className={`rail-item${n.id === info.id ? ' active' : ''}`} aria-current={n.id === info.id ? 'page' : undefined}>
                 <span className="rail-icon"><NavIcon name={n.icon} /></span><span className="rail-label">{n.label}</span>

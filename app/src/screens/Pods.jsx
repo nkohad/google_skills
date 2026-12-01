@@ -1,10 +1,11 @@
 // Pods: the ones you are in, the ones that suit your roadmap, the other open ones,
 // and a form to start your own.
 import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { PodFacts, PodGroup } from '../components/Pod.jsx';
 import { A, Ms, asset } from '../components/skills.jsx';
 import { TOPICS } from '../data/builder.js';
-import { RoadmapLink, Snack, useRoadmapLink } from '../components/launchpad.jsx';
+import { RoadmapPicker, Snack, useRoadmapLink } from '../components/launchpad.jsx';
 import { DAYS, hourText, loadPods, myPods, openPods, podStats, recommendedPods, savePods } from '../data/pods.js';
 
 const ROLES = [...new Set(['Software engineer', ...TOPICS.flatMap(t => Object.keys(t.roles))])].sort();
@@ -18,7 +19,7 @@ function MyPod({ p, stats, onLeave }) {
     <li className="pd-mine">
       <div className="pd-main">
         <div className="pd-labels"><Role>{p.role}</Role>{p.own && <span className="chip-badge">Created by you</span>}</div>
-        <h3>{p.name}</h3>
+        <h3><A className="pod-open" to={`/launchpad/pods/${p.id}`}>{p.name}</A></h3>
         <p>{p.goal}</p>
       </div>
       <PodFacts p={p} />
@@ -39,14 +40,14 @@ function RecommendedPod({ p, stats, onJoin }) {
           <span className="chip-type"><img src={asset('shared/chip-pod.svg')} width="12" height="12" alt="" />Pod</span>
           <Role>{p.role}</Role>
         </div>
-        <h3>{p.name}</h3>
+        <h3><A className="pod-open" to={`/launchpad/pods/${p.id}`}>{p.name}</A></h3>
         <p className="card-desc">{p.goal}. {p.does}</p>
       </div>
       <div className="pd-rec-foot">
         <ul className="pd-why" role="list">{p.why.map(w => <li key={w}><Ms>check</Ms>{w}</li>)}</ul>
         <PodFacts p={p} />
         <PodGroup stats={stats} />
-        <button className="btn btn-filled" onClick={() => onJoin(p)} aria-label={`Join pod: ${p.name}`}>Join pod</button>
+        <button className="btn btn-tonal" onClick={() => onJoin(p)} aria-label={`Join pod: ${p.name}`}>Join pod</button>
       </div>
     </article>
   );
@@ -55,7 +56,7 @@ function RecommendedPod({ p, stats, onJoin }) {
 function OpenPod({ p, stats, onJoin }) {
   return (
     <li className="pd-open">
-      <div className="pd-main"><h3>{p.name}</h3><p>{p.goal}</p><Role>{p.role}</Role></div>
+      <div className="pd-main"><h3><A className="pod-open" to={`/launchpad/pods/${p.id}`}>{p.name}</A></h3><p>{p.goal}</p><Role>{p.role}</Role></div>
       <PodFacts p={p} />
       <PodGroup stats={stats} />
       <button className="btn btn-tonal" onClick={() => onJoin(p)} aria-label={`Join pod: ${p.name}`}>Join pod</button>
@@ -63,9 +64,9 @@ function OpenPod({ p, stats, onJoin }) {
   );
 }
 
-function CreateDialog({ role, onCreate, onClose }) {
+export function CreateDialog({ role = '', initial, onCreate, onClose }) {
   const ref = useRef(null);
-  const [f, setF] = useState({ role, name: '', goal: '', does: '', day: 2, hour: 18 });
+  const [f, setF] = useState(() => ({ role, name: '', goal: '', does: '', day: 2, hour: 18, ...(initial && { role: initial.role, name: initial.name, goal: initial.goal, does: initial.does, day: initial.day, hour: initial.hour }) }));
   const [tried, setTried] = useState(false);
   useEffect(() => { if (!ref.current.open) ref.current.showModal(); }, []);
   const set = key => e => setF({ ...f, [key]: key === 'day' || key === 'hour' ? +e.target.value : e.target.value });
@@ -87,7 +88,7 @@ function CreateDialog({ role, onCreate, onClose }) {
   return (
     <dialog ref={ref} className="pd-dialog" aria-labelledby="pd-create" onClose={onClose}>
       <form onSubmit={submit} noValidate>
-        <h2 id="pd-create">Create a pod</h2>
+        <h2 id="pd-create">{initial ? 'Edit pod' : 'Create a pod'}</h2>
         <p>Up to five other students can join. You’ll meet every week on Google Meet.</p>
         {field('name', 'Name your pod', 'SQL Mock Circle', 'Enter a name for your pod', { autoFocus: true, maxLength: 40 })}
         {field('goal', 'What’s the goal?', 'Interview-ready in 3 weeks', 'Enter a goal for your pod')}
@@ -100,7 +101,7 @@ function CreateDialog({ role, onCreate, onClose }) {
         </div>
         <div className="pd-dialog-actions">
           <button type="button" className="btn btn-text" onClick={() => ref.current.close()}>Cancel</button>
-          <button type="submit" className="btn btn-filled">Create pod</button>
+          <button type="submit" className="btn btn-filled">{initial ? 'Save' : 'Create pod'}</button>
         </div>
       </form>
     </dialog>
@@ -108,12 +109,16 @@ function CreateDialog({ role, onCreate, onClose }) {
 }
 
 export default function Pods() {
-  const { g, connected, toggle } = useRoadmapLink();
+  const { g, choose } = useRoadmapLink();
   const [s, setS] = useState(loadPods);
   const [creating, setCreating] = useState(false);
-  const [note, setNote] = useState(null); // { text, undo: the state before }
+  const { state } = useLocation(), go = useNavigate();
+  const [note, setNote] = useState(state); // { text, undo: the state before }. Passed in when you leave a pod from its page.
   const mineRef = useRef(null);
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, []);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (state) go('.', { replace: true, state: null }); // so a reload doesn't show it again
+  }, []);
 
   // The button that was pressed goes away, so focus moves to the "My pods" heading.
   const apply = (next, text, reveal) => {
@@ -147,7 +152,7 @@ export default function Pods() {
             </div>
             <button className="btn btn-medium btn-filled pd-create" onClick={() => setCreating(true)}><Ms>add</Ms>Create a pod</button>
           </div>
-          <RoadmapLink connected={connected} toggle={toggle} />
+          <RoadmapPicker g={g} choose={choose} />
         </header>
 
         <section aria-labelledby="pd-mine-h">
