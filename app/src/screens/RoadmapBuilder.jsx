@@ -246,7 +246,7 @@ function Builder({ edit }) {
   // time isn't known until the last question, so until then every stop counts
   const road = !a.topic ? [] : step === 3 ? p.skills : p.skills.map(s => (s.state === 'later' ? { ...s, state: 'stop' } : s));
 
-  if (reviewing) return <main id="main" tabIndex={-1} className="pg-builder"><Analyzing items={reviewed(a)} onDone={() => go(`/roadmaps/${reviewing}`)} /></main>;
+  if (reviewing) return <main id="main" tabIndex={-1} className="pg-builder"><Analyzing items={reviewed(a)} onDone={() => go(`/roadmaps/${reviewing}/evaluation`)} /></main>;
 
   return (
     <main id="main" tabIndex={-1} className="pg-builder">

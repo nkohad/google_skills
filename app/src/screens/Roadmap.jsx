@@ -4,7 +4,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { ActivityCard, CardGrid } from '../components/ActivityCard.jsx';
 import { A, Ms, asset } from '../components/skills.jsx';
-import { READY, ROADMAPS, offerings, report } from '../data/roadmaps.js';
+import { HIGH_DEMAND, READY, ROADMAPS, offerings, report, tagOf } from '../data/roadmaps.js';
+import { statOf } from '../data/skillStats.js';
 
 const jump = id => requestAnimationFrame(() => {
   const el = document.getElementById(id);
@@ -42,12 +43,24 @@ function Hero({ r, rep, onNext }) {
 
 /* ---------- pieces ---------- */
 
-function SkillRow({ s, on, onPick, disabled }) {
+export const TAGS = { high: ['trending_up', 'High demand'], standout: ['star', 'Helps you stand out'] };
+
+const Tag = ({ tag, mini }) => (
+  <span className={`rm-tag ${tag}${mini ? ' mini' : ''}`} title={mini ? TAGS[tag][1] : undefined}>
+    <Ms className="filled">{TAGS[tag][0]}</Ms><span className={mini ? 'sr-only' : undefined}>{TAGS[tag][1]}</span>
+  </span>
+);
+
+// The number is the skill's place in the order to build them. A skill you have gets a check.
+function SkillRow({ s, r, rep, on, onPick, disabled }) {
   const have = s.level >= READY;
+  const n = rep.build.indexOf(s) + 1;
+  const tag = tagOf(r, s);
   const Row = onPick ? 'button' : 'div';
   return (
     <Row className="rm-row" aria-current={on ? 'true' : undefined} onClick={onPick} disabled={disabled}>
-      <span className="rm-name">{have && <Ms className="filled">check_circle</Ms>}{s.name}{have && <span className="sr-only">, you have this</span>}</span>
+      {have ? <Ms className="filled rm-check">check_circle</Ms> : <span className="rm-num"><span className="sr-only">Priority </span>{n}</span>}
+      <span className="rm-name">{s.name}{have && <span className="sr-only">, you have this</span>}{tag && <>{' '}<Tag tag={tag} mini /></>}</span>
       <span className="rm-level card-progress">
         <span className="bar" aria-hidden="true">{s.level > 0 && <span className="bar-fill" style={{ display: 'block', width: `${s.level}%` }} />}</span>
         <span className="percent"><span className="sr-only">Your level: </span>{s.level}%</span>
@@ -60,13 +73,18 @@ function SkillRow({ s, on, onPick, disabled }) {
 function Skill({ s, r, rep, only }) {
   const cards = only ?? [...(s.learn || []), ...(s.prove || [])];
   const have = s.level >= READY;
+  const stat = statOf(r, s);
+  const tag = tagOf(r, s);
   return (
     <section className="rm-skill" id={`skill-${s.id}`} tabIndex={-1} aria-labelledby={`skill-${s.id}-h`}>
       <div className="rm-skill-head">
         <h3 id={`skill-${s.id}-h`}>{s.name}</h3>
         {!have && <span className="rm-points">+{rep.gain(s)} points</span>}
+        {tag && <Tag tag={tag} />}
       </div>
-      <p>{s.why ?? `${s.demand} in every 100 job postings for a ${r.role} ask for this skill.`}</p>
+      {stat
+        ? <><p className="rm-metric"><b>{stat.value}</b> {stat.label}</p><p className="rm-fact">{stat.sentence}</p></>
+        : s.why && <p>{s.why}</p>}
       {have && <p className="rm-note"><Ms className="filled">check_circle</Ms>You already have this skill.</p>}
       {!have && !cards.length && <p className="rm-note"><Ms>info</Ms>We haven’t matched this skill to a Google Skills course yet.</p>}
       {!have && cards.length > 0 && <CardGrid rowHeight={321} gap={16}>{cards.map(c => <ActivityCard key={c.title} {...c} />)}</CardGrid>}
@@ -76,7 +94,7 @@ function Skill({ s, r, rep, only }) {
 
 const SHOW = [['all', 'All'], ['build', 'To build'], ['have', 'You have']];
 
-const Source = ({ r }) => r.mine ? <p className="rm-source">Based on your answers. We match words; we don’t test you. <A to={`/roadmaps/new?edit=${r.id}`}>Edit answers</A></p> : <p className="rm-source">Job postings: <a href={r.source.href} target="_blank" rel="noreferrer">{r.source.label}</a>. Your levels and progress are example data.</p>;
+const Source = ({ r }) => r.mine ? <p className="rm-source">Based on your answers. We match words; we don’t test you. <A to={`/roadmaps/new?edit=${r.id}`}>Edit answers</A>. Skill statistics, high demand and stand out tags are example data.</p> : <p className="rm-source">Job postings: <a href={r.source.href} target="_blank" rel="noreferrer">{r.source.label}</a>. High demand: at least {HIGH_DEMAND}% of postings ask for it. Growth figures, the sentence beside each number, stand out tags, your levels and progress are example data.</p>;
 
 function Whole({ r, only = r.whole, as: H = 'h2' }) {
   if (!only.length) return null;
@@ -90,13 +108,13 @@ function Whole({ r, only = r.whole, as: H = 'h2' }) {
 }
 
 // The report: both groups of skills, side by side. A row opens that skill's courses.
-function Coverage({ rep, onPick }) {
+function Coverage({ r, rep, onPick }) {
   return (
     <div className="rm-cols">
       {[['Skills to build', rep.build], ['Skills you have', rep.have]].map(([title, list]) => (
         <div key={title}>
           <h3>{title}</h3>
-          <ul className="rm-list" role="list">{list.map(s => <li key={s.id}><SkillRow s={s} onPick={s.level < READY ? () => onPick(s.id) : undefined} /></li>)}</ul>
+          <ul className="rm-list" role="list">{list.map(s => <li key={s.id}><SkillRow s={s} r={r} rep={rep} onPick={s.level < READY ? () => onPick(s.id) : undefined} /></li>)}</ul>
         </div>
       ))}
     </div>
@@ -137,7 +155,7 @@ function Skills({ r, rep, id, setId, show, setShow }) {
         ))}
       </div>
       <div className="rm-split">
-        <ul className="rm-list" role="list">{list.map(s => <li key={s.id}><SkillRow s={s} on={s === skill} onPick={() => pick(s.id)} /></li>)}</ul>
+        <ul className="rm-list" role="list">{list.map(s => <li key={s.id}><SkillRow s={s} r={r} rep={rep} on={s === skill} onPick={() => pick(s.id)} /></li>)}</ul>
         {skill && <Skill key={skill.id} s={skill} r={r} rep={rep} />}
       </div>
       <Source r={r} />
@@ -237,7 +255,7 @@ function Split({ r, rep }) {
       <Hero r={r} rep={rep} onNext={next => { setId(next); jump(`skill-${next}`); }} />
       <h2 className="rm-h2">Your skills</h2>
       <div className="rm-split">
-        <ul className="rm-list" role="list">{list.map(s => <li key={s.id}><SkillRow s={s} on={s === skill} onPick={() => pick(s.id)} /></li>)}</ul>
+        <ul className="rm-list" role="list">{list.map(s => <li key={s.id}><SkillRow s={s} r={r} rep={rep} on={s === skill} onPick={() => pick(s.id)} /></li>)}</ul>
         <Skill key={skill.id} s={skill} r={r} rep={rep} />
       </div>
       <Source r={r} />
@@ -254,7 +272,7 @@ function Tabs({ r, rep }) {
     <>
       <Hero r={r} rep={rep} onNext={open} />
       <TabBar tabs={[['progress', 'Progress'], ['plan', 'Learning plan']]} tab={tab} setTab={setTab} />
-      <Panel id="progress" label="Progress" on={tab === 'progress'}><Coverage rep={rep} onPick={open} /></Panel>
+      <Panel id="progress" label="Progress" on={tab === 'progress'}><Coverage r={r} rep={rep} onPick={open} /></Panel>
       <Panel id="plan" label="Learning plan" on={tab === 'plan'}>{rep.build.map(s => <Skill key={s.id} s={s} r={r} rep={rep} />)}<Whole r={r} /></Panel>
       <Source r={r} />
     </>
@@ -268,7 +286,7 @@ function OnePage({ r, rep }) {
     <>
       <Hero r={r} rep={rep} onNext={open} />
       <h2 className="rm-h2">Your progress</h2>
-      <Coverage rep={rep} onPick={open} />
+      <Coverage r={r} rep={rep} onPick={open} />
       <h2 className="rm-h2 rm-gap">Your learning plan</h2>
       {rep.build.map(s => <Skill key={s.id} s={s} r={r} rep={rep} />)}
       <Whole r={r} />
@@ -346,7 +364,7 @@ function MapAndList({ r, rep }) {
       <div className="rm-split rm-mapped">
         <nav className="rm-map" ref={map} aria-label="Skills on this roadmap">
           <ul className="rm-list" role="list">
-            {skills.map(({ s }, i) => <li key={s.id}><SkillRow s={s} on={active === s.id} onPick={() => go(s.id)} disabled={!stops[i].on} /></li>)}
+            {skills.map(({ s }, i) => <li key={s.id}><SkillRow s={s} r={r} rep={rep} on={active === s.id} onPick={() => go(s.id)} disabled={!stops[i].on} /></li>)}
             <li><button className="rm-row" aria-current={active === 'whole' ? 'true' : undefined} disabled={!whole.length} onClick={() => go('whole')}><span className="rm-name">Whole role</span></button></li>
           </ul>
         </nav>

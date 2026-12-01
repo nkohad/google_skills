@@ -59,6 +59,18 @@ export function report(r) {
   };
 }
 
+// The tag on a skill. Read by id, so roadmaps saved earlier get tags too.
+// A roadmap with demand figures: high demand is half its postings or more. One built from
+// answers has no figures, so COMMON stands in (our pick, example data). STANDOUT is always
+// our pick: skills fewer candidates have. High demand wins when a skill is both.
+export const HIGH_DEMAND = 50;
+const COMMON = ['spreadsheets', 'sql', 'dashboards', 'python', 'collaboration', 'databases', 'pipelines', 'cloud', 'iam', 'kubernetes', 'networking', 'genai', 'prompting'];
+const STANDOUT = ['ml', 'data-sharing', 'multicloud', 'genai-data', 'vision', 'nlp', 'rag', 'ai-apps', 'no-code', 'agents', 'deploy-agents', 'multi-agent', 'ai-security', 'mlops'];
+export const tagOf = (r, s) => {
+  if (r.mine ? COMMON.includes(s.id) : s.demand >= HIGH_DEMAND) return 'high';
+  return STANDOUT.includes(s.id) ? 'standout' : null;
+};
+
 // Everything to take: each skill's offerings, biggest gain first, then the whole-role paths.
 export const offerings = r => [
   ...report(r).build.flatMap(s => [...(s.learn || []), ...(s.prove || [])].map(c => ({ ...c, skill: s.id }))),

@@ -102,8 +102,10 @@ function toRoadmap(a) {
   const ready = a.when === 'date'
     ? `Ready by ${new Date(`${a.date}T00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`
     : `Ready in ${a.weeks} ${a.weeks === 1 ? 'week' : 'weeks'}`;
+  // for the evaluation page. later: activities that don't fit the time given
+  const fit = { source: p.source, by: ready.replace('Ready by', 'By').replace('Ready in', 'In'), later: p.later.map(s => s.id) };
   const known = Object.values(ROADMAPS).find(r => r.role.toLowerCase() === role.toLowerCase());
-  return { mine: true, topic: a.topic, title: role, role, company, hours: a.hours, managed: 'Managed by you', updated: ready, skills, whole: known?.whole ?? [] };
+  return { mine: true, topic: a.topic, title: role, role, company, hours: a.hours, managed: 'Managed by you', updated: ready, plan: fit, skills, whole: known?.whole ?? [] };
 }
 
 // Roadmaps you have built, newest first. Each sits with the others under its own id, and the

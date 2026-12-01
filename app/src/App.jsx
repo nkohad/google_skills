@@ -3,6 +3,7 @@ import Shell from './components/Shell.jsx';
 import BookSession from './screens/BookSession.jsx';
 import Cards from './screens/Cards.jsx';
 import Course from './screens/Course.jsx';
+import Evaluation from './screens/Evaluation.jsx';
 import Home from './screens/Home.jsx';
 import Lab from './screens/Lab.jsx';
 import Launchpad from './screens/Launchpad.jsx';
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/cards" element={<Cards />} />
           <Route path="/roadmaps/new" element={<RoadmapBuilder />} />
+          <Route path="/roadmaps/:id/evaluation" element={<Evaluation />} />
           <Route path="/roadmaps/:id" element={<Roadmap />} />
           <Route path="/launchpad" element={<Launchpad />} />
           <Route path="/launchpad/mentors" element={<Mentors />} />
