@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ROADMAPS } from '../data/roadmaps.js';
+import { stuckLink } from '../data/booking.js';
 import { Copy } from './Copy.jsx';
 import { A, Ms } from './skills.jsx';
 
@@ -20,6 +21,24 @@ export function useArrived(count) {
         if (el && el.getBoundingClientRect().top < window.innerHeight * .7) seen = i;
       }
       setN(now => Math.max(now, seen));
+    };
+    look();
+    window.addEventListener('scroll', look, { passive: true });
+    window.addEventListener('resize', look);
+    return () => { window.removeEventListener('scroll', look); window.removeEventListener('resize', look); };
+  }, [count]);
+  return n;
+}
+
+// The task you're reading: the last one whose heading is near the top of the window, or
+// above it. 0 is before the first.
+export function useReading(count) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const look = () => {
+      let at = 0;
+      for (let i = 1; i <= count; i++) if (document.getElementById(`task-${i}`)?.getBoundingClientRect().top < window.innerHeight * .4) at = i;
+      setN(at);
     };
     look();
     window.addEventListener('scroll', look, { passive: true });
@@ -127,7 +146,7 @@ export function WhyItMatters({ why, fit: { r, to, s, have, gain } }) {
   );
 }
 
-function Confident() {
+function Confident({ lab }) {
   const go = useNavigate();
   const [yes, setYes] = useState(false);
   const back = useRef(null);
@@ -145,7 +164,7 @@ function Confident() {
       ) : (
         <>
           <button type="button" className="btn btn-filled" onClick={() => setYes(true)}>Yes</button>
-          <Launchpad icon="rocket_launch" to="/launchpad/mentors?help=interviews">No, I need help</Launchpad>
+          <Launchpad icon="rocket_launch" to={stuckLink(`Answering interview questions about the lab “${lab.title}”`, 'interviews')}>No, I need help</Launchpad>
         </>
       )}
     </section>
@@ -153,7 +172,7 @@ function Confident() {
 }
 
 // open, setOpen: below 1280px the panel is a sheet, opened with the button at the bottom
-export default function InterviewLens({ lens, arrived, complete, open, setOpen }) {
+export default function InterviewLens({ lab, task, lens, arrived, complete, open, setOpen }) {
   const toggle = useRef(null), close = useRef(null), body = useRef(null);
   const panel = useRef(null);
   const per = usePerPage();
@@ -234,8 +253,8 @@ export default function InterviewLens({ lens, arrived, complete, open, setOpen }
             : shown.length > 0 ? <Questions {...pager} /> : <p className="il-wait">Interview questions appear here as you work through the tasks.</p>}
         </div>
         {tab === 'practice' && shown.length > 0 && <Pager {...pager} waiting={waiting} fresh={!complete} />}
-        {tab === 'say' && <Confident />}
-        {!complete && <footer><span>Stuck on this lab?</span><Launchpad icon="rocket_launch" to="/launchpad/mentors" newTab>Ask a mentor</Launchpad></footer>}
+        {tab === 'say' && <Confident lab={lab} />}
+        {!complete && <footer><span>Stuck on this lab?</span><Launchpad icon="rocket_launch" to={stuckLink(`${task > 0 ? `Task ${task}, “${lab.tasks[task - 1][0]}”, in` : 'Getting started with'} the lab “${lab.title}”`)} newTab>Ask a mentor</Launchpad></footer>}
       </aside>
     </>
   );

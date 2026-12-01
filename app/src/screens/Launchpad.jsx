@@ -3,18 +3,19 @@
 import { A, Accordion, Ms, SectionNav, asset } from '../components/skills.jsx';
 import { PodFacts, PodGroup } from '../components/Pod.jsx';
 import { MentorCard, RoadmapPicker, useRoadmapLink } from '../components/launchpad.jsx';
+import { stuckLink } from '../data/booking.js';
 import { topMentors } from '../data/launchpad.js';
 import { loadSessions } from '../data/mentors.js';
 import { PODS, loadPods, podStats, recommendedPods } from '../data/pods.js';
 
 const SECTIONS = [['overview', 'Overview'], ['mentors', 'Mentors'], ['pods', 'Pods'], ['how-it-works', 'How it works']];
 const jump = id => e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView(); };
-const toMentors = help => ({ linkLabel: 'Find a mentor', to: `/launchpad/mentors?help=${help}` });
+const toMentors = (help, stuck) => ({ linkLabel: 'Find a mentor', to: stuckLink(stuck, help) });
 const toPods = { linkLabel: 'Find a pod', onClick: jump('pods') };
 
 const STUCK = [
-  { title: 'I don’t know what this team looks for', body: 'A job description only says so much. Ask a mentor who works in the role what gets someone hired.', img: 'shared/stuck-team.svg', ...toMentors('career') },
-  { title: 'I can’t tell if my resume is any good', body: 'A mentor can read it the way a hiring team would, and tell you what to change for the job you want.', img: 'shared/stuck-resume.svg', ...toMentors('resume') },
+  { title: 'I don’t know what this team looks for', body: 'A job description only says so much. Ask a mentor who works in the role what gets someone hired.', img: 'shared/stuck-team.svg', ...toMentors('career', 'I don’t know what this team looks for') },
+  { title: 'I can’t tell if my resume is any good', body: 'A mentor can read it the way a hiring team would, and tell you what to change for the job you want.', img: 'shared/stuck-resume.svg', ...toMentors('resume', 'I can’t tell if my resume is any good') },
   { title: 'I need someone to practice interviews with', body: 'In a pod, everyone is preparing for the same kind of interview. Take turns asking and answering.', img: 'shared/stuck-interview.svg', ...toPods },
   { title: 'I keep losing momentum on my own', body: 'A pod meets every week and works toward the same deadline, so someone notices when you go quiet.', img: 'shared/stuck-momentum.svg', ...toPods },
 ];
@@ -82,7 +83,7 @@ export default function Launchpad() {
             <p>Get 30 minutes, one-on-one, with someone who works in the role you want or is a year or two ahead of you. Bring one question and get advice for your situation.</p>
             <RoadmapPicker g={g} choose={choose} />
           </div>
-          <div className="card-grid">{topMentors(g).map(x => <MentorCard key={x.m.id} {...x} sessions={sessions} bookTo={`/launchpad/mentors?book=${x.m.id}`} />)}</div>
+          <div className="card-grid">{topMentors(g).map(x => <MentorCard key={x.m.id} {...x} sessions={sessions} bookTo={`/launchpad/mentors/${x.m.id}`} />)}</div>
           <A className="btn btn-medium btn-outlined" to="/launchpad/mentors">Explore mentors</A>
         </section>
 

@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import ContentsMenu from '../components/ContentsMenu.jsx';
 import { Copy } from '../components/Copy.jsx';
-import InterviewLens, { WhyItMatters, useArrived } from '../components/InterviewLens.jsx';
+import InterviewLens, { WhyItMatters, useArrived, useReading } from '../components/InterviewLens.jsx';
 import { A, Ms, asset } from '../components/skills.jsx';
 import { POINTS, checkpoints, getCourse, getLab, onRoadmap, saveCheckpoints } from '../data/courses.js';
 
@@ -32,6 +32,7 @@ function Page({ lab, course }) {
   const [done, setDone] = useState(() => checkpoints(lab.key));
   const [lensOpen, setLensOpen] = useState(false); // only matters below 1280px
   const arrived = useArrived(lab.tasks.length) * 2; // two questions for each task
+  const task = useReading(lab.tasks.length);
   const points = done.reduce((n, d, i) => n + (d ? POINTS[i] : 0), 0);
 
   useLayoutEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, []);
@@ -117,7 +118,7 @@ function Page({ lab, course }) {
             : <p>{complete ? 'You completed this lab and earned all 100 points.' : 'Start the lab, work through the tasks, then end it to mark it complete.'}</p>}
         </article>
         </div>
-        <InterviewLens lens={lab.lens} arrived={arrived} complete={complete} open={lensOpen} setOpen={setLensOpen} />
+        <InterviewLens lab={lab} task={task} lens={lab.lens} arrived={arrived} complete={complete} open={lensOpen} setOpen={setLensOpen} />
       </div>
       {course && (
         <nav className="lb-nav" aria-label="Course activities">
