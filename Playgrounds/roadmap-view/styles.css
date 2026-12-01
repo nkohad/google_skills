@@ -1,0 +1,17 @@
+/* Roadmap view */
+.rm-backlink { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: var(--link); font: 500 14px/20px var(--font-text); }
+.rm-backlink:hover { text-decoration: underline; }
+.rm-backlink .ms { font-size: 20px; }
+.rm-sum { margin-bottom: 32px; }
+.rm-dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 24px; margin: 0 0 28px; }
+.rm-dl .wide { grid-column: 1 / -1; }
+.rm-dl dt { font: 500 12px/16px var(--font-text); letter-spacing: .1px; color: var(--on-surface-variant); margin-bottom: 4px; }
+.rm-dl dd { margin: 0; font: 400 16px/24px var(--font-text); overflow-wrap: anywhere; }
+.rm-dl ul { margin: 0; padding-left: 20px; }
+.rm-kind { color: var(--on-surface-variant); }
+.rm-prog .rm-progress { display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 8px 0; }
+.rm-prog .rm-hint { color: var(--on-surface-variant); margin: 0; }
+.rm-bottom { margin-top: 32px; }
+.rm-nf { text-align: center; padding: 56px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.rm-nf h1 { font-size: 32px; line-height: 40px; margin: 0; }
+@media (max-width: 720px) { .rm-dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rm-bottom .btn { flex: 1 1 100%; } }

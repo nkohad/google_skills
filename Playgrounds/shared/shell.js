@@ -1,4 +1,4 @@
-// Google Skills playgrounds — shared shell
+// Google Skills playgrounds: shared shell
 //
 // Builds the pieces every page shares, so a change here shows up on every playground:
 //   <header id="topbar">   top app bar
@@ -25,6 +25,7 @@
     { id: 'home', label: 'Home', icon: 'home', href: 'homepage.html' },
     { id: 'catalog', label: 'Catalog', icon: 'book_2', href: 'catalog.html' },
     { id: 'paths', label: 'Paths', icon: 'conversion_path', href: 'paths.html' },
+    { id: 'students', label: 'For Students', icon: 'school', href: 'students.html' },
     { id: 'collections', label: 'Collections', icon: 'category', children: [
       { id: 'ai-boost-bites', label: 'AI Boost Bites', href: 'ai-boost-bites.html' },
       { id: 'cloud', label: 'Cloud', href: 'cloud.html' },
@@ -35,6 +36,7 @@
       { id: 'skill-badge', label: 'Skill badge', href: 'skill-badge.html' },
       { id: 'certification', label: 'Certification', href: 'certification.html' },
     ] },
+    { id: 'roadmaps', label: 'Roadmaps', icon: 'route', href: 'roadmaps.html' },
     { id: 'subscriptions', label: 'Subscriptions', icon: 'subscriptions', href: '#' },
     { id: 'organizations', label: 'Organizations', icon: 'corporate_fare', href: 'organizations.html' },
   ];
@@ -73,6 +75,7 @@
             ${LANGS.map(l => `<a role="menuitem" href="#"${l === 'English' ? ' class="selected"' : ''}>${l}</a>`).join('')}
           </div>
         </div>
+        <a class="btn btn-tonal rm-build" href="goals.html" aria-label="Build a Roadmap"><span class="ms" aria-hidden="true">route</span><span class="rm-build-label">Build a Roadmap</span></a>
         <a class="btn btn-text" href="#">Sign in</a>
         <a class="btn btn-filled" href="#">Join</a>
       </div>`;
@@ -169,6 +172,10 @@
         <a href="#" class="yt"><span class="ms">video_youtube</span>Youtube</a><a href="#">Help Center</a><a href="#">Terms</a><a href="#">Privacy</a>
       </div>`;
   }
+
+  // Icons are font ligatures, so a screen reader would read "home" or "arrow_drop_down" aloud.
+  // Hide the ones the shell just built. Every icon-only control has an aria-label.
+  $$('#topbar .ms, #rail .ms, #page-header .ms, #footer .ms').forEach(el => el.setAttribute('aria-hidden', 'true'));
 
   /* ---------- Top bar menus ---------- */
   const closeMenus = except => $$('.menu.open').forEach(m => m !== except && m.classList.remove('open'));

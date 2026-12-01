@@ -1,5 +1,5 @@
 /* =========================================================
-   Google Skills playgrounds — shared shell
+   Google Skills playgrounds: shared shell
    Used by every playground. Holds the design values and the
    pieces every page has: top bar, side nav, page header,
    footer, buttons, cards, accordion, section nav, video dialog.
@@ -163,6 +163,8 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; } /* as on the live site */
 
 .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 .topbar-actions .btn-text { margin: 0 0 0 4px; }
+/* Build a Roadmap: stays reachable on narrow screens as an icon button (the name comes from aria-label) */
+.rm-build .ms { font-size: 20px; }
 
 /* Menus */
 .menu-anchor { position: relative; }
@@ -181,8 +183,8 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; } /* as on the live site */
 
 /* ---------- Side nav ----------
    Two looks, as on the live site:
-   compact  — 96px rail, icon above label (Home, Catalog, Paths, Organizations)
-   expanded — 196px drawer, icon beside label (Collections and Credentials pages)
+   compact: 96px rail, icon above label (Home, Catalog, Paths, Organizations)
+   expanded: 196px drawer, icon beside label (Collections and Credentials pages)
    The body's data-rail attribute picks one; the menu button switches. */
 .shell { padding-top: var(--topbar-h); }
 .rail {
@@ -419,5 +421,7 @@ body[data-rail="expanded"] .rail-sub a.active { background: var(--primary-contai
   .display-medium { font-size: 32px; line-height: 40px; }
   .display-small { font-size: 28px; line-height: 36px; }
   .topbar-actions .icon-btn, .topbar-actions .btn-text { display: none; }
+  .rm-build { width: 40px; padding: 0; }
+  .rm-build-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .footer { padding: 40px 24px; }
 }

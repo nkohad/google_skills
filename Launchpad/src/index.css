@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* Launchpad prototype theme.
+   Tokens copied from Playgrounds/shared/shell.css so this app and the
+   plain-HTML playgrounds look identical. Do not drift these by hand:
+   if shell.css changes, change them here too. */
+@theme {
+  --color-primary: #0b57d0;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d3e3fd;
+  --color-on-primary-container: #041e49;
+  --color-secondary: #00639b;
+  --color-secondary-container: #c2e7ff;
+  --color-on-secondary-container: #004a77;
+  --color-surface: #ffffff;
+  --color-surface-low: #f8fafd;
+  --color-surface-c: #f0f4f9;
+  --color-surface-high: #e9eef6;
+  --color-surface-highest: #dde3ea;
+  --color-on-surface: #1f1f1f;
+  --color-on-surface-variant: #444746;
+  --color-outline: #747775;
+  --color-outline-variant: #c4c7c5;
+  --color-green: #458c47;
+  --color-green-dark: #38733a;
+  --color-green-container: #e6f4ea;
+  --color-amber: #e37400;
+  --color-amber-container: #fef7e0;
+  --color-purple: #7b1fa2;
+  --color-purple-container: #f3e8fd;
+  --color-error: #b3261e;
+
+  --font-brand: "Google Sans", "Google Sans Text", Roboto, Arial, sans-serif;
+  --font-display: "Google Sans", Roboto, Arial, sans-serif;
+  --font-text: "Google Sans Text", "Google Sans", Roboto, Arial, sans-serif;
+
+  --spacing-topbar: 64px;
+  --spacing-rail: 96px;
+  --ease-md: cubic-bezier(.2, 0, 0, 1);
+}
+
+/* The live site's own icon font, self-hosted (same file the playgrounds use). */
+@font-face {
+  font-family: "Google Symbols";
+  src: url("/fonts/google-symbols.woff2") format("woff2");
+  font-display: block;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0;
+    font-family: var(--font-text);
+    color: var(--color-on-surface);
+    background: var(--color-surface);
+  }
+  h1, h2, h3, h4, h5, h6 { text-wrap: balance; margin: 0; }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+}
+
+@layer components {
+  /* Material 3 type scale, values from shell.css */
+  .display-large   { font: 400 57px/64px var(--font-display); }
+  .display-medium  { font: 400 45px/52px var(--font-display); }
+  .display-small   { font: 400 36px/44px var(--font-display); }
+  .headline-large  { font: 400 32px/40px var(--font-brand); }
+  .headline-medium { font: 400 28px/36px var(--font-brand); }
+  .headline-small  { font: 400 24px/32px var(--font-brand); }
+  .title-large     { font: 400 22px/28px var(--font-brand); }
+  .title-medium    { font: 500 16px/24px var(--font-text); }
+  .title-small     { font: 500 14px/20px var(--font-text); }
+  .body-large      { font: 400 16px/24px var(--font-text); }
+  .body-medium     { font: 400 14px/20px var(--font-text); }
+  .body-small      { font: 400 12px/16px var(--font-text); letter-spacing: .1px; }
+  .label-large     { font: 500 14px/20px var(--font-text); }
+  .label-medium    { font: 500 12px/16px var(--font-text); letter-spacing: .1px; }
+  .label-small     { font: 500 11px/16px var(--font-text); letter-spacing: .1px; }
+
+  .ms {
+    font-family: "Google Symbols";
+    font-weight: 400;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    display: inline-block;
+    font-feature-settings: "liga";
+    font-variation-settings: "FILL" 0, "ROND" 50, "wght" 400, "GRAD" 0, "opsz" 24;
+    user-select: none;
+    flex: none;
+  }
+  .ms-filled { font-variation-settings: "FILL" 1, "ROND" 50, "wght" 500, "GRAD" 0, "opsz" 24; }
+
+  /* Material state layer on interactive surfaces */
+  .state-layer { position: relative; isolation: isolate; }
+  .state-layer::after {
+    content: ""; position: absolute; inset: 0; background: currentColor;
+    opacity: 0; transition: opacity .15s; pointer-events: none; border-radius: inherit;
+  }
+  .state-layer:hover::after { opacity: .08; }
+  .state-layer:active::after { opacity: .12; }
+
+  .elev-1 { box-shadow: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15); }
+  .elev-2 { box-shadow: 0 1px 2px rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15); }
+
+  .skip-link {
+    position: absolute; left: 8px; top: -60px; z-index: 1000;
+    background: var(--color-primary); color: #fff; padding: 10px 16px; border-radius: 100px;
+  }
+  .skip-link:focus { top: 8px; }
+}
+
+@keyframes lp-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.lp-enter { animation: lp-fade-up .32s var(--ease-md) both; }
+/* Staggered reveal for a grid of cards, matching the live site's card reveal.
+   Set --i on each child; capped so a long list never feels slow. */
+.lp-stagger > * { animation: lp-fade-up .36s var(--ease-md) both; animation-delay: calc(var(--i, 0) * 45ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}

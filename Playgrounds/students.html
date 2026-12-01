@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For students | Google Skills (playground)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500&family=Google+Sans+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="shared/assets/fonts/google-symbols.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/shell.css">
+<link rel="stylesheet" href="shared/roadmap.css">
+<link rel="stylesheet" href="students/styles.css">
+</head>
+<body data-nav="students" data-rail="compact" data-crumb="For students" data-console="off">
+
+<a class="skip-link" href="#main">Jump to content</a>
+
+<!-- Top bar, side nav, page header and footer come from shared/shell.js -->
+<header id="topbar"></header>
+
+<div class="shell">
+  <nav id="rail"></nav>
+
+  <div class="page">
+    <div id="page-header"></div>
+
+    <main id="main" class="st-main" tabindex="-1">
+
+      <!-- ============ INTRO ============ -->
+      <section class="st-hero" aria-labelledby="st-h1">
+        <span class="st-chip"><span class="ms" aria-hidden="true">school</span>For students</span>
+        <h1 id="st-h1" class="display-large">Build your first Google Cloud project</h1>
+        <p class="body-large st-lede">Start with one lab. You will see exactly what you are going to build before you sign in, and you can look around as long as you like.</p>
+      </section>
+
+      <!-- ============ RECOMMENDED STARTER LAB ============ -->
+      <section class="st-lab" aria-labelledby="lab-h">
+        <div class="st-lab-card">
+          <div class="st-lab-text">
+            <p class="st-eyebrow"><span class="ms" aria-hidden="true">recommend</span>Recommended starter lab</p>
+            <h2 id="lab-h" class="headline-medium">Deploy your first web app on Google Cloud</h2>
+            <ul class="st-facts" aria-label="Lab details">
+              <li><span class="ms" aria-hidden="true">pace</span>About 45 minutes</li>
+              <li><span class="ms" aria-hidden="true">signal_cellular_alt</span>Beginner</li>
+              <li><span class="ms" aria-hidden="true">lock_open</span>No sign-in needed to preview</li>
+            </ul>
+            <p class="body-large">You will create a Google Cloud project, put a small web page online and open it at your own link. No cloud experience needed.</p>
+            <div class="st-actions">
+              <button type="button" class="btn btn-filled btn-medium" id="start-lab"><span class="ms" aria-hidden="true">play_arrow</span>Start the lab</button>
+              <a class="btn btn-outlined btn-medium" href="#preview">See what you will build</a>
+            </div>
+            <p class="body-small st-note">We ask you to sign in when you start the lab, not before.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WHAT YOU WILL BUILD ============ -->
+      <section class="st-build" id="preview" aria-labelledby="build-h">
+        <h2 id="build-h" class="display-small">What you will build</h2>
+        <div class="st-build-grid">
+          <ol class="st-steps">
+            <li><span class="st-n" aria-hidden="true">1</span><div><h3 class="title-medium">Create a project</h3><p class="body-medium">A project is the space that holds everything you make on Google Cloud.</p></div></li>
+            <li><span class="st-n" aria-hidden="true">2</span><div><h3 class="title-medium">Write a small web page</h3><p class="body-medium">A few lines that say hello. You can change the words later.</p></div></li>
+            <li><span class="st-n" aria-hidden="true">3</span><div><h3 class="title-medium">Put it online</h3><p class="body-medium">Deploy it so anyone with the link can open it.</p></div></li>
+            <li><span class="st-n" aria-hidden="true">4</span><div><h3 class="title-medium">Open your live link</h3><p class="body-medium">See your page running on the internet, then keep building on it.</p></div></li>
+          </ol>
+          <figure class="st-shot" aria-labelledby="shot-cap">
+            <div class="st-browser" aria-hidden="true">
+              <div class="st-bar"><i></i><i></i><i></i><span>my-first-project.example</span></div>
+              <div class="st-page"><span class="ms">cloud_done</span><strong>Hello from my first Google Cloud project</strong><small>Deployed by you</small></div>
+            </div>
+            <figcaption id="shot-cap" class="body-small">A sketch of the finished page. Your version will use your own words.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ WHAT NEXT: ROADMAP ============ -->
+      <section class="st-next" aria-labelledby="next-h">
+        <span class="ms" aria-hidden="true">route</span>
+        <h2 id="next-h" class="headline-medium">Not sure what to learn after that?</h2>
+        <p class="body-large">Share your resume, tell us your goal and get a personalised list of skills to learn next.</p>
+        <a class="btn btn-tonal btn-medium" href="goals.html">Build my roadmap</a>
+      </section>
+    </main>
+
+    <footer id="footer"></footer>
+  </div>
+</div>
+
+<script src="shared/shell.js"></script>
+<script src="shared/roadmap.js"></script>
+<script src="students/app.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* =========================================================
-   Google Skills — Homepage playground
+   Google Skills: Homepage playground
    Page-specific styles. Design values, top bar, side nav,
    footer, accordion and section nav are in shared/shell.css
    ========================================================= */
@@ -75,7 +75,9 @@
 }
 .suggestion .ms { font-size: 20px; color: var(--primary); }
 .suggestion:hover { background: #dde3ea; }
-.hero-cta { margin-top: 48px; }
+.hero-build { margin-top: 24px; background: var(--surface); }
+.hero-build .ms { font-size: 20px; }
+.hero-cta { margin-top: 24px; }
 
 /* ---------- Content blocks ---------- */
 /* a flex column, as on the live page, so block margins add up instead of collapsing */
@@ -127,6 +129,15 @@
 .media-msg-text p { font: 400 16px/24px var(--font-text); color: var(--on-surface-variant); }
 .media-msg-text .btn { margin-top: 24px; }
 .media-msg-thumb img { width: 100%; max-width: 640px; border-radius: 16px; }
+
+/* For students block (entry to students.html) */
+.students { background: var(--secondary-container); border-radius: 32px; padding: 56px 48px; gap: 16px; margin-bottom: 48px; }
+.students .team-chip { margin: 0 0 8px; color: var(--on-secondary-container); }
+.students h2 { max-width: 760px; }
+.students-sub { max-width: 560px; font: 400 18px/24px var(--font-text); color: var(--on-secondary-container); }
+.students-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.students .btn-outlined { background: var(--surface); }
+@media (max-width: 720px) { .students { padding: 40px 20px; } }
 
 /* Statistics block */
 .stats {

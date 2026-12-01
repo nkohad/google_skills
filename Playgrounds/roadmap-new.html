@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New roadmap | Google Skills (playground)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500&family=Google+Sans+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="shared/assets/fonts/google-symbols.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/shell.css">
+<link rel="stylesheet" href="shared/roadmap.css">
+<link rel="stylesheet" href="roadmap-new/styles.css">
+</head>
+<body data-nav="roadmaps" data-rail="compact" data-crumb="Roadmaps" data-console="off">
+
+<a class="skip-link" href="#main">Jump to content</a>
+
+<!-- Top bar, side nav, page header and footer come from shared/shell.js -->
+<header id="topbar"></header>
+
+<div class="shell">
+  <nav id="rail"></nav>
+
+  <div class="page">
+    <div id="page-header"></div>
+
+    <main id="main" class="rm-main" tabindex="-1">
+      <div class="rm-wrap">
+        <div id="notices"></div>
+        <h1 id="page-h1" tabindex="-1">Build a roadmap</h1>
+        <ol class="rm-steps" id="steps" aria-label="Progress"></ol>
+
+        <form class="rm-card rm-flow" id="flow" novalidate>
+          <!-- STEP 1 -->
+          <section data-step="1" aria-labelledby="h-1">
+            <h2 id="h-1" tabindex="-1">Name your goal</h2>
+            <div class="rm-field">
+              <label for="goal" class="title-medium">What do you want to learn for?<span class="rm-req" aria-hidden="true"> *</span></label>
+              <p class="body-medium rm-hint" id="goal-hint">For example a class name, a job title or a course code. This becomes the name of your roadmap.</p>
+              <input type="text" id="goal" class="rm-input" autocomplete="off" aria-describedby="goal-hint goal-err" aria-required="true" maxlength="80">
+              <p class="rm-err" id="goal-err" hidden>Enter a class, a job title or another goal to continue.</p>
+            </div>
+            <p class="title-small rm-sugg-h" id="sugg-h">Try one of these</p>
+            <ul class="rm-chips" id="suggestions" aria-labelledby="sugg-h"></ul>
+          </section>
+
+          <!-- STEP 2 -->
+          <section data-step="2" aria-labelledby="h-2" hidden>
+            <h2 id="h-2" tabindex="-1">What are your goals?</h2>
+            <div class="rm-field">
+              <p class="title-medium" id="roles-h">Target roles<span class="rm-req" aria-hidden="true"> *</span></p>
+              <p class="body-medium rm-hint" id="roles-hint">Select every role you are aiming for. We picked a few based on your goal.</p>
+              <ul class="rm-chips" id="role-chips" aria-labelledby="roles-h" aria-describedby="roles-hint"></ul>
+            </div>
+            <div class="rm-field">
+              <label for="role-search" class="title-medium">Add more roles or sources</label>
+              <p class="body-medium rm-hint" id="search-hint">Type to search roles, or paste a link to add it as a source.</p>
+              <div class="rm-search"><span class="ms" aria-hidden="true">search</span>
+                <input type="text" id="role-search" class="rm-input" placeholder="search or paste links" autocomplete="off" aria-describedby="search-hint"></div>
+              <ul class="rm-results" id="role-results" aria-label="Search results" hidden></ul>
+              <div id="sources" hidden>
+                <p class="title-small" id="sources-h">Sources</p>
+                <ul class="rm-chips" id="source-chips" aria-labelledby="sources-h"></ul>
+              </div>
+            </div>
+            <div class="rm-field">
+              <label for="stage" class="title-medium">Current stage</label>
+              <select id="stage" class="rm-input rm-select">
+                <option>Exploring</option><option>Applying soon</option><option>Applying now</option><option>Already in the role</option>
+              </select>
+            </div>
+            <div class="rm-field">
+              <label for="timeline" class="title-medium">Timeline</label>
+              <p class="body-medium rm-hint" id="tl-hint">How long do you have to get ready? Use the arrow keys to change it.</p>
+              <div class="rm-slider" id="slider">
+                <output id="tl-out" for="timeline" aria-hidden="true"></output>
+                <input type="range" id="timeline" class="rm-range" min="0" max="4" step="1" value="2" aria-describedby="tl-hint">
+                <div class="rm-ticks" aria-hidden="true"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 3 -->
+          <section data-step="3" aria-labelledby="h-3" hidden>
+            <h2 id="h-3" tabindex="-1">Where are you at right now?</h2>
+            <div class="rm-tailor">
+              <p class="title-medium" id="tailor-h">Current roadmap tailoring</p>
+              <div class="rm-progress"><div class="rm-bar" id="tailor-bar" role="progressbar" aria-labelledby="tailor-h" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span class="rm-pct" id="tailor-pct">0%</span></div>
+              <p class="body-medium rm-hint">Add documents and sources so we can tailor your roadmap. Nothing is read in this prototype, only file names are kept.</p>
+            </div>
+            <div class="rm-field">
+              <p class="title-medium" id="kind-h">What are you adding?</p>
+              <p class="body-medium rm-hint" id="kind-hint">Choose a document type, then add your files. A check means a file of that type is added.</p>
+              <ul class="rm-chips" id="kinds" aria-labelledby="kind-h" aria-describedby="kind-hint"></ul>
+            </div>
+            <div class="rm-drop" id="drop">
+              <span class="ms" aria-hidden="true">cloud_upload</span>
+              <button type="button" class="btn btn-outlined" id="choose">Choose files to upload</button>
+              <p class="body-medium">or drag and drop them here</p>
+              <p class="body-small rm-hint" id="drop-hint">Files you add are saved as: <strong id="kind-now">Resume</strong>. Accepted types: PDF, DOCX, TXT, CSV, PNG and JPG.</p>
+              <input type="file" id="file-input" class="rm-sr" tabindex="-1" aria-hidden="true" multiple accept=".pdf,.docx,.txt,.csv,.png,.jpg,.jpeg">
+            </div>
+            <ul class="rm-files" id="files" aria-label="Added files"></ul>
+            <div id="gaps"></div>
+            <p class="body-small rm-hint" id="gaps-note"></p>
+          </section>
+
+          <div class="rm-nav">
+            <p class="body-small rm-nav-hint" id="next-hint" hidden>Select at least one target role to continue.</p>
+            <div class="rm-actions">
+              <button type="button" class="btn btn-outlined btn-medium" id="back">Back</button>
+              <button type="submit" class="btn btn-filled btn-medium" id="next">Next</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer id="footer"></footer>
+  </div>
+</div>
+
+<script src="shared/shell.js"></script>
+<script src="shared/roadmap.js"></script>
+<script src="roadmap-new/data.js"></script>
+<script src="roadmap-new/app.js"></script>
+</body>
+</html>
