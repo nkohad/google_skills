@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab | Google Skills</title>
+  <link rel="icon" href="shared/assets/chip-lab.svg">
+  <link rel="stylesheet" href="shared/shell.css">
+  <link rel="stylesheet" href="shared/flow.css">
+  <link rel="stylesheet" href="interview-lens/styles.css">
+</head>
+<body class="lab-page">
+  <a class="skip-link" href="#instructions">Jump to instructions</a>
+  <header class="lab-bar">
+    <a class="wordmark" id="plan-link" href="roadmap.html">Google <strong>Skills</strong></a>
+    <span id="bar-title"></span>
+    <div class="lab-controls" id="lab-controls" hidden>
+      <span id="timer" role="timer" aria-label="Time remaining"></span>
+      <button class="btn btn-filled" id="start" type="button">Start Lab</button>
+      <button class="btn btn-outlined" id="end" type="button">End Lab</button>
+      <span class="complete-tag" id="completed-tag" hidden>Completed</span>
+    </div>
+  </header>
+  <main class="lab-grid" id="workspace">
+    <aside class="lab-side" id="details" aria-label="Lab details and contents"></aside>
+    <article id="instructions" tabindex="-1"></article>
+    <aside id="lens" aria-label="Interview Lens" hidden></aside>
+  </main>
+  <script src="shared/flow.js"></script>
+  <script src="interview-lens/data/labs.js"></script>
+  <script src="interview-lens/state.js"></script>
+  <script src="interview-lens/panel.js"></script>
+  <script src="interview-lens/lab.js"></script>
+</body>
+</html>

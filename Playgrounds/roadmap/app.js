@@ -1,5 +1,5 @@
 (function () {
-  const flow = window.Flow.get();
+  const flow = window.InterviewLens.profile();
   const role = window.ROLE_NAMES.includes(flow.role) ? flow.role : 'Cloud Engineer';
   const { have, learn, total } = window.analyse(role);
   document.getElementById('stepper').innerHTML = window.Flow.stepper(4);
@@ -127,7 +127,9 @@
 
   document.getElementById('start-label').textContent =
     `Start Module 1: ${learn[0]?.name || role}`;
+  const openLensModule = window.mountRoadmapLens({ role, have, learn, total });
   document.getElementById('start-button').addEventListener('click', () => {
+    if (openLensModule) return openLensModule();
     if (learn[0]?.name.toLowerCase() === 'system design') {
       window.location.href = 'roadmap-module.html';
       return;

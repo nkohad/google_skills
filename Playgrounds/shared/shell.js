@@ -16,6 +16,10 @@
 // the floating section nav, video dialogs and card reveal. Pages call
 // Skills.card() to render activity cards.
 (function () {
+  if (new URLSearchParams(location.search).get('resetLens') === '1' && !location.pathname.endsWith('/roadmap.html')) {
+    location.replace(new URL('../roadmap.html?resetLens=1', document.currentScript.src));
+    return;
+  }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
