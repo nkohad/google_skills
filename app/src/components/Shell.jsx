@@ -122,6 +122,7 @@ export default function Shell({ children }) {
               {info.crumb && (
                 <div className="page-crumbs"><nav aria-label="Breadcrumb"><ol>
                   <li><Link className="icon-btn" to="/" aria-label="Home"><Ms className="filled">home_filled</Ms></Link><Ms className="crumb-arrow">navigate_next</Ms></li>
+                  {info.parent && <li><A to={info.parent.to}>{info.parent.label}</A><Ms className="crumb-arrow">navigate_next</Ms></li>}
                   <li aria-current="page">{info.crumb}</li>
                 </ol></nav></div>
               )}

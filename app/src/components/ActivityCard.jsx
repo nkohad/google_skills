@@ -1,11 +1,13 @@
 // The card for a course, lab or path, and the grid it sits in.
 // Markup and rules follow the live site's ql-activity-card (grid view).
+import { courseProgress, linkTo, remember, slug } from '../data/courses.js';
 import { A, Ms, asset } from './skills.jsx';
 
 const TYPES = {
   course: { label: 'Course', icon: 'chip-course', darkIcon: 'chip-course-dark', w: 13, h: 13 },
   lab: { label: 'Lab', icon: 'chip-lab', w: 17, h: 12 },
   learning_path: { label: 'Path', icon: 'chip-path', darkIcon: 'chip-path-dark', w: 12, h: 12 },
+  roadmap: { label: 'Roadmap', icon: 'chip-roadmap', darkIcon: 'chip-roadmap-dark', w: 12, h: 12 },
 };
 
 function Progress({ value }) {
@@ -20,13 +22,18 @@ function Progress({ value }) {
   );
 }
 
-// type: 'course' | 'lab' | 'learning_path'
+// type: 'course' | 'lab' | 'learning_path' | 'roadmap'
 // progress: 0 to 1. When set, a bar replaces both the duration and the arrow.
 // meta: the small footer line, e.g. "Managed by Google Cloud"
 // dark: for cards on a black section
-// to: a route. Without it the card goes nowhere, like every placeholder link.
+// to: a route. Without it, a course or lab opens its own page and a path goes nowhere.
 export function ActivityCard({ type = 'course', title, description, duration, skillBadge = false, meta, progress, dark = false, to, className = '', style }) {
   const t = TYPES[type] || TYPES.course;
+  if (!to) {
+    remember({ type, title, description, duration, skillBadge, progress });
+    to = linkTo({ type, title });
+    if (type === 'course') progress = courseProgress(slug(title)) || progress; // labs done so far
+  }
   const started = progress != null;
   const invert = dark && !t.darkIcon; // no white version of this icon
   return (

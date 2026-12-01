@@ -1,3 +1,7 @@
+import '../data/buildRoadmap.js'; // adds ROADMAPS.mine, if you have built one
+import { crumbsFor } from '../data/courses.js';
+import { ROADMAPS } from '../data/roadmaps.js';
+
 // The side nav. An item with no `to` is not built yet: it shows but goes nowhere.
 // When a page is built, give its item a `to` and add the route in App.jsx.
 export const NAV = [
@@ -14,8 +18,12 @@ export const NAV = [
     { id: 'skill-badge', label: 'Skill badge' },
     { id: 'certification', label: 'Certification' },
   ] },
-  { id: 'roadmap', label: 'Roadmap', icon: 'roadmap-logo' },
-  { id: 'launchpad', label: 'Launchpad', icon: 'rocket_launch' },
+  { id: 'roadmap', label: 'Roadmap', icon: 'roadmap-logo', to: '/roadmaps/mine' },
+  { id: 'launchpad', label: 'Launchpad', icon: 'rocket_launch', children: [
+    { id: 'launchpad-overview', label: 'Overview', to: '/launchpad' },
+    { id: 'mentors', label: 'Mentors', to: '/launchpad/mentors' },
+    { id: 'pods', label: 'Pods', to: '/launchpad/pods' },
+  ] },
   { id: 'subscriptions', label: 'Subscriptions', icon: 'subscriptions' },
   { id: 'organizations', label: 'Organizations', icon: 'corporate_fare' },
 ];
@@ -23,8 +31,19 @@ export const NAV = [
 // What the shell shows for a URL: active nav item, breadcrumb (crumb), console banner.
 const PAGES = {
   '/': { id: 'home', console: true },
+  '/launchpad': { id: 'launchpad-overview', crumb: 'Launchpad', console: true },
+  '/launchpad/mentors': { id: 'mentors', parent: { label: 'Launchpad', to: '/launchpad' }, crumb: 'Mentors', console: true },
+  '/launchpad/pods': { id: 'pods', parent: { label: 'Launchpad', to: '/launchpad' }, crumb: 'Pods', console: true },
+  // like every tab on the live site, the breadcrumb is the tab's name
+  ...Object.fromEntries(['new', 'mine'].map(id => [`/roadmaps/${id}`, { id: 'roadmap', crumb: 'Roadmap', console: true }])),
+  // one roadmap: Roadmap, then its title (parent is the link before the current page)
+  ...Object.fromEntries(Object.entries(ROADMAPS).map(([id, r]) => [`/roadmaps/${id}`, { id: 'roadmap', parent: { label: 'Roadmap', to: '/roadmaps/mine' }, crumb: r.title, console: true }])),
 };
-export const pageInfo = pathname => PAGES[pathname] || {};
+const courseInfo = pathname => { const c = crumbsFor(pathname); return c ? { ...c, console: true } : {}; };
+// Your own roadmap: Roadmap, then the role. The company is in the page's details.
+export const pageInfo = pathname => (pathname === '/roadmaps/mine' && ROADMAPS.mine
+  ? { id: 'roadmap', parent: { label: 'Roadmap', to: '/roadmaps/mine' }, crumb: ROADMAPS.mine.role, console: true }
+  : PAGES[pathname] || courseInfo(pathname));
 
 export const LANGS = ['العربية', 'Deutsch', 'English', 'español (Latinoamérica)', 'français', 'français (Canada)', 'עברית',
   'bahasa Indonesia', 'italiano', '日本語', '한국어', 'polski', 'português (Brasil)', 'português (Portugal)',

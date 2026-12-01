@@ -1,0 +1,32 @@
+/* What every pod shows. Avatars are the mentor card's shape; the bar is the activity card's. */
+@scope (.gs) {
+.pod-facts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font: var(--type-card-body); }
+.pod-facts li { display: flex; align-items: center; gap: 8px; }
+.pod-facts .ms { font-size: 20px; opacity: .8; }
+.pod-group { display: grid; gap: 16px; min-width: 0; font: var(--type-caption); }
+.pod-people > div { display: flex; gap: 4px; margin-bottom: 8px; }
+.pod-people i { box-sizing: border-box; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1.5px dashed var(--outline); border-radius: 16px 16px 4px 16px; font: 500 11px/16px var(--font-brand); }
+.pod-people i:is(.taken, .you) { border: 0; background: var(--secondary-container); color: var(--on-secondary-container); }
+.pod-people i.you { background: var(--primary); color: var(--on-primary); }
+.pod-progress .card-progress { gap: 8px; }
+.pod-progress .percent { font: var(--type-action); color: inherit; }
+/* the card under the bar */
+.pd-mine .bar { background: var(--surface); }
+.pd-mine .bar-fill { outline-color: var(--primary-container); }
+.pd-mine .pod-people i.taken { background: var(--surface); }
+.pd-rec:hover .bar-fill { outline-color: var(--surface); }
+.dark .bar { background: #444746; }
+.dark .bar-fill { background: var(--secondary-container); }
+.dark .pod-facts { margin-top: 16px; }
+.dark .pod-people i:not(.taken, .you) { border-color: #8e918f; }
+
+/* rows: the pod, when it meets, who is in it, the button */
+.pg-pods :is(.pd-mine, .pd-open):has(.pod-group) { grid-template-columns: minmax(0, 1fr) 184px 232px 136px; }
+@media (max-width: 1280px) {
+  .pg-pods :is(.pd-mine, .pd-open):has(.pod-group) { grid-template-columns: 184px minmax(0, 1fr) 136px; gap: 20px 24px; }
+  .pg-pods :has(> .pod-group) > .pd-main { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .pg-pods :is(.pd-mine, .pd-open):has(.pod-group) { grid-template-columns: minmax(0, 1fr); }
+}
+}

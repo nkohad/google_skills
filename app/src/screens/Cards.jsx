@@ -1,5 +1,6 @@
 // Preview of every card state. Not in the side nav: open it at /#/cards.
 import { ActivityCard, CardGrid } from '../components/ActivityCard.jsx';
+import { ROADMAPS } from '../data/roadmaps.js';
 
 const managed = 'Managed by Google Cloud';
 const PATHS = [
@@ -25,6 +26,12 @@ export default function Cards() {
       <section>
         <h2 className="title-large">Paths</h2>
         <CardGrid rowHeight={320} gap={20}>{PATHS.map(c => <ActivityCard key={c.title} type="learning_path" {...c} />)}</CardGrid>
+      </section>
+      <section>
+        <h2 className="title-large">Roadmaps</h2>
+        <CardGrid>
+          {Object.entries(ROADMAPS).map(([id, r]) => <ActivityCard key={id} type="roadmap" title={r.title} meta={`${r.skills.length} skills`} description="Build the skills a data analyst uses, from SQL to dashboards." to={`/roadmaps/${id}`} />)}
+        </CardGrid>
       </section>
       <section>
         <h2 className="title-large">Courses</h2>

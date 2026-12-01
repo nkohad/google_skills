@@ -1,1 +1,7 @@
 .DS_Store
+
+# Pages saved while signed in (they hold account details)
+/Dashboard | Google Skills.html
+/Manage Kubernetes in Google Cloud | Google Skills.html
+/Course - Manage Kubernetes in Google Cloud | Google Skills.html
+/Lab - Manage Kubernetes in Google Cloud - Managing Deployments Using Kubernetes Engine | Google Skills.html

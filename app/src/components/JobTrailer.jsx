@@ -45,8 +45,7 @@ export default function JobTrailer() {
         <p className="jt-note">Example job and results</p>
       </div>
 
-      {/* No `to` until Goals is redesigned. */}
-      <A className="btn btn-tonal">Build my roadmap</A>
+      <A to="/roadmaps/new" className="btn btn-tonal">Build my roadmap</A>
     </section>
   );
 }

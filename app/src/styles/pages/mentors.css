@@ -1,0 +1,34 @@
+/* Mentors (/#/launchpad/mentors). The page also has .pg-pods: layout, headings, dialog
+   and snackbar are in pods.css. */
+@scope (.pg-mentors) {
+h2 { scroll-margin-top: 88px; }
+.mt-mine { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: center; gap: 32px; padding: 24px; border-radius: 32px; background: var(--primary-container); }
+.mt-mine .lp-avatar { background: var(--surface); }
+.mt-sessions { display: grid; gap: 16px; }
+.mt-session { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.mt-session strong { display: block; margin-bottom: 4px; font: var(--type-body-strong); }
+.mt-actions { display: flex; gap: 4px; }
+.mt-mine .btn-tonal { background: var(--surface); color: var(--primary); }
+
+.mt-filter h3 { margin-bottom: 12px; font: var(--type-body-strong); }
+.mt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mt-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 100px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline-variant); font: var(--type-action); cursor: pointer; }
+.mt-chip:hover { background: var(--surface-container-high); }
+.mt-chip:is([aria-pressed="true"], :has(:checked)) { background: var(--secondary-container); color: var(--on-secondary-container); box-shadow: none; }
+.mt-chip .ms { font-size: 18px; }
+.mt-chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.mt-chip:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.mt-choices { min-width: 0; margin: 0; padding: 0; border: 0; }
+.mt-choices legend { margin-bottom: 12px; padding: 0; font: var(--type-action); }
+
+.mt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 48px; margin: 24px 0 20px; }
+.mt-bar > p { font: var(--type-body-strong); }
+.mt-bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-left: auto; }
+.mt-sort { display: flex; align-items: center; gap: 12px; font: var(--type-action); }
+.mt-sort select { height: 40px; padding: 0 12px; border: 1px solid var(--outline); border-radius: 100px; background: var(--surface); color: var(--on-surface); font: var(--type-card-body); }
+.card-grid { --row: 0px; }
+.btn:disabled { opacity: .4; pointer-events: none; }
+
+@media (max-width: 965px) { .mt-mine { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 720px) { .mt-bar-end { width: 100%; margin: 0; } }
+}

@@ -1,10 +1,14 @@
 # Google Skills prototype
 
-A fresh start: the Google Skills homepage in React, plus Roadmap and Launchpad in the side nav. Other pages are added as we need them.
+> **This is the current version of the prototype: the `fresh-start` branch.**
+> It keeps the broader user flows from the earlier version. What changed is the design, which now looks and feels more like Google Skills.
+
+It's built in React and covers the homepage, Roadmap (including the builder), Launchpad (overview, mentors and pods), and the course and lab pages. Other pages are added as we need them. People, pods and progress are invented, and some course content is example content.
 
 ## Run it
 
 ```bash
+git checkout fresh-start
 cd app
 npm install
 npm run dev

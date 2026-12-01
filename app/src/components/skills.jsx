@@ -15,7 +15,7 @@ export function A({ to, children, ...rest }) {
   return <a href="#" onClick={e => e.preventDefault()} {...rest}>{children}</a>;
 }
 
-// items: [{ title, body, linkLabel, to, img }]
+// items: [{ title, body, linkLabel, to, onClick, img }]
 export function Accordion({ items }) {
   const [open, setOpen] = useState(0);
   return (
@@ -29,7 +29,7 @@ export function Accordion({ items }) {
             <button className="acc-head" aria-expanded={i === open} onClick={() => setOpen(i)}><h3>{it.title}</h3></button>
             <div className="acc-body"><div className="acc-body-inner" inert={i !== open}>
               <p>{it.body}</p>
-              <A to={it.to}>{it.linkLabel}</A>
+              <A to={it.to} {...(it.onClick && { onClick: it.onClick })}>{it.linkLabel}</A>
             </div></div>
           </div>
         ))}
