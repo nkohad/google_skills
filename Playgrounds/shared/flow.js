@@ -18,9 +18,9 @@
       t.textContent = msg; t.classList.add('show');
       clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
     },
-    // Three-step indicator shown above each flow page. step: 1 | 2 | 3
+    // Four-step indicator shown above each flow page. step: 1 | 2 | 3 | 4
     stepper(step) {
-      const steps = [['Goals and timeline', 'goals.html'], ['Your documents', 'portfolio-upload.html'], ['Strengths and gaps', 'strengths-gaps.html']];
+      const steps = [['Goals and timeline', 'goals.html'], ['Your documents', 'portfolio-upload.html'], ['Strengths and gaps', 'strengths-gaps.html'], ['Roadmap', 'roadmap.html']];
       return `<ol class="flow-steps" aria-label="Progress">${steps.map(([l, h], i) => {
         const n = i + 1, st = n < step ? 'done' : n === step ? 'current' : '';
         return `<li class="${st}"${n === step ? ' aria-current="step"' : ''}><a href="${h}"><span class="dot">${n < step ? '<span class="ms" aria-hidden="true">check</span><span class="rm-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Completed: </span>' : n}</span>${l}</a></li>`;
