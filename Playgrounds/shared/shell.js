@@ -16,6 +16,11 @@
 // the floating section nav, video dialogs and card reveal. Pages call
 // Skills.card() to render activity cards.
 (function () {
+  if (new URLSearchParams(location.search).get('resetLens') === '1' && !location.pathname.endsWith('/roadmap-new.html')) {
+    // Interview Lens / JD overlay: reset at the existing job-description step.
+    location.replace(new URL('../roadmap-new.html?resetLens=1', document.currentScript.src));
+    return;
+  }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -37,7 +42,7 @@
       { id: 'certification', label: 'Certification', href: 'certification.html' },
     ] },
     { id: 'roadmaps', label: 'Roadmaps', icon: 'route', href: 'roadmaps.html' },
-    { id: 'launchpad', label: 'Launchpad', icon: 'rocket_launch', href: '../Launchpad/dist/index.html' },
+    { id: 'launchpad', label: 'Launchpad', icon: 'rocket_launch', href: '../app/dist/index.html' },
     { id: 'subscriptions', label: 'Subscriptions', icon: 'subscriptions', href: '#' },
     { id: 'organizations', label: 'Organizations', icon: 'corporate_fare', href: 'organizations.html' },
   ];

@@ -1,0 +1,105 @@
+/* Roadmap mount points */
+.lens-badge, .complete-tag, .lens-status, .lab-kind, .company {
+  display: inline-flex; align-items: center; gap: 7px; border-radius: 20px;
+  background: #eaf2ff; color: #174ea6; font: 500 13px/18px var(--font-text); padding: 5px 10px;
+}
+.lens-badge { align-self: flex-start; position: relative; }
+.lens-badge .ms, .lens-completed .ms { font-size: 18px; }
+.lens-badge [role="tooltip"] {
+  display: none; position: absolute; z-index: 4; left: 0; bottom: 100%; background: #313033; color: white;
+  border-radius: 8px; padding: 8px 12px; max-width: 270px; font-weight: 400;
+}
+.lens-badge:is(:hover, :focus-visible) [role="tooltip"] { display: block; }
+.complete-tag, .lens-status.ready { color: #146433; background: #ddf5e4; }
+.lens-status { margin-left: 6px; padding: 1px 6px; font-size: 12px; }
+.lens-status.help { color: #784600; background: #fff0ca; }
+.lens-next { font-size: 18px; margin-top: 5px; }
+.lens-completed a, .back-plan { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-size: 14px; }
+.lens-completed a:hover, .back-plan:hover { text-decoration: underline; }
+.start-button[hidden], .lab-page [hidden] { display: none !important; }
+
+/* Lab playground */
+.lab-page { background: #f7f9fc; line-height: 1.55; }
+.lab-page :focus-visible, .lens-badge:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.lab-page .btn { padding: 9px 16px; min-height: 38px; font: 500 14px/20px var(--font-text); gap: 6px; }
+.lab-page .btn .ms, .lab-page .back-plan .ms { font-size: 18px; }
+.lab-bar {
+  position: sticky; top: 0; z-index: 5; min-height: 64px; padding: 10px clamp(16px, 2.4vw, 40px);
+  display: flex; align-items: center; gap: 22px; background: #fff; border-bottom: 1px solid #dce1e8;
+}
+.wordmark { white-space: nowrap; font: 500 23px/1.2 var(--font-brand); letter-spacing: -1.1px; color: #424750; }
+.wordmark strong { color: #525860; font-weight: 400; }
+.copy-button { display: inline-flex; justify-content: center; align-items: center; gap: 5px; border-radius: 15px; background: white; box-shadow: inset 0 0 0 1px #cbd4df; padding: 5px 8px; font-size: 12px; }
+.copy-button .ms { font-size: 15px; }
+.clipboard-field { position: fixed; left: -10000px; }
+.text-link, #lens footer a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.lab-page .check-task.checked { color: #146433; background: #ddf5e4; }
+.complete-summary h1 { margin: 10px 0; }
+.complete-summary .back-plan { margin-top: 18px; }
+
+/* Interview Lens */
+#lens, .launchpad { background: white; border: 1px solid #d7e0ed; border-radius: 18px; box-shadow: 0 2px 6px #2035540c; }
+.lens-head { background: #deebff; padding: 16px 18px; display: flex; gap: 9px; align-items: center; }
+.lens-head > .ms { color: var(--primary); }
+.lens-head h2 { font: 500 23px/30px var(--font-display); letter-spacing: -.7px; }
+.lens-head .btn { margin-left: auto; }
+.lens-body { padding: 17px; font-size: 14px; }
+.lens-body h3 { display: flex; align-items: center; gap: 7px; font-size: 16px; line-height: 22px; }
+.lens-body h3 .ms { color: var(--primary); font-size: 19px; }
+.lens-body p { margin: 9px 0; color: #384352; }
+.lens-body > .btn, .decision > .btn, .outcome > .btn { width: 100%; margin-top: 8px; }
+.lens-body section + section { margin-top: 16px; border-top: 1px solid #dce1e8; padding-top: 15px; }
+.audience { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; font-size: 12px; }
+.audience > * { border-radius: 16px; background: #f1f4f9; padding: 4px 8px; }
+.audience label { background: #e8f0fe; color: #194d99; }
+.audience select { font: inherit; color: inherit; border: none; background: transparent; max-width: 145px; }
+.question { margin-top: 9px; border: 1px solid #d7dee8; border-radius: 12px; overflow: clip; transition: border-color .18s; }
+.question.expanded { border-color: #6096e8; }
+.question > button { display: grid; width: 100%; grid-template-columns: 1fr auto; justify-items: start; gap: 5px; padding: 11px 13px; text-align: left; }
+.question > button:focus-visible { outline-offset: -3px; }
+.question > button strong { grid-column: 1; line-height: 1.4; font-size: 14px; }
+.question > button .ms { grid-area: 1/2/3/3; align-self: center; font-size: 18px; }
+.company { font-size: 11px; line-height: 16px; padding: 1px 7px; background: #f0f4fa; color: #34485f; }
+.answer { padding: 0 13px 14px; animation: lens-in .18s ease-out; }
+.answer ul { font-size: 13px; }
+.answer .text-link { font-size: 13px; }
+.review-count { font-size: 13px; }
+#lens footer { padding: 0 17px 13px; }
+#lens footer a { font-size: 12px; color: #596676; }
+.proof { display: flow-root; background: #f2f5f9; border-radius: 10px; padding: 14px; margin: 12px 0; }
+.answer ul { padding-left: 21px; margin: 8px 0; }
+.answer li + li { margin-top: 5px; }
+.proof p { margin: 0 0 9px; }
+.proof .copy-button { float: right; }
+.success-icon { display: inline-grid; place-items: center; background: #ddf5e4; color: #146433; border-radius: 50%; width: 46px; height: 46px; }
+.success-icon .ms { font-size: 30px; }
+.outcome { text-align: center; }
+.outcome h3 { justify-content: center; margin-top: 10px; }
+.handoff { margin: 12px 0; padding: 12px 14px; background: #f2f5f9; border-radius: 9px; }
+.handoff div + div { margin-top: 8px; }
+.handoff dt { font-size: 12px; color: #536274; }
+.handoff dd { font-size: 14px; }
+.launchpad { max-width: 580px; margin: 44px auto; padding: 26px; }
+.launchpad h1, .launchpad section { margin: 12px 0 20px; }
+.highlight { animation: lab-highlight 1.5s ease-out; }
+@keyframes lab-highlight { from { background-color: #d3e3fd; } to { background-color: transparent; } }
+@keyframes lens-in { from { opacity: .25; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .lab-page { scroll-behavior: auto; }
+  .lab-page *, .lab-page *::after { animation-duration: .01ms; transition-duration: .01ms; scroll-behavior: auto; }
+}
+
+/* Job-description input and evidence on the existing roadmap. */
+.jd-entry { max-width: 680px; margin: 24px auto; }
+.jd-entry #job-label { font: 400 32px/40px var(--font-display); }
+.jd-entry > a,.jd-sample { align-self: flex-start; }
+#jd-company,#job-text { width: 100%; border: 1px solid var(--outline); border-radius: 10px; padding: 12px 14px; font: 400 16px/24px var(--font-text); }
+#job-text { resize: vertical; min-height: 140px; }
+.jd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 8px; }
+.jd-chip,.audience .jd-target,.jd-question .company { color: #174ea6; background: #e8f0fe; border-radius: 12px; padding: 3px 8px; font: 500 12px/18px var(--font-text); }
+.jd-chip { align-self: center; padding: 6px 12px; text-decoration: underline; }
+.jd-star { color: #1a73e8; font-size: 0.85em; margin-left: 4px; cursor: help; }
+.jd-key { margin: 4px 0 0; font: 400 14px/20px var(--font-text); color: var(--on-surface-variant, #444746); }
+.jd-key .jd-star { margin: 0 2px 0 0; cursor: default; }
+.question.jd-question { border-left: 3px solid var(--primary); }
+.jd-caption { font-size: 13px; }
