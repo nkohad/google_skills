@@ -1,5 +1,5 @@
 // Example mentors (pods are in pods.js). All of them are invented, including where they have worked.
-import { TOPICS } from './builder.js';
+import { topicOf } from './builder.js';
 import { builtRoadmaps } from './buildRoadmap.js';
 import { ROADMAPS } from './roadmaps.js';
 
@@ -9,7 +9,7 @@ import { ROADMAPS } from './roadmaps.js';
 // next, hour: days until they are free, and the first hour of the day they take.
 export const MENTORS = [
   { id: 'priya', name: 'Priya N.', jobs: [['Software engineer', 'Google', 4], ['Software engineer', 'Spotify', 3]], rating: 4.9, ratings: 128, skills: ['python', 'databases', 'cloud', 'kubernetes'], help: ['career', 'interviews', 'resume'], next: 3, hour: 16 },
-  { id: 'marcus', name: 'Marcus T.', jobs: [['Cloud engineer', 'Salesforce', 2], ['Software engineer', 'Google', 5]], rating: 4.8, ratings: 64, skills: ['cloud', 'iam', 'kubernetes', 'terraform', 'databases'], help: ['interviews', 'portfolio', 'offers'], next: 1, hour: 12 },
+  { id: 'marcus', name: 'Marcus T.', jobs: [['Software engineer', 'Salesforce', 2], ['Software engineer', 'Google', 5]], rating: 4.9, ratings: 118, skills: ['cloud', 'iam', 'kubernetes', 'terraform', 'databases'], help: ['interviews', 'portfolio', 'offers'], next: 1, hour: 12 },
   { id: 'elena', name: 'Elena R.', peer: true, jobs: [['Software engineer', 'Google', 1]], rating: 4.9, ratings: 23, skills: ['python', 'databases'], help: ['resume', 'linkedin'], next: 2, hour: 18 },
   { id: 'jonah', name: 'Jonah K.', jobs: [['Data analyst', 'Target', 6]], rating: 4.7, ratings: 91, skills: ['spreadsheets', 'sql', 'dashboards', 'data-sharing', 'statistics'], help: ['resume', 'career', 'offers'], next: 4, hour: 16 },
   { id: 'mei', name: 'Mei L.', peer: true, jobs: [['Data analyst', 'Spotify', 1]], rating: 4.8, ratings: 17, skills: ['spreadsheets', 'sql', 'dashboards'], help: ['interviews', 'resume', 'portfolio'], next: 1, hour: 17 },
@@ -39,7 +39,6 @@ export const myRoadmaps = () => {
 };
 
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
-const topicOf = role => TOPICS.find(t => Object.keys(t.roles).some(r => same(r, role)));
 
 // How close a mentor is to your goal: 50 for the role, 20 for the company, 30 for the skills.
 // Having left the role earns 40, an internship in it 35. A part your roadmap doesn't have (no company, no

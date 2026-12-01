@@ -35,8 +35,8 @@ export function loadSessions() {
     if (Array.isArray(s)) return s.filter(x => MENTORS.some(m => m.id === x.mentor));
   } catch { /* none saved */ }
   return [
-    { id: 's1', mentor: 'mei', help: 'interviews', time: at(2, 17) },
-    { id: 's2', mentor: 'jonah', help: 'resume', time: at(-12, 16) },
+    { id: 's1', mentor: 'elena', help: 'resume', time: at(2, 18) },
+    { id: 's2', mentor: 'marcus', help: 'interviews', time: at(-12, 16) },
   ];
 }
 export function saveSessions(s) {
