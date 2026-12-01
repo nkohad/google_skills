@@ -1,5 +1,5 @@
 // Turns the builder's answers into a roadmap. Runs in the browser; nothing is sent anywhere.
-import { ACTIVITIES, SKILLS, TOPICS } from './builder.js';
+import { ACTIVITIES, SKILLS, SWE, TOPICS, topicOf } from './builder.js';
 import { ROADMAPS } from './roadmaps.js';
 
 const PATTERNS = SKILLS.map(s => [s.id, new RegExp(`(?<![a-z0-9])(?:${s.match.source})(?![a-z0-9])`, 'gi')]);
@@ -34,7 +34,7 @@ export function plan(a) {
   const topic = TOPICS.find(t => t.id === a.topic);
   const fromJd = readSkills(a.jd).ids;
   const knownRole = topic && Object.keys(topic.roles).find(r => r.toLowerCase() === a.role.trim().toLowerCase());
-  const base = topic ? topic.roles[knownRole || Object.keys(topic.roles)[0]] : [];
+  const base = topic ? topic.roles[knownRole || Object.keys(topic.roles).find(r => r !== SWE)] : [];
   const source = fromJd.length ? 'job' : knownRole ? 'role' : 'topic';
   const asked = SKILLS.filter(s => (fromJd.length ? fromJd : base).includes(s.id));
   const inResume = readSkills(a.resume).ids;
@@ -103,7 +103,7 @@ function toRoadmap(a) {
     ? `Ready by ${new Date(`${a.date}T00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`
     : `Ready in ${a.weeks} ${a.weeks === 1 ? 'week' : 'weeks'}`;
   const known = Object.values(ROADMAPS).find(r => r.role.toLowerCase() === role.toLowerCase());
-  return { mine: true, title: role, role, company, hours: a.hours, managed: 'Managed by you', updated: ready, skills, whole: known?.whole ?? [] };
+  return { mine: true, topic: a.topic, title: role, role, company, hours: a.hours, managed: 'Managed by you', updated: ready, skills, whole: known?.whole ?? [] };
 }
 
 // Roadmaps you have built, newest first. Each sits with the others under its own id, and the
@@ -133,8 +133,7 @@ export function saveRoadmap(a, id) {
 export function answersFrom(id) {
   const r = built.find(x => x.id === id);
   if (!r) return EMPTY;
-  const topic = TOPICS.find(t => Object.keys(t.roles).some(x => x.toLowerCase() === r.role.toLowerCase()));
-  return { ...EMPTY, topic: topic?.id ?? '', role: r.role, company: r.company, hours: r.hours };
+  return { ...EMPTY, topic: r.topic ?? topicOf(r.role)?.id ?? '', role: r.role, company: r.company, hours: r.hours };
 }
 
 try {

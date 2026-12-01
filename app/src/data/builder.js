@@ -70,50 +70,66 @@ export const SKILLS = [
   ['incident', 'Incident response', /incident response|siem|threat detection/, null],
 ].map(([id, label, match, activity]) => ({ id, label, match, activity }));
 
+// The main walkthrough's role. Every topic has it, listed first, with that topic's skills.
+export const SWE = 'Software engineer';
 export const TOPICS = [
   { id: 'data', label: 'Data', icon: 'analytics', roles: {
+    [SWE]: ['sql', 'python', 'databases', 'pipelines', 'dashboards'],
     'Data analyst': ['spreadsheets', 'sql', 'dashboards', 'data-sharing', 'statistics'],
     'Data engineer': ['sql', 'python', 'databases', 'data-lakes', 'pipelines'],
     'Business analyst': ['spreadsheets', 'sql', 'dashboards', 'collaboration'] } },
   { id: 'ai', label: 'AI / ML', icon: 'spark', roles: {
+    [SWE]: ['python', 'databases', 'genai', 'ml', 'ai-apps'],
     'Machine learning engineer': ['python', 'sql', 'pipelines', 'ml', 'mlops'],
     'AI engineer': ['python', 'prompting', 'genai', 'rag', 'ai-apps'],
     'Data scientist': ['sql', 'python', 'statistics', 'ml', 'genai-data'] } },
   { id: 'agents', label: 'Agents', icon: 'auto_awesome', roles: {
+    [SWE]: ['python', 'databases', 'prompting', 'agents', 'deploy-agents'],
     'Agent developer': ['prompting', 'rag', 'agents', 'deploy-agents', 'multi-agent'],
     'AI solutions architect': ['genai', 'agents', 'cloud', 'iam', 'ai-security'] } },
   { id: 'devtools', label: 'Dev Tools', icon: 'graph_5', roles: {
+    [SWE]: ['python', 'databases', 'ai-apps', 'cloud', 'kubernetes'],
     'Application developer': ['databases', 'ai-apps', 'genai', 'kubernetes'],
     'DevOps engineer': ['cloud', 'iam', 'kubernetes', 'terraform'] } },
   { id: 'infrastructure', label: 'Infrastructure', icon: 'dns', roles: {
+    [SWE]: ['python', 'databases', 'cloud', 'kubernetes', 'terraform'],
     'Cloud engineer': ['cloud', 'iam', 'kubernetes', 'terraform', 'networking'],
     'Database administrator': ['sql', 'databases', 'cloud', 'iam'],
     'Site reliability engineer': ['cloud', 'kubernetes', 'terraform', 'incident'] } },
   { id: 'productivity', label: 'Productivity', icon: 'productivity', roles: {
+    [SWE]: ['python', 'databases', 'collaboration', 'no-code', 'ai-apps'],
     'Operations specialist': ['spreadsheets', 'collaboration', 'no-code', 'dashboards'],
     'Project coordinator': ['spreadsheets', 'collaboration', 'no-code', 'prompting'] } },
   { id: 'security', label: 'Security', icon: 'encrypted', roles: {
+    [SWE]: ['python', 'databases', 'cloud', 'iam', 'networking'],
     'Cloud security engineer': ['cloud', 'iam', 'kubernetes', 'ai-security', 'networking'],
     'Security analyst': ['sql', 'iam', 'networking', 'incident'] } },
 ];
 
 // Invented, for trying the builder without a posting or resume to hand.
-export const EXAMPLE_JD = `Data Analyst, Retail Insights
+export const EXAMPLE_JD = `Software Engineer, Early Career
 
-You will use SQL to find trends in sales data and explain them to store teams.
+You will build and run the services behind an app that millions of people use.
 
 What you will do
-- Build dashboards that managers use every week
-- Keep our data pipelines accurate and on time
-- Run forecasting for seasonal products
+- Write backend services in Python
+- Design databases that stay fast as they grow
+- Ship changes with Kubernetes
+- Add features that use generative AI
 
 What you bring
-- Confidence with spreadsheets
-- A working knowledge of statistics
-- Curiosity about generative AI`;
-export const EXAMPLE_RESUME = `Assistant store manager, 2023 to now
-- Track weekly stock in Excel for 1,200 products
-- Write the monthly sales summary
+- A working knowledge of SQL
+- Experience with one cloud tool, such as Cloud Run or Terraform
+- Curiosity about how things work`;
+export const EXAMPLE_RESUME = `Computer science student, 2023 to now
+- Built a class scheduling app in Python with two teammates
+- Wrote the SQL behind its search page
 
-Coursework
-- Introduction to statistics`;
+Teaching assistant, Intro to Programming
+- Help 30 students a week debug their code`;
+
+// The topic a role belongs to. A role every topic has belongs to none of them.
+export const topicOf = role => {
+  const own = TOPICS.filter(t => Object.keys(t.roles).some(r => r.toLowerCase() === role.trim().toLowerCase()));
+  return own.length === 1 ? own[0] : undefined;
+};

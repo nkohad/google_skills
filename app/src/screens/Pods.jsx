@@ -8,7 +8,7 @@ import { TOPICS } from '../data/builder.js';
 import { RoadmapPicker, Snack, useRoadmapLink } from '../components/launchpad.jsx';
 import { DAYS, hourText, loadPods, myPods, openPods, podStats, recommendedPods, savePods } from '../data/pods.js';
 
-const ROLES = [...new Set(['Software engineer', ...TOPICS.flatMap(t => Object.keys(t.roles))])].sort();
+const ROLES = [...new Set(TOPICS.flatMap(t => Object.keys(t.roles)))].sort();
 const HOURS = Array.from({ length: 14 }, (_, i) => i + 8);
 
 const Role = ({ children }) => <span className="chip-badge">{children || 'Any role'}</span>;
@@ -92,7 +92,7 @@ export function CreateDialog({ role = '', initial, onCreate, onClose }) {
         <p>Up to five other students can join. You’ll meet every week on Google Meet.</p>
         {field('name', 'Name your pod', 'SQL Mock Circle', 'Enter a name for your pod', { autoFocus: true, maxLength: 40 })}
         {field('goal', 'What’s the goal?', 'Interview-ready in 3 weeks', 'Enter a goal for your pod')}
-        {field('role', 'Which role is it for?', 'Data analyst', 'Enter a role', { list: 'pd-roles' })}
+        {field('role', 'Which role is it for?', 'Software engineer', 'Enter a role', { list: 'pd-roles' })}
         <datalist id="pd-roles">{ROLES.map(r => <option key={r} value={r} />)}</datalist>
         {field('does', 'What will you do together? (optional)', 'Trade mock interviews')}
         <div className="pd-pair">
