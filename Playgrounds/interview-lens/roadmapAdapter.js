@@ -8,7 +8,17 @@ window.mountRoadmapLens = ({ role, have, learn, total }) => {
   const label = document.getElementById('start-label');
   const completed = labs.filter(lab => lab && Lens.state(lab.id).completed);
   const next = labs.findIndex(lab => !lab || !Lens.state(lab.id).completed);
-  const labUrl = lab => Lens.link('../lab.html', { id: lab.id });
+  const labUrl = lab => Lens.link('../lab.html', { id: lab.id, module: labs.indexOf(lab) + 1 });
+  // A different JD can put a module without a lab ahead of System design.
+  labs.forEach((lab, i) => {
+    if (!lab || i === next || completed.includes(lab)) return;
+    const detail = document.querySelectorAll('.module-detail')[i];
+    const link = document.createElement('a');
+    link.className = 'jd-chip';
+    link.href = labUrl(lab);
+    link.textContent = 'Start lab: ' + lab.skill;
+    detail.append(link);
+  });
   let strong = have.length;
 
   for (const lab of completed) {

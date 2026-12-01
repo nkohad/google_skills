@@ -36,7 +36,7 @@
   $('#goals-form').addEventListener('submit', e => {
     e.preventDefault(); if (!(role && tl)) return;
     Flow.set({ role, timeline: tl, hours: hrs });
-    // First step: continue to the upload page. When opened from "adjust your target role", go back to the results.
-    location.href = edit ? 'strengths-gaps.html' : 'portfolio-upload.html';
+    // Interview Lens / JD overlay: use Pod 1's job-description field after goals.
+    location.href = edit ? 'strengths-gaps.html' : 'roadmap-new.html?step=jd&from=goals';
   });
 })();

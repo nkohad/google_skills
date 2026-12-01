@@ -11,17 +11,29 @@ window.InterviewLens = (() => {
     for (const storage of [localStorage, sessionStorage]) {
       Object.keys(storage).filter(key => key.startsWith(prefix)).forEach(key => storage.removeItem(key));
     }
-    roadmap.searchParams.set('demo', 'system-design');
-    if (location.pathname === roadmap.pathname) history.replaceState(null, '', roadmap);
-    else location.replace(roadmap);
+    sessionStorage.removeItem('jdProfile');
+    const start = new URL('../roadmap-new.html?demo=system-design&step=jd', script);
+    if (location.pathname === start.pathname) history.replaceState(null, '', start);
+    else location.replace(start);
   }
   const demoMode = new URLSearchParams(location.search).get('demo') === 'system-design';
   if (demoMode) roadmap.searchParams.set('demo', 'system-design');
 
+  function jobDescription() {
+    try { return JSON.parse(sessionStorage.getItem('jdProfile')); }
+    catch { return null; }
+  }
+  function goals() {
+    if (!demoMode) return Flow.get();
+    let selected = {};
+    try { selected = JSON.parse(sessionStorage.getItem(prefix + 'goals')) || {}; } catch {}
+    return { role: 'Software Engineer', hours: '5 hours', timeline: '3 weeks', ...selected };
+  }
   function profile() {
-    const flow = Flow.get();
-    if (demoMode) return { ...flow, role: 'Software Engineer', hours: '5 hours', timeline: '3 weeks', name: 'Maya', companies: ['Google', 'Microsoft'] };
-    return { ...flow, name: flow.name || 'Maya', companies: flow.targetCompanies || ['Google', 'Microsoft'] };
+    const flow = goals();
+    const jd = jobDescription();
+    return { ...flow, role: jd?.role || flow.role, jd, name: flow.name || 'Maya',
+      companies: jd?.company ? [jd.company] : flow.targetCompanies?.length ? flow.targetCompanies : ['Google', 'Microsoft'] };
   }
 
   function link(file, params = {}) {
@@ -69,5 +81,5 @@ window.InterviewLens = (() => {
       ['Questions reviewed', handoff.questionsReviewed + ' of ' + handoff.questionsTotal]];
     return '<dl class="handoff">' + rows.map(([k, v]) => '<div><dt>' + escape(k) + '</dt><dd>' + escape(v) + '</dd></div>').join('') + '</dl>';
   }
-  return { profile, roles, state, save, handoffs, addHandoff, arrival, returnToPlan, link, roadmap, escape, icon, summary };
+  return { profile, goals, jobDescription, roles, state, save, handoffs, addHandoff, arrival, returnToPlan, link, roadmap, escape, icon, summary };
 })();

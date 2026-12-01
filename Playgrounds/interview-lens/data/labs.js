@@ -62,17 +62,27 @@ gcloud run services update catalog-web --region=us-central1 \\
       { id: 'scaling', company: 'Google', prompt: 'Your service slows down when traffic spikes. What would you do?', points: [
         'Find the bottleneck first using metrics and logs',
         'Scale out with more instances behind a load balancer',
-        'Move heavy or slow work to a queue, and cache repeated reads'
+        'Move slow work to a queue, and cache repeated reads'
       ], task: 2 },
-      { id: 'cache', company: 'Microsoft', prompt: 'When would you add a cache, and what can go wrong?', points: [
+      { id: 'cache', company: 'Meta', prompt: 'When would you add a cache, and what can go wrong?', points: [
         "Add one for read-heavy data that's requested again and again",
         'Cached data can go stale, so set expiry times or clear it on updates',
         'Keep the database as the source of truth and plan for cache misses'
       ], task: 3 },
       { id: 'shortener', company: 'Amazon', prompt: 'How would you design a URL shortener?', points: [
         'Clarify requirements first: scale, read vs. write traffic, custom links',
-        'Core parts: an API, short ID generation (hash or base62), and a key-value store',
+        'Core parts: an API, short ID generation (hash or base62), a key-value store',
         'Scale reads with caching, and handle collisions and link expiry'
+      ] },
+      { id: 'rate-limiter', company: 'Apple', prompt: 'How would you design a rate limiter for an API?', points: [
+        'Decide the limit and who it applies to (per user, per IP, per key)',
+        'Use a token bucket or sliding window counter',
+        'Store counters in a fast shared store like Redis so every instance agrees'
+      ], task: 3 },
+      { id: 'regions', company: 'Netflix', prompt: 'How would you keep a service running if one region goes down?', points: [
+        'Run in more than one region or zone behind a global load balancer',
+        'Use health checks so traffic fails over automatically',
+        'Replicate data, and degrade gracefully (for example, serve cached content)'
       ] }
     ],
     resume: 'Deployed a containerized web service on Google Cloud Run, load-tested it to observe autoscaling, and added a Redis cache with Memorystore to reduce repeated database reads.',

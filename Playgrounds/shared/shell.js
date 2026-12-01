@@ -16,8 +16,9 @@
 // the floating section nav, video dialogs and card reveal. Pages call
 // Skills.card() to render activity cards.
 (function () {
-  if (new URLSearchParams(location.search).get('resetLens') === '1' && !location.pathname.endsWith('/roadmap.html')) {
-    location.replace(new URL('../roadmap.html?resetLens=1', document.currentScript.src));
+  if (new URLSearchParams(location.search).get('resetLens') === '1' && !location.pathname.endsWith('/roadmap-new.html')) {
+    // Interview Lens / JD overlay: reset at the existing job-description step.
+    location.replace(new URL('../roadmap-new.html?resetLens=1', document.currentScript.src));
     return;
   }
   const $ = (s, r = document) => r.querySelector(s);

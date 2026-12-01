@@ -3,7 +3,15 @@ window.createInterviewPanel = ({ lab, student, copyButton }) => {
   const { icon, escape } = Lens;
   const root = document.getElementById('lens');
   const content = lab.lens;
-  const count = content.questions.length;
+  const target = student.companies[0] || 'Google';
+  const isTarget = q => q.company.toLowerCase() === target.toLowerCase();
+  const ordered = [...content.questions].sort((a, b) => Number(isTarget(b)) - Number(isTarget(a)));
+  const count = ordered.length;
+  const otherCount = count - ordered.filter(isTarget).length;
+  const caption = 'From FAANG interviews' + (otherCount < count ? " · " + target + " first because it's your target" : '');
+  const why = student.jd && student.jd.skillsInJd.includes('system-design')
+    ? target + "'s job description asks for experience building scalable systems, and SWE intern interviews often include a light system design question. This lab covers the basics: scaling a service and adding a cache."
+    : (student.jd ? 'Your target company is ' + target + '. ' : '') + content.why;
   const ui = () => Lens.state(lab.id);
   const save = patch => Lens.save(lab.id, patch);
   const button = (action, label, style = 'btn-outlined') =>
@@ -15,17 +23,17 @@ window.createInterviewPanel = ({ lab, student, copyButton }) => {
   function selectRole(current) {
     return '<div class="audience"><label>For: <select aria-label="Target role" id="lens-role">' +
       Object.entries(Lens.roles).map(([id, label]) => '<option value="' + id + '"' +
-        (id === (current.roleId || content.roleId) ? ' selected' : '') + '>' + label + '</option>').join('') +
-      '</select></label>' + student.companies.map(c => '<span>' + escape(c) + '</span>').join('') + '</div>';
+        (id === (current.roleId || content.roleId) ? ' selected' : '') + '>' + escape((student.jd ? target + ' ' : '') + label) + '</option>').join('') +
+      '</select></label><span class="jd-target">' + escape(target) + '</span><span>+' + otherCount + ' FAANG</span></div>';
   }
   function questions(current) {
-    return '<section>' + heading('target', 'Why it matters') + '<p>' + escape(content.why) + '</p></section><section>' +
-      heading('forum', 'Real interview questions') + content.questions.map(q => {
+    return '<section>' + heading('target', 'Why it matters') + '<p>' + escape(why) + '</p></section><section>' +
+      heading('forum', 'Real interview questions') + '<p class="jd-caption">' + escape(caption) + '</p>' + ordered.map(q => {
         const open = q.id === current.expanded;
         const revealed = current.revealed.includes(q.id);
-        return '<div class="question' + (open ? ' expanded' : '') + '"><button type="button" id="q-' + q.id +
+        return '<div class="question' + (open ? ' expanded' : '') + (isTarget(q) ? ' jd-question' : '') + '"><button type="button" id="q-' + q.id +
           '" data-question="' + q.id + '" aria-expanded="' + open + '" aria-controls="answer-' + q.id + '">' +
-          '<span class="company">' + escape(q.company) + '</span><strong>' + escape(q.prompt) + '</strong>' +
+          '<span class="company">' + escape(isTarget(q) ? 'Your target: ' + q.company : q.company) + '</span><strong>' + escape(q.prompt) + '</strong>' +
           icon(open ? 'expand_less' : 'expand_more') + '</button><div id="answer-' + q.id + '"' + (open ? '' : ' hidden') + ' class="answer">' +
           (revealed ? '<strong>Key points a strong answer covers</strong><ul>' + q.points.map(p => '<li>' + escape(p) + '</li>').join('') +
             '</ul>' + (q.task ? '<button type="button" class="text-link" data-task="' + q.task + '">You did this in Task ' + q.task + '</button>' : '') :
@@ -37,7 +45,7 @@ window.createInterviewPanel = ({ lab, student, copyButton }) => {
     return [['resume', 'article', 'Say it on your resume'], ['interview', 'chat', 'Say it in your interview']].map(([key, symbol, title]) =>
       '<section>' + heading(symbol, title) + '<div class="proof"><p>' + escape(content[key]) + '</p>' +
       copyButton(key, content[key], key === 'resume' ? 'resume bullet' : 'interview line', true) + '</div></section>').join('') +
-      '<section class="decision"><h3>' + (count === 1 ? 'Can you answer the question?' : 'Can you answer the ' + count + ' questions?') + '</h3>' +
+      '<section class="decision"><h3>' + (count === 1 ? 'Can you answer the question?' : 'Can you answer these questions?') + '</h3>' +
       button('ready', icon('check') + 'I can answer these', 'btn-filled') + button('help', 'Not yet, I need help') + '</section>';
   }
   function ready() {

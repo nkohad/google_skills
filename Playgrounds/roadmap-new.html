@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Skills: Build a roadmap (playground)</title>
+<link rel="icon" href="shared/assets/chip-path.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500&family=Google+Sans+Display:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared/shell.css">
 <link rel="stylesheet" href="roadmap-new/styles.css">
+<link rel="stylesheet" href="interview-lens/styles.css">
 </head>
 <body data-nav="home" data-rail="compact" data-crumb="Build a roadmap" data-console="off">
 
@@ -193,6 +195,12 @@
 </div>
 
 <script src="shared/shell.js"></script>
+<!-- Interview Lens / JD overlay: reuse the onboarding form and share its values with the roadmap. -->
+<script src="shared/flow.js"></script>
+<script src="strengths-gaps/data.js"></script>
+<script src="interview-lens/state.js"></script>
+<script src="interview-lens/jd.js"></script>
+<script src="interview-lens/jd-onboarding.js"></script>
 <script src="roadmap-new/app.js"></script>
 </body>
 </html>

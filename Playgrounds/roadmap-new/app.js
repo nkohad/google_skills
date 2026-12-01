@@ -429,4 +429,9 @@
   refreshGoals();
   renderStepper();
   goTo(1);
+  // Interview Lens / JD overlay: expose the values already collected by this form.
+  mountJobDescription({ pickRole, selection: () => ({ role: state.role,
+    timeline: readyIsCustom() ? readyDate.value : checkedValue('ready'),
+    hours: timeIsCustom() ? timeHours.value + ' hours' : checkedValue('time') }),
+    podSkills: role => skillsFor(role).map(s => ({ name: s.skill, pct: s.demand, have: s.source === 'Resume', lvl: s.source === 'Resume' ? 1 : levelFor(uploaded()) / 100 })) });
 })();

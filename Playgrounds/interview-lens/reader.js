@@ -5,6 +5,9 @@ window.mountLabReader = (lab, sections) => {
   const reader = $('reader');
   const names = { 'Software Engineer': 'SWE Intern', 'Data Analyst': 'Data Analyst Intern' };
   const student = profile();
+  const moduleNumber = Number(new URLSearchParams(location.search).get('module'));
+  const planLabel = student.jd ? student.jd.company + ' ' + (student.role === 'Software Engineer' ? 'SWE' : student.role) + ' Roadmap'
+    : (names[student.role] || student.role) + ' plan';
   const brand = Array.from('Google', (letter, i) => '<b class="g' + i + '">' + letter + '</b>').join('');
   document.querySelector('.google-letters').innerHTML = brand;
   $('account-name').textContent = student.name;
@@ -40,8 +43,8 @@ window.mountLabReader = (lab, sections) => {
   };
   $('query').onblur = () => document.body.classList.remove('search-open');
   $('lab-crumbs').innerHTML = '<a href="homepage.html" aria-label="Home">' + icon('home') + '</a>' + icon('chevron_right') +
-    '<a href="' + escape(roadmap.href) + '">' + escape(names[student.role] || student.role) + ' plan</a>' + icon('chevron_right') +
-    '<a href="' + escape(roadmap.href) + '">Module ' + escape(lab.moduleNumber || 1) + ': ' + escape(lab.skill) + '</a>' +
+    '<a href="' + escape(roadmap.href) + '">' + escape(planLabel) + '</a>' + icon('chevron_right') +
+    '<a href="' + escape(roadmap.href) + '">Module ' + escape(Number.isInteger(moduleNumber) && moduleNumber > 0 ? moduleNumber : lab.moduleNumber || 1) + ': ' + escape(lab.skill) + '</a>' +
     icon('chevron_right') + '<span aria-current="page">' + escape(lab.title) + '</span>';
 
   const options = sections.map(([id, title]) => '<option value="' + id + '">' + escape(title) + '</option>').join('');
