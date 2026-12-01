@@ -10,17 +10,26 @@ export const HELP = {
 export const experience = m => (m.peer ? 0 : m.jobs.reduce((n, j) => n + j[2], 0));
 
 // Times are example ones, always in the days ahead of today.
-const at = (days, hour) => { const d = new Date(); d.setHours(hour, 0, 0, 0); d.setDate(d.getDate() + days); return d.getTime(); };
+const at = (days, hour) => { const d = new Date(); d.setHours(Math.floor(hour), (hour % 1) * 60, 0, 0); d.setDate(d.getDate() + days); return d.getTime(); };
 export function slots(m, sessions = []) {
   const taken = sessions.map(s => s.time);
-  return [[0, 0], [0, 2], [2, 1], [5, 0], [7, 2]].map(([d, h]) => at(m.next + d, m.hour + h)).filter(t => !taken.includes(t));
+  const list = [];
+  for (let d = 0; d < 35; d++) {
+    if (![0, 2, 5].includes(d % 7)) continue; // three days a week
+    // on two of every three of those days, the first hour too
+    const hours = d % 3 === 1 ? [1, 2, 2.5] : [0, .5, 1, 2, 2.5];
+    hours.forEach(h => list.push(at(m.next + d, m.hour + h)));
+  }
+  return list.filter(t => !taken.includes(t));
 }
 export const dayText = t => new Date(t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 export const timeText = t => `${dayText(t)}, ${new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
 
 // Sessions, kept in this browser. New visitors start with two mentors.
 const KEY = 'gs-mentor-sessions';
+let kept = null; // when storage is blocked
 export function loadSessions() {
+  if (kept) return kept;
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
     if (Array.isArray(s)) return s.filter(x => MENTORS.some(m => m.id === x.mentor));
@@ -31,7 +40,7 @@ export function loadSessions() {
   ];
 }
 export function saveSessions(s) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* kept until reload */ }
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { kept = s; }
 }
 
 // The people you have met or are about to: soonest session first, then the latest past one.

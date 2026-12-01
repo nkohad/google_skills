@@ -29,7 +29,8 @@
 .lp-switch[aria-checked="true"] i::after { background: var(--on-primary); transform: translateX(20px) scale(1.5); }
 
 .lp-mentor { position: relative; gap: 20px; container-type: inline-size; }
-.lp-mentor:hover { background: var(--surface); } /* the card itself isn't a link */
+.lp-mentor h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* the whole card opens the mentor */
+.lp-mentor .btn { z-index: 1; }
 .lp-person { display: flex; align-items: center; gap: 16px; }
 .lp-person > div { min-width: 0; }
 .lp-avatar { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 36px 36px 8px 36px; background: var(--primary-container); color: var(--on-primary-container); font: var(--type-card-title); }

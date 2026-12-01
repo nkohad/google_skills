@@ -1,6 +1,7 @@
 import { builtRoadmaps } from '../data/buildRoadmap.js'; // also adds them to ROADMAPS
 import { findPod } from '../data/podRoom.js';
 import { crumbsFor } from '../data/courses.js';
+import { MENTORS } from '../data/launchpad.js';
 import { ROADMAPS } from '../data/roadmaps.js';
 
 // The side nav. An item with no `to` is not built yet: it shows but goes nowhere.
@@ -45,6 +46,13 @@ const courseInfo = pathname => { const c = crumbsFor(pathname); return c ? { ...
 export const pageInfo = pathname => {
   const pod = findPod(pathname.match(/^\/launchpad\/pods\/([^/]+)$/)?.[1]);
   if (pod) return { id: 'pods', parent: { label: 'Pods', to: '/launchpad/pods' }, crumb: pod.name, console: true };
+  // a mentor, their booking page, or a session you booked
+  const [, at, sub] = pathname.match(/^\/launchpad\/mentors\/([^/]+)(?:\/([^/]+))?$/) || [];
+  if (at) {
+    const m = MENTORS.find(x => x.id === at);
+    const parent = m && sub ? { label: m.name, to: `/launchpad/mentors/${m.id}` } : { label: 'Mentors', to: '/launchpad/mentors' };
+    return { id: 'mentors', parent, crumb: at === 'sessions' ? 'Your session' : sub ? 'Book a session' : m?.name, console: true };
+  }
   const id = pathname.match(/^\/roadmaps\/([^/]+)$/)?.[1];
   const r = id === 'mine' ? ROADMAPS.mine : builtRoadmaps().find(x => x.id === id);
   return r

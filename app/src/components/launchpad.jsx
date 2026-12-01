@@ -64,9 +64,9 @@ export function RoadmapPicker({ g, choose }) {
 // Where they work, and their years in the industry. ex: the company you want, if they've left it.
 export const workplace = (m, ex) => [m.jobs[0][1], !m.peer && `${experience(m)}Y`, ex && `ex‑${ex}`].filter(Boolean).join(' · ');
 
-// The one mentor card, on the overview and the mentors page. Pass onBook or bookTo.
+// The one mentor card, on the overview and the mentors page. bookTo is the mentor’s page.
 // match is there only when Launchpad is connected to a roadmap. picked: help to point out.
-export function MentorCard({ m, match, picked = [], sessions = [], mine, onBook, bookTo }) {
+export function MentorCard({ m, match, picked = [], sessions = [], mine, bookTo }) {
   const free = slots(m, sessions)[0];
   const label = `Book a session with ${m.name}`;
   return (
@@ -74,7 +74,7 @@ export function MentorCard({ m, match, picked = [], sessions = [], mine, onBook,
       <div className="lp-person">
         <span className="lp-avatar" data-tone={toneOfMentor(m)} aria-hidden="true">{initialsOf(m)}</span>
         <div>
-          <h3>{m.name}<span className="ms filled" role="img" aria-label="Verified">verified</span></h3>
+          <h3><A to={bookTo}>{m.name}</A><span className="ms filled" role="img" aria-label="Verified">verified</span></h3>
           <p className="lp-role">{m.jobs[0][0]}{m.peer && ' intern'}</p>
           <p className="lp-company">{workplace(m, match?.ex)}</p>
         </div>
@@ -90,11 +90,22 @@ export function MentorCard({ m, match, picked = [], sessions = [], mine, onBook,
           <span className="lp-rating" role="img" aria-label={`Rated ${m.rating} out of 5 in ${m.ratings} reviews`}><Ms className="filled">star</Ms>{m.rating} <small>({m.ratings})</small></span>
           <p className="lp-free">{free ? `Available ${dayText(free)}` : 'No open times'}</p>
         </div>
-        {bookTo
-          ? <A className="btn btn-tonal" to={bookTo} aria-label={label}>Book a session</A>
-          : <button className="btn btn-tonal" onClick={onBook} disabled={!free} aria-label={label}>Book a session</button>}
+        <A className="btn btn-tonal" to={bookTo} aria-label={label}>Book a session</A>
       </div>
     </article>
+  );
+}
+
+// What you said you're stuck on (?stuck). It goes into the booking unless you remove it.
+export function StuckNote({ params, setParams }) {
+  const stuck = params.get('stuck');
+  if (!stuck) return null;
+  const clear = () => { const q = new URLSearchParams(params); q.delete('stuck'); setParams(q, { replace: true }); };
+  return (
+    <div className="stuck-note">
+      <Ms>rocket_launch</Ms><div><strong>You’re stuck on</strong><p>{stuck}</p></div>
+      <button type="button" className="icon-btn" aria-label="Remove what you’re stuck on" onClick={clear}><Ms>close</Ms></button>
+    </div>
   );
 }
 

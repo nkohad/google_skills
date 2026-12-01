@@ -1,5 +1,6 @@
 // One pod. The panel is the course page's, the tabs are the roadmap page's, and the blue
 // strip is the course page's challenge. Pods you aren't in show only who is there.
+import { stuckLink } from '../data/booking.js';
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Copy } from '../components/Copy.jsx';
@@ -271,7 +272,7 @@ function Room({ id }) {
                   <h2 id="pr-stuck">Stuck as a group?</h2>
                   <p>Bring in a verified mentor for a session with the whole pod.</p>
                 </div>
-                <A className="btn pr-raised" to="/launchpad/mentors">Find a mentor</A>
+                <A className="btn pr-raised" to={stuckLink(`Getting my pod, ${p.name}, unstuck`)}>Find a mentor</A>
               </section>
             </div>
 
